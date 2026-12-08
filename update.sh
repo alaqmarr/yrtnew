@@ -211,8 +211,8 @@ EOF
     npm install -g pm2 || warn "Could not globally install pm2 (insufficient permissions). Install pm2 manually or run via systemd/Docker."
   fi
 
-  # 5. One-time database reset (preserving 'users' / admins) & live catalog rewrite
-  echo "Running one-time clean database rewrite (preserving users/admins)..."
+  # 5. One-time database reset (preserving 'users' & 'site_settings') + live catalog rewrite
+  echo "Running one-time clean database rewrite (preserving users/admins & site_settings)..."
   if [ "$FORCE_SETUP" = "true" ]; then
     npx tsx src/infrastructure/db/sync-live-site.ts --reset-preserve-admins --force
   else

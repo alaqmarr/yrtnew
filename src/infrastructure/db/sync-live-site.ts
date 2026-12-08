@@ -981,25 +981,6 @@ const INTERNATIONAL_CANONICAL_BRANCHES: LiveBranch[] = [
 ];
 
 async function resetNonAdminTables(): Promise<void> {
-  // 1. Preserve Razorpay & SMTP site_settings configured in Admin before dropping tables
-  const preservedSettings: Array<{ key: string; value: string; group_name: string }> = [];
-  try {
-    const existing = await db.execute(
-      "SELECT key, value, group_name FROM site_settings WHERE key LIKE 'razorpay_%' OR key LIKE 'smtp_%' OR group_name IN ('payment', 'email')"
-    );
-    for (const r of existing.rows) {
-      if (r.key && r.value !== undefined) {
-        preservedSettings.push({
-          key: String(r.key),
-          value: String(r.value),
-          group_name: String(r.group_name || "general"),
-        });
-      }
-    }
-  } catch {
-    // site_settings may not exist yet
-  }
-
   let preservedUsersCount = 0;
   try {
     const usersRes = await db.execute("SELECT COUNT(*) as cnt FROM users");
@@ -1008,27 +989,50 @@ async function resetNonAdminTables(): Promise<void> {
     preservedUsersCount = 0;
   }
 
+  let preservedSettingsCount = 0;
+  try {
+    const settingsRes = await db.execute({
+      sql: "SELECT COUNT(*) as cnt FROM site_settings WHERE key NOT IN (?, ?, ?)",
+      args: [
+        SYNC_MARKER_KEY,
+        REVIEWS_SYNC_MARKER_KEY,
+        CATALOG_CLEANUP_V2_MARKER_KEY,
+      ],
+    });
+    preservedSettingsCount = Number(settingsRes.rows[0]?.cnt || 0);
+  } catch {
+    preservedSettingsCount = 0;
+  }
+
   console.log(
-    `--> Resetting all non-admin tables (preserving 'users' table with ${preservedUsersCount} account(s))...`
+    `--> Resetting catalog/transactional tables (preserving 'users' [${preservedUsersCount}] and 'site_settings' [${preservedSettingsCount}])...`
   );
 
-  // 2. Drop every user-space SQLite table except `users`
+  // 1. Drop every user-space SQLite table EXCEPT `users` and `site_settings`
   await db.execute("PRAGMA foreign_keys = OFF");
   const tablesRes = await db.execute(
-    "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name != 'users'"
+    "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT IN ('users', 'site_settings')"
   );
   for (const row of tablesRes.rows) {
     const tableName = String(row.name || "");
-    if (!tableName || tableName === "users") continue;
+    if (!tableName || tableName === "users" || tableName === "site_settings") {
+      continue;
+    }
     const escaped = tableName.replace(/"/g, '""');
     await db.execute(`DROP TABLE IF EXISTS "${escaped}"`);
   }
   await db.execute("PRAGMA foreign_keys = ON");
 
-  // 3. Recreate clean schema & indexes
+  // 2. Recreate clean schema & indexes for all dropped tables
   await runSchemaMigration();
 
-  // 4. Seed baseline non-secret site_settings and restore preserved payment/email settings
+  // 3. Clear only internal sync completion markers so clean live rewrite runs
+  await db.execute({
+    sql: "DELETE FROM site_settings WHERE key IN (?, ?, ?)",
+    args: [SYNC_MARKER_KEY, REVIEWS_SYNC_MARKER_KEY, CATALOG_CLEANUP_V2_MARKER_KEY],
+  });
+
+  // 4. Fill any missing baseline settings without ever overwriting existing keys/secrets
   for (const [key, value, group] of DEFAULT_SITE_SETTINGS) {
     await db.execute({
       sql: `INSERT INTO site_settings (key, value, group_name, updated_at)
@@ -1037,20 +1041,9 @@ async function resetNonAdminTables(): Promise<void> {
       args: [key, value, group],
     });
   }
-  for (const s of preservedSettings) {
-    await db.execute({
-      sql: `INSERT INTO site_settings (key, value, group_name, updated_at)
-            VALUES (?, ?, ?, datetime('now'))
-            ON CONFLICT(key) DO UPDATE SET
-              value = excluded.value,
-              group_name = excluded.group_name,
-              updated_at = datetime('now')`,
-      args: [s.key, s.value, s.group_name],
-    });
-  }
 
   console.log(
-    `--> Schema rebuilt cleanly; restored ${preservedSettings.length} payment/email settings and preserved ${preservedUsersCount} users/admin row(s).`
+    `--> Schema rebuilt cleanly; preserved ${preservedUsersCount} user(s) and ${preservedSettingsCount} existing site_settings key(s).`
   );
 }
 
