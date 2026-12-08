@@ -287,7 +287,8 @@ fi
 
 if command -v pm2 >/dev/null 2>&1; then
   if [ -f "deploy/ecosystem.config.cjs" ]; then
-    pm2 reload deploy/ecosystem.config.cjs --update-env || pm2 start deploy/ecosystem.config.cjs
+    pm2 delete "$APP_NAME" >/dev/null 2>&1 || true
+    pm2 start deploy/ecosystem.config.cjs --update-env
   else
     pm2 reload "$APP_NAME" --update-env || pm2 start npm --name "$APP_NAME" -- run start -- -p "$APP_PORT" -H 0.0.0.0
   fi

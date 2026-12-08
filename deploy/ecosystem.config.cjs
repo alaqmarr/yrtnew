@@ -1,9 +1,12 @@
+const path = require("path");
+
 module.exports = {
   apps: [
     {
       name: "yrt",
-      script: "npm",
-      args: "run start -- -p 3679 -H 0.0.0.0",
+      cwd: path.resolve(__dirname, ".."),
+      script: "node_modules/next/dist/bin/next",
+      args: "start -p 3679 -H 0.0.0.0",
       env: {
         NODE_ENV: "production",
         PORT: "3679",

@@ -162,3 +162,21 @@ test("Mapbox URL helpers build static single/multi-pin URLs and fail safe withou
   assert.equal(getMapboxStaticMapUrl({ lat: 17.4399, lng: 78.4983 }, { token: "" }), null);
   assert.equal(getMapboxMultiPinStaticUrl([], { token: "pk.test_token" }), null);
 });
+
+test("deploy/ecosystem.config.cjs resolves cwd to repo root and starts Next.js on port 3679", async () => {
+  const { createRequire } = await import("node:module");
+  const require = createRequire(import.meta.url);
+  const eco = require("../deploy/ecosystem.config.cjs");
+
+  assert.ok(Array.isArray(eco.apps) && eco.apps.length === 1);
+  const app = eco.apps[0];
+  assert.equal(app.name, "yrt");
+  assert.equal(path.resolve(app.cwd), path.resolve(root));
+  assert.equal(app.script, "node_modules/next/dist/bin/next");
+  assert.match(String(app.args), /start\b.*-p\s+3679/);
+  assert.equal(app.env.REDIS_URL, "redis://127.0.0.1:13535");
+  assert.ok(
+    fs.existsSync(path.join(root, app.script)),
+    `Expected Next binary at ${app.script}`
+  );
+});
