@@ -766,8 +766,8 @@ async function scrapeLiveSite(): Promise<LiveSiteSnapshot | null> {
 
     const branches: LiveBranch[] = [
       {
-        id: "live_br_secunderabad",
-        city: "Secunderabad",
+        id: "br_secunderabad",
+        city: "Secunderabad (Hyderabad)",
         state: "Telangana",
         country: "India",
         is_international: 0,
@@ -781,21 +781,21 @@ async function scrapeLiveSite(): Promise<LiveSiteSnapshot | null> {
         timing: "Mon - Sat: 9:30 AM - 7:30 PM",
       },
       {
-        id: "live_br_chennai",
+        id: "br_chennai",
         city: "Chennai",
         state: "Tamil Nadu",
         country: "India",
         is_international: 0,
-        branch_type: "Branch Office",
+        branch_type: "Regional Office",
         address: "West Madha Church Street, Royapuram, Chennai, Tamil Nadu",
         phone: "+91 91002 28152",
-        email: "yellowribbontravels@gmail.com",
+        email: "chennai@yellowribbontravels.com",
         google_maps_url:
           "https://maps.google.com/?q=West+Madha+Church+Street,+Royapuram,+Chennai,+Tamil+Nadu",
         timing: "Mon - Sat: 10:00 AM - 7:00 PM",
       },
       {
-        id: "live_br_pune",
+        id: "br_pune",
         city: "Pune",
         state: "Maharashtra",
         country: "India",
@@ -804,13 +804,13 @@ async function scrapeLiveSite(): Promise<LiveSiteSnapshot | null> {
         address:
           "NIBM Rd, next to Runwal Diamond, Palace Orchard, Mohammed Wadi, Pune, Maharashtra",
         phone: "+91 91002 28152",
-        email: "yellowribbontravels@gmail.com",
+        email: "pune@yellowribbontravels.com",
         google_maps_url:
           "https://maps.google.com/?q=Palace+Orchard,+Mohammed+Wadi,+NIBM+Rd,+Pune,+Maharashtra",
         timing: "Mon - Sat: 10:00 AM - 7:00 PM",
       },
       {
-        id: "live_br_dahod",
+        id: "br_dahod",
         city: "Dahod",
         state: "Gujarat",
         country: "India",
@@ -818,13 +818,13 @@ async function scrapeLiveSite(): Promise<LiveSiteSnapshot | null> {
         branch_type: "Branch Office",
         address: "Husami Society, Near Navjivan Mill, Station Road, Dahod, Gujarat",
         phone: "+91 91002 28152",
-        email: "yellowribbontravels@gmail.com",
+        email: "dahod@yellowribbontravels.com",
         google_maps_url:
           "https://maps.google.com/?q=Station+Road,+Dahod,+Gujarat",
         timing: "Mon - Sat: 10:00 AM - 7:00 PM",
       },
       {
-        id: "live_br_patna",
+        id: "br_patna",
         city: "Patna",
         state: "Bihar",
         country: "India",
@@ -833,10 +833,54 @@ async function scrapeLiveSite(): Promise<LiveSiteSnapshot | null> {
         address:
           "Station Road, Najmi Manzil, Bohra Masjid Complex, Patna, Bihar",
         phone: "+91 91002 28152",
-        email: "yellowribbontravels@gmail.com",
+        email: "patna@yellowribbontravels.com",
         google_maps_url:
           "https://maps.google.com/?q=Station+Road,+Patna,+Bihar",
         timing: "Mon - Sat: 10:00 AM - 7:00 PM",
+      },
+      {
+        id: "br_dubai",
+        city: "Dubai",
+        state: "Dubai Emirate",
+        country: "United Arab Emirates",
+        is_international: 1,
+        branch_type: "International Branch",
+        address:
+          "Suite 1402, Al Saaha Tower, Old Town Island, Downtown Dubai, United Arab Emirates",
+        phone: "+971 4 390 1284",
+        email: "dubai@yellowribbontravels.com",
+        google_maps_url: "https://maps.google.com/?q=Downtown+Dubai",
+        timing: "Mon - Sat: 10:00 AM - 7:00 PM GST",
+      },
+      {
+        id: "br_london",
+        city: "London",
+        state: "Greater London",
+        country: "United Kingdom",
+        is_international: 1,
+        branch_type: "International Branch",
+        address:
+          "Suite 4B, 18-20 Russell Street, Covent Garden, London WC2B 5HP, United Kingdom",
+        phone: "+44 20 7946 0912",
+        email: "london@yellowribbontravels.com",
+        google_maps_url:
+          "https://maps.google.com/?q=Russell+Street+Covent+Garden+London",
+        timing: "Mon - Fri: 9:00 AM - 6:00 PM GMT",
+      },
+      {
+        id: "br_singapore",
+        city: "Singapore",
+        state: "Singapore",
+        country: "Singapore",
+        is_international: 1,
+        branch_type: "International Representative",
+        address:
+          "Level 28, Marina Bay Financial Centre Tower 1, 8 Marina Blvd, Singapore 018981",
+        phone: "+65 6712 8840",
+        email: "singapore@yellowribbontravels.com",
+        google_maps_url:
+          "https://maps.google.com/?q=Marina+Bay+Financial+Centre+Singapore",
+        timing: "Mon - Sat: 9:30 AM - 6:30 PM SGT",
       },
     ];
 
@@ -859,12 +903,165 @@ async function scrapeLiveSite(): Promise<LiveSiteSnapshot | null> {
   }
 }
 
+const DEFAULT_SITE_SETTINGS: Array<[string, string, string]> = [
+  ["company_name", "Yellow Ribbon Travels", "general"],
+  ["company_tagline", "Curating Memorable Journeys Across the Globe", "general"],
+  ["phone_primary", "+91 91002 28152", "contact"],
+  ["email_primary", "yellowribbontravels@gmail.com", "contact"],
+  ["whatsapp_number", "+919100228152", "contact"],
+  [
+    "head_office_address",
+    "2-2-51, Shop No. 2, Mittal Chambers, M.G. Road, Secunderabad, Hyderabad, Telangana - 500003",
+    "contact",
+  ],
+  ["announcement_banner_active", "true", "marketing"],
+  [
+    "announcement_banner_text",
+    "Summer Holiday Sale: Get up to ₹8,000 off on International Packages! Enquire today.",
+    "marketing",
+  ],
+  ["flight_popup_enabled", "true", "marketing"],
+  ["flight_popup_delay_sec", "2.5", "marketing"],
+  ["flight_popup_heading", "Planning Your Next Flight?", "marketing"],
+  [
+    "flight_popup_subheading",
+    "Exclusive domestic & international fares with instant WhatsApp quotations from our IATA Flight Desk.",
+    "marketing",
+  ],
+  ["happy_travelers_count", "15,000+", "social_proof"],
+  ["destinations_count", "50+", "social_proof"],
+  ["years_experience", "12+", "social_proof"],
+  ["google_rating", "4.9", "social_proof"],
+  ["total_reviews_count", "480+", "social_proof"],
+];
+
+const INTERNATIONAL_CANONICAL_BRANCHES: LiveBranch[] = [
+  {
+    id: "br_dubai",
+    city: "Dubai",
+    state: "Dubai Emirate",
+    country: "United Arab Emirates",
+    is_international: 1,
+    branch_type: "International Branch",
+    address:
+      "Suite 1402, Al Saaha Tower, Old Town Island, Downtown Dubai, United Arab Emirates",
+    phone: "+971 4 390 1284",
+    email: "dubai@yellowribbontravels.com",
+    google_maps_url: "https://maps.google.com/?q=Downtown+Dubai",
+    timing: "Mon - Sat: 10:00 AM - 7:00 PM GST",
+  },
+  {
+    id: "br_london",
+    city: "London",
+    state: "Greater London",
+    country: "United Kingdom",
+    is_international: 1,
+    branch_type: "International Branch",
+    address:
+      "Suite 4B, 18-20 Russell Street, Covent Garden, London WC2B 5HP, United Kingdom",
+    phone: "+44 20 7946 0912",
+    email: "london@yellowribbontravels.com",
+    google_maps_url: "https://maps.google.com/?q=Russell+Street+Covent+Garden+London",
+    timing: "Mon - Fri: 9:00 AM - 6:00 PM GMT",
+  },
+  {
+    id: "br_singapore",
+    city: "Singapore",
+    state: "Singapore",
+    country: "Singapore",
+    is_international: 1,
+    branch_type: "International Representative",
+    address:
+      "Level 28, Marina Bay Financial Centre Tower 1, 8 Marina Blvd, Singapore 018981",
+    phone: "+65 6712 8840",
+    email: "singapore@yellowribbontravels.com",
+    google_maps_url: "https://maps.google.com/?q=Marina+Bay+Financial+Centre+Singapore",
+    timing: "Mon - Sat: 9:30 AM - 6:30 PM SGT",
+  },
+];
+
+async function resetNonAdminTables(): Promise<void> {
+  // 1. Preserve Razorpay & SMTP site_settings configured in Admin before dropping tables
+  const preservedSettings: Array<{ key: string; value: string; group_name: string }> = [];
+  try {
+    const existing = await db.execute(
+      "SELECT key, value, group_name FROM site_settings WHERE key LIKE 'razorpay_%' OR key LIKE 'smtp_%' OR group_name IN ('payment', 'email')"
+    );
+    for (const r of existing.rows) {
+      if (r.key && r.value !== undefined) {
+        preservedSettings.push({
+          key: String(r.key),
+          value: String(r.value),
+          group_name: String(r.group_name || "general"),
+        });
+      }
+    }
+  } catch {
+    // site_settings may not exist yet
+  }
+
+  let preservedUsersCount = 0;
+  try {
+    const usersRes = await db.execute("SELECT COUNT(*) as cnt FROM users");
+    preservedUsersCount = Number(usersRes.rows[0]?.cnt || 0);
+  } catch {
+    preservedUsersCount = 0;
+  }
+
+  console.log(
+    `--> Resetting all non-admin tables (preserving 'users' table with ${preservedUsersCount} account(s))...`
+  );
+
+  // 2. Drop every user-space SQLite table except `users`
+  await db.execute("PRAGMA foreign_keys = OFF");
+  const tablesRes = await db.execute(
+    "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name != 'users'"
+  );
+  for (const row of tablesRes.rows) {
+    const tableName = String(row.name || "");
+    if (!tableName || tableName === "users") continue;
+    const escaped = tableName.replace(/"/g, '""');
+    await db.execute(`DROP TABLE IF EXISTS "${escaped}"`);
+  }
+  await db.execute("PRAGMA foreign_keys = ON");
+
+  // 3. Recreate clean schema & indexes
+  await runSchemaMigration();
+
+  // 4. Seed baseline non-secret site_settings and restore preserved payment/email settings
+  for (const [key, value, group] of DEFAULT_SITE_SETTINGS) {
+    await db.execute({
+      sql: `INSERT INTO site_settings (key, value, group_name, updated_at)
+            VALUES (?, ?, ?, datetime('now'))
+            ON CONFLICT(key) DO NOTHING`,
+      args: [key, value, group],
+    });
+  }
+  for (const s of preservedSettings) {
+    await db.execute({
+      sql: `INSERT INTO site_settings (key, value, group_name, updated_at)
+            VALUES (?, ?, ?, datetime('now'))
+            ON CONFLICT(key) DO UPDATE SET
+              value = excluded.value,
+              group_name = excluded.group_name,
+              updated_at = datetime('now')`,
+      args: [s.key, s.value, s.group_name],
+    });
+  }
+
+  console.log(
+    `--> Schema rebuilt cleanly; restored ${preservedSettings.length} payment/email settings and preserved ${preservedUsersCount} users/admin row(s).`
+  );
+}
+
 export async function runLiveSiteSync(options?: {
   force?: boolean;
   writeSnapshot?: boolean;
+  resetPreserveAdmins?: boolean;
 }) {
   const force = Boolean(options?.force);
   const writeSnapshot = Boolean(options?.writeSnapshot);
+  const resetPreserveAdmins = Boolean(options?.resetPreserveAdmins);
 
   await runSchemaMigration();
 
@@ -881,6 +1078,10 @@ export async function runLiveSiteSync(options?: {
       await cleanCatalogDataV2({ force: false });
       return;
     }
+  }
+
+  if (resetPreserveAdmins) {
+    await resetNonAdminTables();
   }
 
   console.log("--> Fetching real data from https://yellowribbontravels.com ...");
@@ -946,6 +1147,12 @@ export async function runLiveSiteSync(options?: {
     const bestTime =
       curatedDest?.bestTimeToVisit || "Year-round tailored departures";
     const weather = curatedDest?.weatherInfo || null;
+
+    // Ensure unique slug cannot collide with an older legacy id for the same slug
+    await db.execute({
+      sql: "DELETE FROM destinations WHERE slug = ? AND id != ?",
+      args: [cleanSlug, destId],
+    });
 
     await db.execute({
       sql: `INSERT INTO destinations (id, slug, name, country, region, tagline, description, hero_image, is_domestic, is_featured, top_attractions_json, best_time_to_visit, weather_info, updated_at)
@@ -1059,6 +1266,12 @@ export async function runLiveSiteSync(options?: {
     const category = isIndiaDest ? "Domestic Holidays" : "International Holidays";
     const imageUrl = resolveMediaUrl(p.image);
 
+    // Ensure unique slug cannot collide with an older legacy id for the same slug
+    await db.execute({
+      sql: "DELETE FROM tours WHERE slug = ? AND id != ?",
+      args: [cleanSlug, tourId],
+    });
+
     await db.execute({
       sql: `INSERT INTO tours (id, destination_id, slug, title, subtitle, duration_days, duration_nights, price, original_price, featured, category, tour_type, overview, highlights_json, inclusions_json, exclusions_json, itinerary_json, images_json, updated_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, 'Group & Customized', ?, ?, ?, ?, ?, ?, datetime('now'))
@@ -1113,6 +1326,12 @@ export async function runLiveSiteSync(options?: {
       .filter(Boolean);
     const words = plainContent ? plainContent.split(/\s+/).length : 200;
     const readTime = `${Math.max(2, Math.ceil(words / 200))} min read`;
+
+    // Ensure unique slug cannot collide with an older legacy id for the same slug
+    await db.execute({
+      sql: "DELETE FROM blogs WHERE slug = ? AND id != ?",
+      args: [cleanSlug, cleanSlug],
+    });
 
     await db.execute({
       sql: `INSERT INTO blogs (id, slug, title, excerpt, content, cover_image, author, read_time, tags_json, published_at, is_featured, updated_at)
@@ -1187,8 +1406,19 @@ export async function runLiveSiteSync(options?: {
     existingBranches.rows.map((r) => String(r.city || "").trim().toLowerCase())
   );
 
-  for (const br of snapshot.branches) {
-    const cityNorm = br.city.trim().toLowerCase();
+  const branchesToEnsure: LiveBranch[] = [...snapshot.branches];
+  for (const intlBr of INTERNATIONAL_CANONICAL_BRANCHES) {
+    if (
+      !branchesToEnsure.some(
+        (b) => b.city.trim().toLowerCase() === intlBr.city.trim().toLowerCase()
+      )
+    ) {
+      branchesToEnsure.push(intlBr);
+    }
+  }
+
+  for (const br of branchesToEnsure) {
+    const cityNorm = br.city.trim().toLowerCase().split("(")[0].trim();
     const alreadyPresent = [...existingCities].some(
       (c) => c === cityNorm || c.startsWith(cityNorm)
     );
@@ -1236,9 +1466,10 @@ async function main() {
   const args = process.argv.slice(2);
   const force = args.includes("--force");
   const writeSnapshot = args.includes("--write-snapshot");
+  const resetPreserveAdmins = args.includes("--reset-preserve-admins");
 
   try {
-    await runLiveSiteSync({ force, writeSnapshot });
+    await runLiveSiteSync({ force, writeSnapshot, resetPreserveAdmins });
     process.exit(0);
   } catch (error) {
     console.error("Live site sync failed:", error);

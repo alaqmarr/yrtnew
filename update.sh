@@ -131,12 +131,11 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# Phase 3: Dependencies, Schema & Idempotent One-Time Catalog/Reviews Sync
+# Phase 3: Dependencies & Schema Migration
 # ---------------------------------------------------------------------------
-log "Phase 3/7: Installing dependencies, applying schema & checking live data markers"
+log "Phase 3/7: Installing dependencies & applying database schema"
 npm install --legacy-peer-deps
 npm run db:push
-npm run db:sync-live
 
 # ---------------------------------------------------------------------------
 # Phase 4: Guarded One-Time Setup (! -f "$STATE_FILE" or --force-setup)
@@ -212,9 +211,13 @@ EOF
     npm install -g pm2 || warn "Could not globally install pm2 (insufficient permissions). Install pm2 manually or run via systemd/Docker."
   fi
 
-  # 5. One-time live site catalog sync
-  echo "Running one-time live site catalog sync (npm run db:sync-live)..."
-  npm run db:sync-live
+  # 5. One-time database reset (preserving 'users' / admins) & live catalog rewrite
+  echo "Running one-time clean database rewrite (preserving users/admins)..."
+  if [ "$FORCE_SETUP" = "true" ]; then
+    npx tsx src/infrastructure/db/sync-live-site.ts --reset-preserve-admins --force
+  else
+    npx tsx src/infrastructure/db/sync-live-site.ts --reset-preserve-admins
+  fi
 
   # 6. Write completion marker
   cat >"$STATE_FILE" <<EOF
@@ -225,7 +228,8 @@ app_name=${APP_NAME}
 EOF
   echo "One-time setup recorded at $STATE_FILE"
 else
-  log "Phase 4/7: One-time setup already completed ($STATE_FILE found). Skipping."
+  log "Phase 4/7: One-time setup already completed ($STATE_FILE found). Checking incremental live sync markers..."
+  npm run db:sync-live
 fi
 
 # ---------------------------------------------------------------------------
