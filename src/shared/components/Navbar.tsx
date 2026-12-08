@@ -14,7 +14,6 @@ import {
   PhoneCall,
   MapPin,
   Star,
-  Sparkles,
   User,
   LogOut,
   Ticket,
@@ -122,7 +121,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 print:hidden transition-all duration-300 ${
+      className={`sticky top-0 z-40 print:hidden transition-[background-color,border-color,box-shadow] duration-300 ${
         pathname === "/" ? "-mb-16 sm:-mb-20" : ""
       } ${
         isScrolled
@@ -150,20 +149,20 @@ export default function Navbar() {
               <span
                 className={`font-extrabold text-base sm:text-xl tracking-tight transition-colors truncate ${
                   isHeroOverlay
-                    ? "text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] group-hover:text-amber-300"
+                    ? "text-white drop-shadow-nav-logo group-hover:text-amber-300"
                     : "text-slate-900 group-hover:text-amber-600"
                 }`}
               >
                 YELLOW RIBBON
               </span>
               <span
-                className={`text-[8px] sm:text-[10px] tracking-wider sm:tracking-widest uppercase font-semibold flex items-center gap-1 ${
+                className={`text-[8px] sm:text-[10px] sm:tracking-widest font-semibold flex items-center gap-1 ${
                   isHeroOverlay
-                    ? "text-amber-200/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)]"
+                    ? "text-amber-200/95 drop-shadow-nav-sub"
                     : "text-slate-500"
                 }`}
               >
-                TRAVELS & TOURS <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-ping" />
+                TRAVELS & TOURS
               </span>
             </div>
           </Link>
@@ -179,8 +178,8 @@ export default function Navbar() {
                   className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors relative whitespace-nowrap ${
                     isHeroOverlay
                       ? isActive
-                        ? "text-amber-300 font-bold bg-white/15 backdrop-blur-xs drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
-                        : "text-white hover:text-amber-300 hover:bg-white/10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
+                        ? "text-amber-300 font-bold bg-white/15 backdrop-blur-xs drop-shadow-nav-text"
+                        : "text-white hover:text-amber-300 hover:bg-white/10 drop-shadow-nav-text"
                       : isActive
                       ? "text-amber-600 font-semibold bg-amber-50/80"
                       : "text-slate-700 hover:text-amber-600 hover:bg-slate-50"
@@ -212,7 +211,7 @@ export default function Navbar() {
                       ? "text-amber-300 font-bold bg-white/15"
                       : "text-amber-600 font-semibold bg-amber-50/80"
                     : isHeroOverlay
-                    ? "text-white hover:text-amber-300 hover:bg-white/10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
+                    ? "text-white hover:text-amber-300 hover:bg-white/10 drop-shadow-nav-text"
                     : "text-slate-700 hover:text-amber-600 hover:bg-slate-50"
                 }`}
               >
@@ -260,7 +259,7 @@ export default function Navbar() {
                     ? "text-amber-300 font-bold bg-white/15"
                     : "text-amber-600 font-semibold bg-amber-50/80"
                   : isHeroOverlay
-                  ? "text-white hover:text-amber-300 hover:bg-white/10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
+                  ? "text-white hover:text-amber-300 hover:bg-white/10 drop-shadow-nav-text"
                   : "text-slate-700 hover:text-amber-600 hover:bg-slate-50"
               }`}
             >
@@ -280,16 +279,16 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setUserDropdown((prev) => !prev)}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-2xl transition-all shadow-xs ${
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-2xl transition-colors shadow-xs min-w-0 ${
                     isHeroOverlay
                       ? "bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30"
                       : "bg-amber-50 hover:bg-amber-100 text-slate-900 border border-amber-300/60"
                   }`}
                 >
-                  <div className="w-7 h-7 rounded-xl bg-amber-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-xs">
+                  <div className="w-7 h-7 rounded-xl bg-amber-500 text-slate-950 font-black text-xs flex items-center justify-center shadow-xs shrink-0">
                     {userInitial}
                   </div>
-                  <span className="text-xs font-bold">{firstName}</span>
+                  <span className="text-xs font-bold max-w-[120px] truncate">{firstName}</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
                       userDropdown
@@ -385,7 +384,7 @@ export default function Navbar() {
                           onClick={() => setUserDropdown(false)}
                           className="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-amber-700 bg-amber-50/70 hover:bg-amber-100 rounded-xl mt-1"
                         >
-                          <Sparkles className="w-4 h-4 text-amber-600" />
+                          <LayoutDashboard className="w-4 h-4 text-amber-600" aria-hidden="true" />
                           <span>Admin Console</span>
                         </Link>
                       )}
@@ -409,7 +408,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/account/login"
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-xs ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors shadow-xs ${
                   isHeroOverlay
                     ? "text-white bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30"
                     : "text-slate-700 hover:text-amber-600 hover:bg-amber-50/70 border border-slate-200/80"
@@ -437,7 +436,7 @@ export default function Navbar() {
               href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels,%20I%20am%20interested%20in%20a%20tour%20package."
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 text-white bg-[#25D366] hover:bg-[#20bd5a] rounded-full transition-all shadow-sm hover:scale-105 active:scale-95 flex items-center justify-center"
+              className="p-2.5 text-white bg-brand-whatsapp hover:bg-brand-whatsappDark rounded-full transition-transform shadow-sm hover:scale-105 active:scale-95 flex items-center justify-center"
               title="Chat on WhatsApp"
               aria-label="Chat on WhatsApp"
             >
@@ -446,9 +445,9 @@ export default function Navbar() {
 
             <Link
               href="/tours"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:opacity-95 shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 transition-all transform hover:-translate-y-0.5 whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:opacity-95 shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 transition-[transform,opacity,box-shadow] transform hover:-translate-y-0.5 whitespace-nowrap"
             >
-              <Sparkles className="w-4 h-4" />
+              <Compass className="w-4 h-4" aria-hidden="true" />
               <span>Explore Tours</span>
             </Link>
           </div>
@@ -470,7 +469,7 @@ export default function Navbar() {
               href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 sm:p-2 text-white bg-[#25D366] hover:bg-[#20bd5a] rounded-full transition-colors"
+              className="p-1.5 sm:p-2 text-white bg-brand-whatsapp hover:bg-brand-whatsappDark rounded-full transition-colors"
               title="Chat on WhatsApp"
               aria-label="Chat on WhatsApp"
             >
@@ -496,23 +495,23 @@ export default function Navbar() {
         <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 animate-in slide-in-from-top-4 duration-200">
           <div className="space-y-1">
             {/* Mobile Client Portal Banner */}
-            <div className="p-3 mb-2 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 font-black text-xs flex items-center justify-center">
+            <div className="p-3 mb-2 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-between gap-2 min-w-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">
                   {userInitial}
                 </div>
-                <div>
-                  <div className="font-bold text-xs text-slate-900">
+                <div className="min-w-0">
+                  <div className="font-bold text-xs text-slate-900 truncate">
                     {session?.user ? session.user.name : "Traveler Portal"}
                   </div>
-                  <div className="text-[10px] text-slate-500">
+                  <div className="text-[10px] text-slate-500 truncate">
                     {session?.user ? "Manage bookings & tickets" : "Sign in to view journeys"}
                   </div>
                 </div>
               </div>
               <Link
                 href="/account"
-                className="px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-xs"
+                className="px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-xs shrink-0 whitespace-nowrap"
               >
                 {session?.user ? "Dashboard" : "Sign In"}
               </Link>
@@ -533,7 +532,7 @@ export default function Navbar() {
             ))}
 
             <div className="pt-2 border-t border-slate-100">
-              <div className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+              <div className="px-4 py-1.5 text-xs font-bold text-slate-400">
                 Company & Guides
               </div>
               {aboutSubLinks.map((sub) => (
@@ -566,7 +565,7 @@ export default function Navbar() {
               href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels,%20I%20would%20like%20to%20plan%20a%20holiday%20trip!"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-sm transition-colors"
+              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-whatsapp hover:bg-brand-whatsappDark shadow-sm transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4 fill-white" />
               <span>WhatsApp Consultation</span>

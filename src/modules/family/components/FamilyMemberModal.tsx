@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, User, Heart, Calendar, ShieldCheck, Mail, Phone, Utensils, KeyRound, Sparkles, Loader2 } from "lucide-react";
+import { X, User, Heart, Calendar, ShieldCheck, Mail, Phone, Utensils, KeyRound, Loader2 } from "lucide-react";
 import { FamilyMember, FamilyRelationship, AgeGroup } from "../domain/family.entity";
 
 interface FamilyMemberModalProps {
@@ -192,10 +192,6 @@ export default function FamilyMemberModal({
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-            <Heart className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-            <span>Family Travel Group</span>
-          </div>
           <h3 className="text-xl font-black mt-1 text-white tracking-tight">
             {editingMember ? "Edit Family Member" : "Add Family Member"}
           </h3>
@@ -214,7 +210,7 @@ export default function FamilyMemberModal({
 
           {/* Section 1: Basic Info */}
           <div className="space-y-3">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="text-[11px] font-bold text-slate-400">
               Personal Information
             </div>
 
@@ -311,7 +307,7 @@ export default function FamilyMemberModal({
 
           {/* Section 2: Contact Information */}
           <div className="space-y-3 pt-3 border-t border-slate-100">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="text-[11px] font-bold text-slate-400">
               Contact & Travel Documents
             </div>
 
@@ -353,7 +349,7 @@ export default function FamilyMemberModal({
                   value={passportNumber}
                   onChange={(e) => setPassportNumber(e.target.value.toUpperCase())}
                   placeholder="e.g. Z1234567"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-mono uppercase tracking-wider font-semibold focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-mono font-semibold focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
                 />
               </div>
 
@@ -472,7 +468,7 @@ export default function FamilyMemberModal({
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 shadow-md shadow-amber-500/20 active:scale-[0.98] transition-all flex items-center gap-2 disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 shadow-md shadow-amber-500/20 active:scale-[0.98] transition-[transform,color,background-color,border-color,box-shadow] flex items-center gap-2 disabled:opacity-50"
             >
               {loading ? (
                 <>

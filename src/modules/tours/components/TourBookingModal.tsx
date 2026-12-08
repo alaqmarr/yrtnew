@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { Tour } from "../domain/tour.entity";
-import { X, Calendar, Users, Phone, Mail, User, CheckCircle2, Sparkles, UserCheck } from "lucide-react";
+import { X, Calendar, Users, Phone, Mail, User, CheckCircle2, UserCheck } from "lucide-react";
 import WhatsAppIcon from "@/shared/components/WhatsAppIcon";
 
 interface TourBookingModalProps {
@@ -124,9 +124,6 @@ export default function TourBookingModal({ tour, isOpen, onClose }: TourBookingM
           >
             <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
-          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-yellow-100">
-            <Sparkles className="w-3.5 h-3.5" /> Fast Inquiry & Quote
-          </div>
           <h3 className="text-lg sm:text-xl font-bold mt-1 text-white leading-snug pr-8">
             {tour.title}
           </h3>
@@ -154,7 +151,7 @@ export default function TourBookingModal({ tour, isOpen, onClose }: TourBookingM
                   href={`https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels,%20I%20just%20submitted%20an%20inquiry%20for%20${encodeURIComponent(tour.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2.5 sm:py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors"
+                  className="w-full py-2.5 sm:py-3 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors"
                 >
                   <WhatsAppIcon className="w-4 h-4 fill-white" />
                   <span>Connect on WhatsApp Instantly</span>
@@ -187,7 +184,7 @@ export default function TourBookingModal({ tour, isOpen, onClose }: TourBookingM
 
                   {familyMembers.length > 0 && (
                     <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                      <label className="block text-[10px] font-bold text-slate-600">
                         Book For:
                       </label>
                       <select
@@ -208,7 +205,7 @@ export default function TourBookingModal({ tour, isOpen, onClose }: TourBookingM
               )}
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
                   Full Name *
                 </label>
                 <div className="relative">
@@ -226,7 +223,7 @@ export default function TourBookingModal({ tour, isOpen, onClose }: TourBookingM
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
                     Phone / WhatsApp *
                   </label>
                   <div className="relative">
@@ -243,7 +240,7 @@ export default function TourBookingModal({ tour, isOpen, onClose }: TourBookingM
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
                     Email Address *
                   </label>
                   <div className="relative">
@@ -262,7 +259,7 @@ export default function TourBookingModal({ tour, isOpen, onClose }: TourBookingM
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
                     Preferred Travel Date *
                   </label>
                   <div className="relative">
@@ -278,7 +275,7 @@ export default function TourBookingModal({ tour, isOpen, onClose }: TourBookingM
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
                     Travelers Count *
                   </label>
                   <div className="relative">
@@ -297,7 +294,7 @@ export default function TourBookingModal({ tour, isOpen, onClose }: TourBookingM
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
                   Customization Requests (Optional)
                 </label>
                 <textarea
@@ -323,7 +320,7 @@ export default function TourBookingModal({ tour, isOpen, onClose }: TourBookingM
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded-xl font-bold text-xs sm:text-sm text-slate-950 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 active:scale-[0.99] shadow-md shadow-amber-500/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl font-bold text-xs sm:text-sm text-slate-950 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 active:scale-[0.99] shadow-md shadow-amber-500/20 transition-[transform,color,background-color,border-color,box-shadow] disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? "Submitting Inquiry..." : "Submit Booking Inquiry"}
               </button>

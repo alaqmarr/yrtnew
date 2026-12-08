@@ -4,9 +4,10 @@ import { Plane, ShieldCheck, Clock, Award, PhoneCall, CheckCircle, HelpCircle } 
 import WhatsAppIcon from "@/shared/components/WhatsAppIcon";
 
 export const metadata = {
-  title: "Flight Bookings & Tickets | Yellow Ribbon Travels",
+  title: "Flight Bookings & Tickets",
   description:
     "Book domestic and international flights with Yellow Ribbon Travels. Access negotiated corporate fares, instant ticketing, 24/7 web check-in, and zero hidden fees.",
+  alternates: { canonical: "/flight-bookings" },
 };
 
 export default function FlightBookingsPage() {
@@ -34,11 +35,8 @@ export default function FlightBookingsPage() {
       <Breadcrumbs items={[{ label: "Flight Bookings Desk" }]} />
       {/* Header */}
       <div className="text-center max-w-4xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-50 text-cyan-700 border border-cyan-200">
-          <Plane className="w-3.5 h-3.5 rotate-45" /> IATA Verified Aviation Desk
-        </div>
         <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black text-slate-950 tracking-tight">
-          Seamless Domestic & International Flights
+          Direct Domestic & International Flight Desk
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
           Skip hidden online convenience surcharges. Enjoy personalized flight routing, special baggage allowances, and direct human ticketing assistance for every departure.
@@ -121,7 +119,7 @@ export default function FlightBookingsPage() {
       {/* Emergency Hotline Banner */}
       <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="space-y-1 text-center sm:text-left">
-          <div className="text-xs font-semibold text-amber-400 uppercase tracking-wider">
+          <div className="text-xs font-semibold text-amber-400">
             Urgent Same-Day Flight Need?
           </div>
           <div className="text-lg font-bold text-white">
@@ -134,7 +132,7 @@ export default function FlightBookingsPage() {
             href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels,%20I%20need%20urgent%20flight%20ticketing%20assistance."
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-full font-bold text-xs sm:text-sm bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-md flex items-center gap-2 transition-transform hover:scale-105"
+            className="px-6 py-3 rounded-full font-bold text-xs sm:text-sm bg-brand-whatsapp hover:bg-brand-whatsappDark text-white shadow-md flex items-center gap-2 transition-transform hover:scale-105"
           >
             <WhatsAppIcon className="w-4 h-4 fill-white" />
             <span>WhatsApp Aviation Desk</span>

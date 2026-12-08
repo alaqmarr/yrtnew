@@ -140,10 +140,8 @@ export default function BetaLabView({
     <div className="w-full max-w-[1920px] 2xl:max-w-[2160px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 py-10 space-y-12">
       {/* Header Banner */}
       <div className="bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-slate-800">
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
-        
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/30">
             <FlaskConical className="w-3.5 h-3.5" />
             <span>Yellow Ribbon Travels QA & Beta Test Suite</span>
           </div>
@@ -161,13 +159,13 @@ export default function BetaLabView({
             <div className="bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl flex items-center gap-2">
               <span className="text-slate-400">Database Active Mode:</span>
               <strong className={razorpayMode === "live" ? "text-emerald-400" : "text-amber-400"}>
-                {razorpayMode === "live" ? "🟢 LIVE" : "🟡 TEST / SANDBOX"}
+                {razorpayMode === "live" ? "LIVE" : "TEST / SANDBOX"}
               </strong>
             </div>
 
             <div className="bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl flex items-center gap-2">
               <span className="text-slate-400">Beta Suite Mode:</span>
-              <strong className="text-amber-300">🧪 Strictly Test Credentials</strong>
+              <strong className="text-amber-300">Strictly Test Credentials</strong>
             </div>
 
             <div className="bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl flex items-center gap-2">
@@ -193,8 +191,8 @@ export default function BetaLabView({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Card 1: /beta/pay */}
-          <div className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-amber-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5 relative">
-            <span className="absolute -top-3 right-6 bg-amber-500 text-white text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow-sm">
+          <div className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-amber-200 shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between space-y-5 relative">
+            <span className="absolute -top-3 right-6 bg-amber-500 text-white text-[10px] font-black px-3 py-0.5 rounded-full shadow-sm">
               Primary Request
             </span>
 
@@ -222,7 +220,7 @@ export default function BetaLabView({
           </div>
 
           {/* Card 2: /beta/pay/[code] */}
-          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5">
+          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6" />
@@ -247,7 +245,7 @@ export default function BetaLabView({
           </div>
 
           {/* Card 3: Itinerary PDF Letterhead */}
-          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5">
+          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
                 <Compass className="w-6 h-6" />
@@ -272,7 +270,7 @@ export default function BetaLabView({
           </div>
 
           {/* Card 4: Invoice PDF Letterhead */}
-          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5">
+          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
                 <FileText className="w-6 h-6" />
@@ -297,7 +295,7 @@ export default function BetaLabView({
           </div>
 
           {/* Card 5: SMTP Test Tool */}
-          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5">
+          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
                 <Mail className="w-6 h-6" />
@@ -322,7 +320,7 @@ export default function BetaLabView({
           </div>
 
           {/* Card 6: Database Settings */}
-          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5">
+          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
                 <Server className="w-6 h-6" />
@@ -363,7 +361,7 @@ export default function BetaLabView({
           {/* Card 1 */}
           <div
             onClick={() => copyToClipboard("4111 1111 1111 1111", "card_success")}
-            className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50/60 hover:border-amber-300 transition-all cursor-pointer group"
+            className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50/60 hover:border-amber-300 transition-colors cursor-pointer group"
           >
             <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
               <span className="font-semibold">Test Visa / MasterCard</span>
@@ -379,7 +377,7 @@ export default function BetaLabView({
           {/* Card 2 */}
           <div
             onClick={() => copyToClipboard("success@razorpay", "upi_success")}
-            className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50/60 hover:border-amber-300 transition-all cursor-pointer group"
+            className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50/60 hover:border-amber-300 transition-colors cursor-pointer group"
           >
             <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
               <span className="font-semibold">Instant UPI Handle</span>
@@ -395,7 +393,7 @@ export default function BetaLabView({
           {/* Card 3 */}
           <div
             onClick={() => copyToClipboard("failure@razorpay", "upi_fail")}
-            className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50/60 hover:border-amber-300 transition-all cursor-pointer group"
+            className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50/60 hover:border-amber-300 transition-colors cursor-pointer group"
           >
             <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
               <span className="font-semibold">Simulate Failure UPI</span>
@@ -411,7 +409,7 @@ export default function BetaLabView({
           {/* Card 4 */}
           <div
             onClick={() => copyToClipboard("123456", "otp")}
-            className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50/60 hover:border-amber-300 transition-all cursor-pointer group"
+            className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50/60 hover:border-amber-300 transition-colors cursor-pointer group"
           >
             <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
               <span className="font-semibold">Test 3D Secure OTP</span>

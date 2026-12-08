@@ -463,7 +463,7 @@ export default function AdminToursManager({
 
         <button
           onClick={() => openCreateModal(false)}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-yellow to-amber-500 hover:opacity-95 shadow-md shadow-amber-500/20 transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-yellow to-amber-500 hover:opacity-95 shadow-md shadow-amber-500/20 transition-[color,background-color,border-color,box-shadow] cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Package</span>
@@ -474,7 +474,7 @@ export default function AdminToursManager({
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-600">
-            <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200">
+            <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 border-b border-slate-200">
               <tr>
                 <th className="py-4 px-6">Tour Package</th>
                 <th className="py-4 px-6">Destination</th>
@@ -668,7 +668,7 @@ export default function AdminToursManager({
                 {/* SECTION 1: Package Overview & Pricing */}
                 <div ref={overviewSectionRef} className="space-y-4">
                   <div className="border-b border-slate-200 pb-2">
-                    <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                    <h4 className="text-xs font-extrabold text-slate-400">
                       1. Package Overview, Duration & Pricing
                     </h4>
                   </div>
@@ -923,12 +923,12 @@ export default function AdminToursManager({
                       return (
                         <div
                           key={index}
-                          className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden transition-all"
+                          className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden transition-[color,background-color,border-color,box-shadow]"
                         >
                           {/* Day Header Bar */}
                           <div className="p-3 sm:px-4 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                              <span className="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider bg-slate-900 text-amber-400">
+                              <span className="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-black bg-slate-900 text-amber-400">
                                 Day {String(item.day).padStart(2, "0")}
                               </span>
                               <input
@@ -1179,7 +1179,7 @@ export default function AdminToursManager({
                 {/* SECTION 3: Highlights, Inclusions & Photos */}
                 <div ref={inclusionsSectionRef} className="space-y-4">
                   <div className="border-b border-slate-200 pb-2">
-                    <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                    <h4 className="text-xs font-extrabold text-slate-400">
                       3. Package Highlights, Inclusions, Exclusions & Gallery
                     </h4>
                   </div>
@@ -1271,7 +1271,7 @@ export default function AdminToursManager({
                 </div>
               </div>
 
-              <div className="p-4 px-6 border-t border-slate-100 bg-white/95 backdrop-blur-xs flex items-center justify-between gap-3 shrink-0 rounded-b-3xl shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
+              <div className="p-4 px-6 border-t border-slate-100 bg-white/95 backdrop-blur-xs flex items-center justify-between gap-3 shrink-0 rounded-b-3xl shadow-sticky-top">
                 <div className="text-xs text-slate-500 font-medium">
                   <span className="font-bold text-slate-800">
                     {formData.itinerary.length} Days

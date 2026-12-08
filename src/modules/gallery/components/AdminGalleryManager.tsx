@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { GalleryItem } from "../domain/gallery.entity";
-import { Upload, Trash2, Camera, Sparkles, X, CheckCircle, Tag, Eye } from "lucide-react";
+import { Upload, Trash2, Camera, X, CheckCircle, Tag, Eye } from "lucide-react";
 
 interface AdminGalleryManagerProps {
   initialItems: GalleryItem[];
@@ -299,7 +299,7 @@ export default function AdminGalleryManager({ initialItems }: AdminGalleryManage
                 </button>
               </div>
               <div className="p-2.5">
-                <span className="text-[10px] font-bold text-amber-600 uppercase block truncate">
+                <span className="text-[10px] font-bold text-amber-600 block truncate">
                   {item.category}
                 </span>
                 <div className="text-xs font-semibold text-slate-900 truncate" title={item.title}>

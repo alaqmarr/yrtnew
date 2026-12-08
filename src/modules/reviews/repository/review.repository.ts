@@ -19,7 +19,11 @@ function mapRowToReview(row: Record<string, unknown>): Review {
 }
 
 export class ReviewRepository {
-  async findAll(options?: { publishedOnly?: boolean; minRating?: number }): Promise<Review[]> {
+  async findAll(options?: {
+    publishedOnly?: boolean;
+    minRating?: number;
+    limit?: number;
+  }): Promise<Review[]> {
     let sql = "SELECT * FROM reviews WHERE 1=1";
     const args: (string | number)[] = [];
 
@@ -31,7 +35,12 @@ export class ReviewRepository {
       args.push(options.minRating);
     }
 
-    sql += " ORDER BY review_date DESC, rating DESC";
+    sql += " ORDER BY review_date DESC, rating DESC, length(comment) DESC";
+
+    if (options?.limit && options.limit > 0) {
+      sql += " LIMIT ?";
+      args.push(options.limit);
+    }
 
     const res = await db.execute({ sql, args });
     return res.rows.map((r) => mapRowToReview(r as unknown as Record<string, unknown>));
@@ -56,7 +65,7 @@ export class ReviewRepository {
       args: [
         id,
         data.author_name ?? "Anonymous Traveler",
-        data.author_avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.author_name || "Traveler")}`,
+        data.author_avatar || "",
         data.rating ?? 5,
         now.split("T")[0],
         data.comment ?? "",

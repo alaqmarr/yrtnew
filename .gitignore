@@ -93,3 +93,7 @@ next-env.d.ts
 ehthumbs.db
 Thumbs.db
 Desktop.ini
+
+# Local Audit Logs
+.hallmark/
+.impeccable

@@ -3,7 +3,7 @@ import Breadcrumbs from "@/shared/components/Breadcrumbs";
 import { FileText, CheckCircle, Scale, ShieldAlert, Globe } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Yellow Ribbon Travels",
+  title: "Terms & Conditions",
   description:
     "Terms and Conditions, booking agreements, passenger responsibilities, GST & TCS regulations, and legal terms for travel with Yellow Ribbon Travels.",
   alternates: {
@@ -13,19 +13,15 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="w-full bg-[#FCFDFE] py-10 sm:py-16">
+    <div className="w-full bg-brand-surface py-10 sm:py-16">
       <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Breadcrumbs */}
         <Breadcrumbs items={[{ label: "Terms & Conditions" }]} />
 
         {/* Header */}
         <div className="space-y-3 border-b border-slate-200 pb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 text-xs font-bold uppercase tracking-wider">
-            <Scale className="w-3.5 h-3.5 text-cyan-600" />
-            <span>Legal Agreement</span>
-          </div>
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Terms & Conditions of Service
+            Terms &amp; Conditions of Service
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
             Last updated: October 2026 • Please read carefully before booking any tour, flight, or holiday package.

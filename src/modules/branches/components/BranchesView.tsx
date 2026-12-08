@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
+import dynamic from "next/dynamic";
 import { Branch } from "../domain/branch.entity";
 import BranchCard from "./BranchCard";
 import NearestBranchFinder from "./NearestBranchFinder";
@@ -8,12 +9,26 @@ import {
   Globe2,
   Search,
   MapPin,
-  Sparkles,
-  Building2,
   Navigation,
-  ArrowUpDown,
+  X,
 } from "lucide-react";
-import { BranchWithDistance, UserLocation } from "../utils/geo";
+import {
+  BranchWithDistance,
+  Coordinates,
+  UserLocation,
+  getBranchCoordinates,
+} from "../utils/geo";
+import { getMapboxAccessToken, getMapboxMultiPinStaticUrl } from "../utils/map-url";
+
+const MapboxBranchMap = dynamic(() => import("./MapboxBranchMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full bg-slate-900 flex flex-col items-center justify-center gap-2 text-slate-300">
+      <MapPin className="w-7 h-7 text-amber-400" aria-hidden="true" />
+      <span className="text-xs font-semibold">Loading Interactive Mapbox Network…</span>
+    </div>
+  ),
+});
 
 interface BranchesViewProps {
   branches: Branch[];
@@ -25,6 +40,8 @@ export default function BranchesView({ branches }: BranchesViewProps) {
   const [rankedBranches, setRankedBranches] = useState<BranchWithDistance[] | null>(null);
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
   const [sortByDistance, setSortByDistance] = useState<boolean>(true);
+  const [showNetworkMap, setShowNetworkMap] = useState<boolean>(false);
+  const [networkImgFailed, setNetworkImgFailed] = useState<boolean>(false);
 
   const handleRankedChange = useCallback(
     (ranked: BranchWithDistance[] | null, loc: UserLocation | null) => {
@@ -82,6 +99,30 @@ export default function BranchesView({ branches }: BranchesViewProps) {
     return list;
   }, [branches, domesticBranches, intlBranches, filter, searchQuery]);
 
+  const mappableBranches = useMemo(
+    () =>
+      displayedBranches
+        .map((branch) => {
+          const coords = getBranchCoordinates(branch);
+          return coords ? { branch, coords } : null;
+        })
+        .filter((item): item is { branch: Branch; coords: Coordinates } => item !== null),
+    [displayedBranches]
+  );
+
+  const hasMapbox = Boolean(getMapboxAccessToken());
+  const networkStaticUrl = useMemo(
+    () =>
+      getMapboxMultiPinStaticUrl(
+        mappableBranches.map(({ branch, coords }) => ({
+          lat: coords.lat,
+          lng: coords.lng,
+          pinColor: branch.is_international ? "0891b2" : "f59e0b",
+        }))
+      ),
+    [mappableBranches]
+  );
+
   return (
     <div className="space-y-8 sm:space-y-10">
       {/* Nearest Branch Finder Spotlight & Geolocation Prompt */}
@@ -96,7 +137,7 @@ export default function BranchesView({ branches }: BranchesViewProps) {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setFilter("all")}
-            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-xs ${
+            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-[color,background-color,border-color,box-shadow] shadow-xs ${
               filter === "all"
                 ? "bg-slate-900/90 text-white backdrop-blur-md border border-slate-700 shadow-md scale-105"
                 : "bg-white/75 hover:bg-white text-slate-700 backdrop-blur-sm border border-slate-200 hover:border-slate-300"
@@ -107,19 +148,18 @@ export default function BranchesView({ branches }: BranchesViewProps) {
 
           <button
             onClick={() => setFilter("domestic")}
-            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 ${
+            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-[color,background-color,border-color,box-shadow] shadow-xs flex items-center gap-1.5 ${
               filter === "domestic"
                 ? "bg-amber-500/90 text-white backdrop-blur-md border border-amber-400 shadow-md scale-105"
                 : "bg-white/75 hover:bg-white text-slate-700 backdrop-blur-sm border border-slate-200 hover:border-slate-300"
             }`}
           >
-            <span>🇮🇳</span>
             <span>India ({domesticBranches.length})</span>
           </button>
 
           <button
             onClick={() => setFilter("international")}
-            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 ${
+            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-[color,background-color,border-color,box-shadow] shadow-xs flex items-center gap-1.5 ${
               filter === "international"
                 ? "bg-cyan-600/90 text-white backdrop-blur-md border border-cyan-500 shadow-md scale-105"
                 : "bg-white/75 hover:bg-white text-slate-700 backdrop-blur-sm border border-slate-200 hover:border-slate-300"
@@ -133,7 +173,7 @@ export default function BranchesView({ branches }: BranchesViewProps) {
           {userLocation && (
             <button
               onClick={() => setSortByDistance(!sortByDistance)}
-              className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 ${
+              className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-[color,background-color,border-color,box-shadow] shadow-xs flex items-center gap-1.5 ${
                 sortByDistance
                   ? "bg-amber-100 text-amber-900 border border-amber-300 shadow-sm"
                   : "bg-white/75 hover:bg-white text-slate-600 border border-slate-200"
@@ -154,7 +194,7 @@ export default function BranchesView({ branches }: BranchesViewProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search city, state, country..."
-            className="w-full pl-9 pr-4 py-2.5 rounded-2xl border border-slate-200/80 bg-white/80 backdrop-blur-sm text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 focus:bg-white transition-all shadow-xs"
+            className="w-full pl-9 pr-4 py-2.5 rounded-2xl border border-slate-200/80 bg-white/80 backdrop-blur-sm text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 focus:bg-white transition-[color,background-color,border-color,box-shadow] shadow-xs"
           />
           {searchQuery && (
             <button
@@ -167,7 +207,86 @@ export default function BranchesView({ branches }: BranchesViewProps) {
         </div>
       </div>
 
-      {/* Grid of Map-Integrated Cards - Persistent DOM keeps iframes loaded & warm with 0ms tab shuffle */}
+      {/* Interactive Global Branch Map Explorer (Mapbox Static Preview -> Live Mapbox GL on Click) */}
+      {hasMapbox && mappableBranches.length > 0 && (
+        <div className="rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 shadow-card">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-white border-b border-slate-200/80">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-full bg-amber-500/10 border border-amber-300/50 flex items-center justify-center shrink-0">
+                <MapPin className="w-4 h-4 text-amber-600" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-sm font-black text-slate-950 truncate">
+                  Global Branch Map ({mappableBranches.length} Locations)
+                </h2>
+                <p className="text-[11px] text-slate-500 truncate">
+                  {showNetworkMap
+                    ? "Select any office pin or city button to zoom in and view directions"
+                    : "Preview across India, UAE, UK, and Singapore • click to launch interactive map"}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowNetworkMap((prev) => !prev)}
+              className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                showNetworkMap
+                  ? "bg-slate-900 text-white hover:bg-slate-800"
+                  : "bg-amber-400 text-slate-950 hover:bg-amber-300 shadow-xs"
+              }`}
+            >
+              {showNetworkMap ? (
+                <>
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Collapse Map</span>
+                </>
+              ) : (
+                <>
+                  <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Launch Interactive Map</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {showNetworkMap ? (
+            <div className="w-full h-[380px] sm:h-[440px]">
+              <MapboxBranchMap mode="network" branches={mappableBranches} />
+            </div>
+          ) : (
+            <div className="relative w-full h-56 sm:h-72 bg-slate-900 overflow-hidden">
+              {networkStaticUrl && !networkImgFailed ? (
+                <img
+                  src={networkStaticUrl}
+                  alt="Mapbox global map of Yellow Ribbon Travels branch offices"
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => setNetworkImgFailed(true)}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-slate-900 via-slate-800 to-cyan-950" />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent pointer-events-none" />
+              <div className="card-frost-dock absolute inset-x-0 bottom-0 px-5 py-3 flex items-center justify-between gap-3">
+                <span className="text-xs font-medium text-white/95 truncate">
+                  Amber pins: India Offices • Cyan pins: International Offices
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowNetworkMap(true)}
+                  className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-900 hover:bg-amber-300 transition-colors cursor-pointer shrink-0"
+                >
+                  Open Live Map
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Grid of Map-Integrated Cards - Persistent DOM keeps loaded maps warm with 0ms tab shuffle */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-7 sm:gap-8 w-full">
         {branchesToRender.map((branch) => {
           const isCategoryMatch =

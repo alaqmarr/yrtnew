@@ -16,7 +16,6 @@ import {
   Plane,
   Plus,
   ShieldCheck,
-  Sparkles,
   Ticket,
   User,
   Users,
@@ -118,9 +117,6 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
     <div className="space-y-8 sm:space-y-10">
       {/* 1. TOP CLIENT HEADER CARD */}
       <div className="rounded-3xl p-6 sm:p-8 lg:p-10 bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/70 text-white shadow-2xl border border-white/10 relative overflow-hidden">
-        {/* Subtle Decorative Background Glow */}
-        <div className="absolute right-0 top-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-4 sm:gap-6">
             {/* Avatar Pill */}
@@ -133,8 +129,8 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
                   Namaste, {profile.name}
                 </h1>
-                <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-sm flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-slate-950" />
+                <span className="px-3 py-1 rounded-full text-[11px] font-black bg-amber-400 text-slate-950 shadow-sm flex items-center gap-1">
+                  <ShieldCheck className="w-3 h-3 text-slate-950" aria-hidden="true" />
                   Privilege Traveler
                 </span>
               </div>
@@ -158,7 +154,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={() => setIsTicketModalOpen(true)}
-              className="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-md shadow-amber-500/20 transition-all flex items-center gap-2 hover:scale-105 active:scale-95"
+              className="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-md shadow-amber-500/20 transition-[transform,color,background-color,border-color,box-shadow] flex items-center gap-2 hover:scale-105 active:scale-95"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
               <span>Raise Ticket</span>
@@ -168,7 +164,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
               href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Concierge,%20I%20am%20a%20registered%20client%20requesting%20assistance."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-500/20 transition-all flex items-center gap-2 hover:scale-105 active:scale-95"
+              className="px-4 py-2.5 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-500/20 transition-[transform,color,background-color,border-color,box-shadow] flex items-center gap-2 hover:scale-105 active:scale-95"
             >
               <WhatsAppIcon className="w-4 h-4 fill-white" />
               <span>Concierge Desk</span>
@@ -176,7 +172,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
 
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white font-semibold text-xs transition-all flex items-center gap-1.5 border border-white/15"
+              className="px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white font-semibold text-xs transition-colors flex items-center gap-1.5 border border-white/15"
               title="Sign Out of Portal"
             >
               <LogOut className="w-4 h-4" />
@@ -190,7 +186,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4">
         <button
           onClick={() => setActiveTab("itineraries")}
-          className={`p-4 sm:p-5 rounded-2xl border text-left transition-all ${
+          className={`p-4 sm:p-5 rounded-2xl border text-left transition-colors ${
             activeTab === "itineraries"
               ? "bg-amber-500 text-white border-amber-600 shadow-lg shadow-amber-500/25 scale-[1.02]"
               : "bg-white/95 backdrop-blur-md border-slate-200/90 hover:border-amber-400 hover:shadow-md"
@@ -207,7 +203,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
 
         <button
           onClick={() => setActiveTab("bookings")}
-          className={`p-4 sm:p-5 rounded-2xl border text-left transition-all ${
+          className={`p-4 sm:p-5 rounded-2xl border text-left transition-colors ${
             activeTab === "bookings"
               ? "bg-amber-600 text-white border-amber-700 shadow-lg shadow-amber-600/25 scale-[1.02]"
               : "bg-white/95 backdrop-blur-md border-slate-200/90 hover:border-amber-400 hover:shadow-md"
@@ -224,7 +220,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
 
         <button
           onClick={() => setActiveTab("bookings")}
-          className={`p-4 sm:p-5 rounded-2xl border text-left transition-all ${
+          className={`p-4 sm:p-5 rounded-2xl border text-left transition-colors ${
             activeTab === "bookings"
               ? "bg-cyan-600 text-white border-cyan-700 shadow-lg shadow-cyan-600/25 scale-[1.02]"
               : "bg-white/95 backdrop-blur-md border-slate-200/90 hover:border-cyan-400 hover:shadow-md"
@@ -241,7 +237,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
 
         <button
           onClick={() => setActiveTab("payments")}
-          className={`p-4 sm:p-5 rounded-2xl border text-left transition-all ${
+          className={`p-4 sm:p-5 rounded-2xl border text-left transition-colors ${
             activeTab === "payments"
               ? "bg-emerald-600 text-white border-emerald-700 shadow-lg shadow-emerald-600/25 scale-[1.02]"
               : "bg-white/95 backdrop-blur-md border-slate-200/90 hover:border-emerald-400 hover:shadow-md"
@@ -258,7 +254,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
 
         <button
           onClick={() => setActiveTab("tickets")}
-          className={`p-4 sm:p-5 rounded-2xl border text-left transition-all ${
+          className={`p-4 sm:p-5 rounded-2xl border text-left transition-colors ${
             activeTab === "tickets"
               ? "bg-indigo-600 text-white border-indigo-700 shadow-lg shadow-indigo-600/25 scale-[1.02]"
               : "bg-white/95 backdrop-blur-md border-slate-200/90 hover:border-indigo-400 hover:shadow-md"
@@ -275,7 +271,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
 
         <button
           onClick={() => setActiveTab("favorites")}
-          className={`p-4 sm:p-5 rounded-2xl border text-left transition-all ${
+          className={`p-4 sm:p-5 rounded-2xl border text-left transition-colors ${
             activeTab === "favorites"
               ? "bg-rose-500 text-white border-rose-600 shadow-lg shadow-rose-500/25 scale-[1.02]"
               : "bg-white/95 backdrop-blur-md border-slate-200/90 hover:border-rose-400 hover:shadow-md"
@@ -292,7 +288,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
 
         <button
           onClick={() => setActiveTab("family")}
-          className={`p-4 sm:p-5 rounded-2xl border text-left transition-all ${
+          className={`p-4 sm:p-5 rounded-2xl border text-left transition-colors ${
             activeTab === "family"
               ? "bg-purple-600 text-white border-purple-700 shadow-lg shadow-purple-600/25 scale-[1.02]"
               : "bg-white/95 backdrop-blur-md border-slate-200/90 hover:border-purple-400 hover:shadow-md"
@@ -314,79 +310,79 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
       <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto pb-2 scrollbar-none">
         <button
           onClick={() => setActiveTab("overview")}
-          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
             activeTab === "overview"
               ? "bg-slate-900 text-white shadow-md"
               : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
-          🌟 Portal Overview
+          Portal Overview
         </button>
 
         <button
           onClick={() => setActiveTab("itineraries")}
-          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
             activeTab === "itineraries"
               ? "bg-slate-900 text-white shadow-md"
               : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
-          📜 Holiday Quotes ({itineraries.length})
+          Holiday Quotes ({itineraries.length})
         </button>
 
         <button
           onClick={() => setActiveTab("bookings")}
-          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
             activeTab === "bookings"
               ? "bg-slate-900 text-white shadow-md"
               : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
-          🧳 Bookings & Flights ({bookings.length + flights.length})
+          Bookings &amp; Flights ({bookings.length + flights.length})
         </button>
 
         <button
           onClick={() => setActiveTab("payments")}
-          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
             activeTab === "payments"
               ? "bg-slate-900 text-white shadow-md"
               : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
-          💳 Payments & Invoices ({paymentLinks.length + invoices.length})
+          Payments &amp; Invoices ({paymentLinks.length + invoices.length})
         </button>
 
         <button
           onClick={() => setActiveTab("tickets")}
-          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
             activeTab === "tickets"
               ? "bg-slate-900 text-white shadow-md"
               : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
-          🎫 Support Tickets ({tickets.length})
+          Support Tickets ({tickets.length})
         </button>
 
         <button
           onClick={() => setActiveTab("family")}
-          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
             activeTab === "family"
               ? "bg-slate-900 text-white shadow-md"
               : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
-          👨‍👩‍👧‍👦 Family & Co-Travelers ({data.isFamilyHead ? (data.familyMembers?.length || 0) + 1 : 1})
+          Family &amp; Co-Travelers ({data.isFamilyHead ? (data.familyMembers?.length || 0) + 1 : 1})
         </button>
 
         <button
           onClick={() => setActiveTab("favorites")}
-          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+          className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
             activeTab === "favorites"
               ? "bg-slate-900 text-white shadow-md"
               : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
-          💖 Saved Favorites ({favorites.length})
+          Saved Favorites ({favorites.length})
         </button>
       </div>
 
@@ -398,10 +394,6 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
           {/* Quick Concierge Support Card */}
           <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-transparent border border-amber-300/40 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-1.5 text-center md:text-left">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-800 border border-amber-300">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                Dedicated Travel Concierge
-              </div>
               <h3 className="text-xl sm:text-2xl font-black text-slate-900">
                 Need customized changes or quick answers for your upcoming trip?
               </h3>
@@ -413,7 +405,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
             <div className="flex items-center gap-3 shrink-0">
               <button
                 onClick={() => setIsTicketModalOpen(true)}
-                className="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-all flex items-center gap-2"
+                className="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow] flex items-center gap-2"
               >
                 <Plus className="w-4 h-4" />
                 <span>Submit Request</span>
@@ -422,7 +414,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                 href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Concierge,%20I%20need%20assistance%20with%20my%20travel%20account."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs shadow-md transition-all flex items-center gap-2"
+                className="px-5 py-3 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow] flex items-center gap-2"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-white" />
                 <span>WhatsApp Desk</span>
@@ -459,14 +451,14 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                 {itineraries.slice(0, 2).map((itn) => (
                   <div
                     key={itn.id}
-                    className="p-5 rounded-2xl bg-white border border-amber-200/80 shadow-xs flex flex-col justify-between space-y-4 hover:border-amber-300 transition-all"
+                    className="p-5 rounded-2xl bg-white border border-amber-200/80 shadow-xs flex flex-col justify-between space-y-4 hover:border-amber-300 transition-[color,background-color,border-color,box-shadow]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <span className="text-[10px] font-black text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full border border-amber-300">
                           {itn.reference_no}
                         </span>
-                        <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                        <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                           {itn.status}
                         </span>
                       </div>
@@ -497,7 +489,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
 
                     <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                       <div>
-                        <div className="text-[10px] uppercase font-bold text-slate-400">Total Price</div>
+                        <div className="text-[10px] font-bold text-slate-400">Total Price</div>
                         <div className="text-base font-black text-slate-900">
                           ₹{itn.total_price.toLocaleString("en-IN")}
                         </div>
@@ -506,7 +498,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                       <div className="flex items-center gap-2">
                         <Link
                           href={`/itinerary/${itn.reference_no}`}
-                          className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-1.5 transition-all"
+                          className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-1.5 transition-colors"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>View Quote</span>
@@ -515,7 +507,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                           href={`/itinerary/${itn.reference_no}?print=1`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold transition-all shadow-xs"
+                          className="p-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold transition-[color,background-color,border-color,box-shadow] shadow-xs"
                           title="Print / Save Official PDF"
                         >
                           <Printer className="w-4 h-4" />
@@ -574,7 +566,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                         </div>
                       </div>
                       <span
-                        className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider shrink-0 ${
+                        className={`px-2.5 py-1 rounded-full text-[10px] font-black shrink-0 ${
                           b.status === "confirmed"
                             ? "bg-emerald-100 text-emerald-800"
                             : "bg-amber-100 text-amber-800"
@@ -634,7 +626,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                         </div>
                       </div>
                       <span
-                        className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider shrink-0 ${
+                        className={`px-2.5 py-1 rounded-full text-[10px] font-black shrink-0 ${
                           t.status === "resolved"
                             ? "bg-emerald-100 text-emerald-800"
                             : t.status === "in_progress"
@@ -671,9 +663,9 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                 href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Concierge,%20I%20would%20like%20to%20request%20a%20new%20customized%20holiday%20quotation."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-brand-yellow to-amber-400 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all inline-flex items-center gap-2 shrink-0 cursor-pointer"
+                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-brand-yellow to-amber-400 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-[color,background-color,border-color,box-shadow] inline-flex items-center gap-2 shrink-0 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-slate-950" />
+                <Compass className="w-4 h-4 text-slate-950" aria-hidden="true" />
                 <span>Request Custom Quote</span>
               </a>
             </div>
@@ -689,7 +681,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                   href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Concierge,%20please%20plan%20a%20custom%20holiday%20for%20me."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all shadow-md"
+                  className="mt-3 inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-[color,background-color,border-color,box-shadow] shadow-md"
                 >
                   <WhatsAppIcon className="w-4 h-4 fill-white" />
                   <span>Chat with Travel Concierge</span>
@@ -700,7 +692,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                 {itineraries.map((itn) => (
                   <div
                     key={itn.id}
-                    className="p-6 sm:p-7 rounded-3xl border border-slate-200 bg-white hover:border-amber-300 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between space-y-5"
+                    className="p-6 sm:p-7 rounded-3xl border border-slate-200 bg-white hover:border-amber-300 shadow-xs hover:shadow-lg transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between space-y-5"
                   >
                     <div>
                       {/* Top Badges */}
@@ -709,7 +701,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                           {itn.reference_no}
                         </span>
                         <span
-                          className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                          className={`px-3 py-1 rounded-full text-[10px] font-black ${
                             itn.status === "Confirmed"
                               ? "bg-emerald-100 text-emerald-800"
                               : itn.status === "Active"
@@ -757,7 +749,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                     {/* Pricing & Action Buttons */}
                     <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
-                        <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Total Quote</div>
+                        <div className="text-[10px] font-bold text-slate-400">Total Quote</div>
                         <div className="text-2xl font-black text-slate-900">
                           ₹{itn.total_price.toLocaleString("en-IN")}
                         </div>
@@ -771,7 +763,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                       <div className="flex items-center gap-2">
                         <Link
                           href={`/itinerary/${itn.reference_no}`}
-                          className="px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-2 transition-all shadow-sm"
+                          className="px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-2 transition-[color,background-color,border-color,box-shadow] shadow-sm"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>View Quote</span>
@@ -780,7 +772,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                           href={`/itinerary/${itn.reference_no}?print=1`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 transition-all shadow-sm"
+                          className="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 transition-[color,background-color,border-color,box-shadow] shadow-sm"
                           title="Print / Save Official A4 PDF"
                         >
                           <Printer className="w-3.5 h-3.5" />
@@ -792,7 +784,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-2.5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white transition-all shadow-sm"
+                          className="p-2.5 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white transition-[color,background-color,border-color,box-shadow] shadow-sm"
                           title="Discuss on WhatsApp"
                         >
                           <WhatsAppIcon className="w-4 h-4 fill-white" />
@@ -922,7 +914,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                             <span>Travel Date: <strong>{b.travel_date}</strong></span>
                           </div>
                         </div>
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-800">
+                        <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-100 text-amber-800">
                           {b.status}
                         </span>
                       </div>
@@ -995,7 +987,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                             </span>
                           )}
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyan-50 text-cyan-700 border border-cyan-200">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-50 text-cyan-700 border border-cyan-200">
                           {f.status}
                         </span>
                       </div>
@@ -1044,7 +1036,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                       <div className="flex items-center gap-2">
                         <span className="font-black text-base text-slate-900">{p.purpose}</span>
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${
                             p.status === "paid"
                               ? "bg-emerald-100 text-emerald-800"
                               : "bg-amber-100 text-amber-800"
@@ -1070,7 +1062,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                       {p.status === "pending" ? (
                         <Link
                           href={`/pay/${p.link_code}`}
-                          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold text-xs shadow-md shadow-amber-500/20 hover:scale-105 transition-all"
+                          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold text-xs shadow-md shadow-amber-500/20 hover:scale-105 transition-[transform,color,background-color,border-color,box-shadow]"
                         >
                           Pay Now
                         </Link>
@@ -1135,7 +1127,7 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
             </div>
             <button
               onClick={() => setIsTicketModalOpen(true)}
-              className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/20 transition-all flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/20 transition-[color,background-color,border-color,box-shadow] flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
               <span>Raise Ticket</span>
@@ -1169,11 +1161,11 @@ function AccountDashboardInner({ initialData }: AccountDashboardProps) {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-200 text-slate-700">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">
                         {t.category}
                       </span>
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${
                           t.status === "resolved"
                             ? "bg-emerald-100 text-emerald-800"
                             : t.status === "in_progress"

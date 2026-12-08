@@ -4,7 +4,7 @@ import { RefreshCw, AlertCircle, Clock, CreditCard, ShieldCheck } from "lucide-r
 import WhatsAppIcon from "@/shared/components/WhatsAppIcon";
 
 export const metadata: Metadata = {
-  title: "Refund & Cancellation Policy | Yellow Ribbon Travels",
+  title: "Refund & Cancellation Policy",
   description:
     "Review the transparent cancellation, return, and refund policies for tour packages, flight bookings, and online Razorpay transactions at Yellow Ribbon Travels.",
   alternates: {
@@ -14,19 +14,15 @@ export const metadata: Metadata = {
 
 export default function RefundPolicyPage() {
   return (
-    <div className="w-full bg-[#FCFDFE] py-10 sm:py-16">
+    <div className="w-full bg-brand-surface py-10 sm:py-16">
       <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Breadcrumbs */}
         <Breadcrumbs items={[{ label: "Refund & Cancellation Policy" }]} />
 
         {/* Header */}
         <div className="space-y-3 border-b border-slate-200 pb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold uppercase tracking-wider">
-            <RefreshCw className="w-3.5 h-3.5 text-amber-600" />
-            <span>Fair & Transparent Terms</span>
-          </div>
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Refund & Cancellation Policy
+            Refund &amp; Cancellation Policy
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
             Last updated: October 2026 • Applicable to all bookings made through Yellow Ribbon Travels & branches
@@ -171,9 +167,9 @@ export default function RefundPolicyPage() {
                 href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels,%20I%20need%20assistance%20with%20a%20booking%20cancellation."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#25D366] font-bold hover:underline"
+                className="inline-flex items-center gap-1.5 text-brand-whatsapp font-bold hover:underline"
               >
-                <WhatsAppIcon className="w-4 h-4 fill-[#25D366]" />
+                <WhatsAppIcon className="w-4 h-4 fill-brand-whatsapp" />
                 <span>WhatsApp Helpline: +91 91002 28152</span>
               </a>
             </div>

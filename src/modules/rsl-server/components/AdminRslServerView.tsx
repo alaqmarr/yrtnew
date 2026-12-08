@@ -18,7 +18,6 @@ import {
   HardDrive,
   CheckCircle2,
   AlertTriangle,
-  Sparkles,
   Sun,
   Moon,
   Layers,
@@ -751,9 +750,6 @@ export default function AdminRslServerView() {
 
       {/* Top Header Banner */}
       <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl relative overflow-hidden">
-        <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-blue-500/15 blur-3xl pointer-events-none" />
-        <div className="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
-
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -903,11 +899,11 @@ export default function AdminRslServerView() {
         {/* Card 1: PM2 Process Status */}
         <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+            <span className="text-[11px] font-extrabold text-slate-400">
               PM2 Fleet Process
             </span>
             <span
-              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
                 primaryProcess?.status === "online"
                   ? "bg-emerald-100 text-emerald-800"
                   : "bg-amber-100 text-amber-800"
@@ -954,10 +950,10 @@ export default function AdminRslServerView() {
         {/* Card 2: Domain & SSL Health */}
         <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+            <span className="text-[11px] font-extrabold text-slate-400">
               Production Domain
             </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
               HTTP {primaryDomain?.lastHttpStatus || 200}
             </span>
           </div>
@@ -992,7 +988,7 @@ export default function AdminRslServerView() {
         {/* Card 3: Cookieless Visitor Analytics (t.js) */}
         <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+            <span className="text-[11px] font-extrabold text-slate-400">
               Visitor Telemetry (30d)
             </span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">
@@ -1035,7 +1031,7 @@ export default function AdminRslServerView() {
         {/* Card 4: Access Gate & Billing */}
         <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+            <span className="text-[11px] font-extrabold text-slate-400">
               Entitlement & Billing
             </span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
@@ -1090,7 +1086,7 @@ export default function AdminRslServerView() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                 isActive
                   ? "bg-slate-900 text-amber-400 shadow-sm"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
@@ -1133,7 +1129,7 @@ export default function AdminRslServerView() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-amber-500" />
+                  <Layers className="w-4 h-4 text-amber-500" aria-hidden="true" />
                   <span>RapidShift 24-Widget Interactive Catalog</span>
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">

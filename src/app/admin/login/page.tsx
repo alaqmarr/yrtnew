@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Lock, Mail, ArrowRight, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
+import { Lock, Mail, ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -56,10 +56,6 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-12 relative overflow-hidden">
-      {/* Background Gradients */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-yellow/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-cyan/15 rounded-full blur-3xl pointer-events-none" />
-
       <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-10 shadow-2xl relative z-10 space-y-8">
         {/* Brand Header */}
         <div className="text-center space-y-2">
@@ -93,7 +89,7 @@ export default function AdminLoginPage() {
         {/* Setup Required Banner */}
         {setupRequired && (
           <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-xs text-amber-200 flex items-start gap-3">
-            <Sparkles className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
             <div className="space-y-1">
               <div className="font-bold text-amber-300">Initial Setup Required</div>
               <p className="text-[11px] text-slate-300 leading-relaxed">
@@ -104,7 +100,7 @@ export default function AdminLoginPage() {
                   href="/setup"
                   className="inline-flex items-center gap-1 font-bold text-amber-400 hover:text-amber-300 underline"
                 >
-                  <span>Launch Setup Wizard →</span>
+                  <span>Launch Setup Wizard</span>
                 </Link>
               </div>
             </div>
@@ -156,7 +152,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-brand-yellow to-amber-400 hover:from-amber-400 hover:to-amber-300 transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 disabled:opacity-50 cursor-pointer"
+            className="w-full py-3.5 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-brand-yellow to-amber-400 hover:from-amber-400 hover:to-amber-300 transition-[color,background-color,border-color,box-shadow] flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 disabled:opacity-50 cursor-pointer"
           >
             <span>{loading ? "Authenticating..." : "Sign In to Portal"}</span>
             <ArrowRight className="w-4 h-4" />

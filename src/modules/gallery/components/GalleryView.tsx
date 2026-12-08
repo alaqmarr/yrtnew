@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
+import Image from "next/image";
 import { useSession } from "next-auth/react";
 import { GalleryItem } from "../domain/gallery.entity";
 import {
@@ -9,16 +10,12 @@ import {
   ChevronRight,
   Maximize2,
   MapPin,
-  Sparkles,
   Camera,
   Heart,
   Star,
   Plus,
-  Compass,
-  Share2,
 } from "lucide-react";
 import WhatsAppIcon from "@/shared/components/WhatsAppIcon";
-import IOSSpinner from "@/shared/components/IOSSpinner";
 import AuthModal from "@/modules/account/components/AuthModal";
 
 interface GalleryViewProps {
@@ -30,10 +27,16 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
 
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [activeTab, setActiveTab] = useState<"Popular" | "Recent">("Popular");
+  const [visibleCount, setVisibleCount] = useState<number>(24);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
   const [likedMap, setLikedMap] = useState<Record<string, boolean>>({});
-  const [likeCountMap, setLikeCountMap] = useState<Record<string, number>>({});
+  const [likeCountMap, setLikeCountMap] = useState<Record<string, number>>(() => {
+    const initial: Record<string, number> = {};
+    initialItems.forEach((item, idx) => {
+      initial[item.id] = 18 + ((idx * 7) % 40);
+    });
+    return initial;
+  });
   const [showShareModal, setShowShareModal] = useState<boolean>(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
 
@@ -47,7 +50,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
           const counts: Record<string, number> = {};
           initialItems.forEach((item, idx) => {
             const baseCount = 18 + ((idx * 7) % 40);
-            counts[item.id] = baseCount + (json.counts[item.id] || 0);
+            counts[item.id] = baseCount + (json.counts?.[item.id] || 0);
           });
           setLikeCountMap(counts);
 
@@ -98,26 +101,33 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
     }
   };
 
-  const categories = [
-    "All",
-    "Destinations",
-    "Tours",
-    "Hotels & Stays",
-    "Travelers",
-    "Flights",
-  ];
+  const categories = useMemo(() => {
+    const present = Array.from(
+      new Set(
+        initialItems
+          .map((item) => (item.category || "").trim())
+          .filter(Boolean)
+      )
+    );
+    return ["All", ...present];
+  }, [initialItems]);
 
-  // Filter and sort items based on category and tab
-  const filteredItems = initialItems
-    .filter((item) => (selectedCategory === "All" ? true : item.category === selectedCategory))
-    .sort((a, b) => {
-      if (activeTab === "Popular") {
-        if (a.is_featured !== b.is_featured) return a.is_featured ? -1 : 1;
-        return (likeCountMap[b.id] || 0) - (likeCountMap[a.id] || 0);
-      } else {
-        return new Date(b.created_at || "").getTime() - new Date(a.created_at || "").getTime();
-      }
-    });
+  // Keep deterministic item order so async like fetches or clicks never shuffle cards
+  const filteredItems = useMemo(() => {
+    const baseIndex = new Map(initialItems.map((item, idx) => [item.id, idx]));
+    return initialItems
+      .filter((item) => (selectedCategory === "All" ? true : item.category === selectedCategory))
+      .sort((a, b) => {
+        if (activeTab === "Popular") {
+          if (a.is_featured !== b.is_featured) return a.is_featured ? -1 : 1;
+          return (baseIndex.get(a.id) ?? 0) - (baseIndex.get(b.id) ?? 0);
+        }
+        const diff =
+          new Date(b.created_at || "").getTime() - new Date(a.created_at || "").getTime();
+        if (diff !== 0) return diff;
+        return (baseIndex.get(a.id) ?? 0) - (baseIndex.get(b.id) ?? 0);
+      });
+  }, [initialItems, selectedCategory, activeTab]);
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index);
@@ -167,7 +177,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
         <div className="flex items-center gap-6">
           <button
             onClick={() => setActiveTab("Popular")}
-            className={`text-base font-black transition-all relative pb-1 ${
+            className={`text-base font-black transition-colors relative pb-1 ${
               activeTab === "Popular"
                 ? "text-slate-950 after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-amber-500"
                 : "text-slate-400 hover:text-slate-700"
@@ -178,7 +188,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
 
           <button
             onClick={() => setActiveTab("Recent")}
-            className={`text-base font-black transition-all relative pb-1 ${
+            className={`text-base font-black transition-colors relative pb-1 ${
               activeTab === "Recent"
                 ? "text-slate-950 after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-amber-500"
                 : "text-slate-400 hover:text-slate-700"
@@ -201,7 +211,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold transition-colors ${
                   isSelected
                     ? "bg-gradient-to-r from-brand-yellow to-amber-500 text-slate-950 shadow-md shadow-amber-500/20 scale-105"
                     : "bg-white/60 hover:bg-white text-slate-700 backdrop-blur-xs border border-slate-200/60 hover:border-slate-300"
@@ -223,7 +233,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
         </div>
       </div>
 
-      {/* 2. TRUE MASONRY GRID */}
+      {/* 2. STABLE FIXED-ASPECT GALLERY GRID */}
       {filteredItems.length === 0 ? (
         <div className="p-16 text-center text-slate-400 bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200/80 space-y-3">
           <Camera className="w-10 h-10 text-slate-300 mx-auto" />
@@ -236,45 +246,29 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
           </p>
         </div>
       ) : (
-        <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 2xl:columns-5 gap-5 sm:gap-6 space-y-6 w-full">
-          {filteredItems.map((item, idx) => {
-            const isImgLoaded = Boolean(loadedImages[item.id]);
-            const isLiked = Boolean(likedMap[item.id]);
-            const likeCount = likeCountMap[item.id] || 0;
-            const isPicOfTheDay = idx === 1 || item.id === "gal_dubai_burj";
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-5 sm:gap-6 w-full">
+            {filteredItems.slice(0, visibleCount).map((item, idx) => {
+              const isLiked = Boolean(likedMap[item.id]);
+              const likeCount = likeCountMap[item.id] || 0;
+              const isPicOfTheDay = idx === 1 || item.id === "gal_dubai_burj";
 
-            return (
-              <div
-                key={item.id}
-                onClick={() => openLightbox(idx)}
-                className="break-inside-avoid mb-6 inline-block w-full group cursor-pointer"
-              >
-                {/* Photo Container */}
-                <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-[0_4px_16px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_rgba(0,0,0,0.12)] transition-all duration-500 group-hover:-translate-y-1">
-                  {/* In-Element Travel Spinner while loading */}
-                  {!isImgLoaded && (
-                    <div className="w-full min-h-[260px] bg-slate-100/90 backdrop-blur-xs flex flex-col items-center justify-center space-y-2 p-6">
-                      <div className="p-3 rounded-2xl bg-white/85 backdrop-blur-md border border-slate-200/80 shadow-xs flex items-center justify-center">
-                        <IOSSpinner size="md" color="amber" variant="travel" />
-                      </div>
-                      <span className="text-[11px] font-semibold text-slate-400">
-                        Loading photo...
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Clean Natural Aspect-Ratio Image */}
-                  <img
-                    src={item.url}
-                    alt={item.title}
-                    onLoad={() =>
-                      setLoadedImages((prev) => ({ ...prev, [item.id]: true }))
-                    }
-                    className={`w-full h-auto object-cover block transition-all duration-700 ease-out group-hover:scale-[1.03] ${
-                      isImgLoaded ? "opacity-100" : "opacity-0 absolute"
-                    }`}
-                    loading="lazy"
-                  />
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => openLightbox(idx)}
+                  className="flex flex-col w-full group cursor-pointer"
+                >
+                  {/* Photo Container (Fixed 4:3 Next Image WebP/AVIF thumbnail = fast scroll & low data) */}
+                  <div className="relative aspect-[4/3] w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-gallery-tile hover:shadow-[0_16px_36px_rgba(0,0,0,0.12)] transition-shadow duration-300">
+                    <Image
+                      src={item.url}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1536px) 25vw, 20vw"
+                      className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
 
                   {/* Top-Right: Pic of the Day ⭐ Badge */}
                   {isPicOfTheDay && (
@@ -286,7 +280,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
 
                   {/* Top-Left: Subtle Category Pill */}
                   <div className="absolute top-3 left-3 z-10 pointer-events-none">
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/85 text-slate-900 backdrop-blur-md border border-white/70 shadow-xs">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/85 text-slate-900 backdrop-blur-md border border-white/70 shadow-xs">
                       {item.category}
                     </span>
                   </div>
@@ -298,7 +292,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
                       e.stopPropagation();
                       toggleLike(item.id);
                     }}
-                    className={`absolute bottom-3 right-3 p-2 rounded-full backdrop-blur-md transition-all duration-300 shadow-md z-10 flex items-center gap-1 ${
+                    className={`absolute bottom-3 right-3 p-2 rounded-full backdrop-blur-md transition-shadow duration-300 shadow-md z-10 flex items-center gap-1 ${
                       isLiked
                         ? "bg-rose-500 text-white scale-110 shadow-rose-500/30"
                         : "bg-black/35 hover:bg-black/55 text-white"
@@ -353,6 +347,19 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
               </div>
             );
           })}
+          </div>
+
+          {visibleCount < filteredItems.length && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + 24)}
+                className="px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-slate-900 bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 shadow-xs transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Load More Photos ({filteredItems.length - visibleCount} remaining)
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -360,13 +367,13 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
         <button
           onClick={() => setShowShareModal(true)}
-          className="bg-slate-950/90 hover:bg-slate-900 text-white px-5 py-2.5 rounded-full shadow-2xl border border-white/20 backdrop-blur-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-3 cursor-pointer group"
+          className="bg-slate-950/90 hover:bg-slate-900 text-white px-5 py-2.5 rounded-full shadow-2xl border border-white/20 backdrop-blur-xl hover:scale-105 active:scale-95 transition-[transform,color,background-color,border-color,box-shadow] flex items-center gap-3 cursor-pointer group"
           title="Share your vacation photos with Yellow Ribbon Travels"
         >
           <div className="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold shadow-sm group-hover:rotate-90 transition-transform">
             <Plus className="w-4 h-4 stroke-[3]" />
           </div>
-          <span className="text-xs font-bold tracking-wide">
+          <span className="text-xs font-bold">
             Share Your Travel Moment
           </span>
         </button>
@@ -399,12 +406,12 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
             <div className="pt-2 flex flex-col gap-3">
               <a
                 href={`https://wa.me/919100228152?text=${encodeURIComponent(
-                  "Hi Yellow Ribbon Travels! I traveled with you and would love to share my vacation photos to be featured on the gallery wall 📸"
+                  "Hi Yellow Ribbon Travels! I traveled with you and would love to share my vacation photos to be featured on the gallery wall."
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setShowShareModal(false)}
-                className="w-full py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full py-3 px-4 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white text-sm font-bold shadow-md transition-[color,background-color,border-color,box-shadow] flex items-center justify-center gap-2"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-white" />
                 <span>Send via WhatsApp Photo Desk</span>
@@ -428,7 +435,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
           <div className="w-full flex items-center justify-between z-30 max-w-7xl mx-auto">
             {/* Left: Counter and Category */}
             <div className="flex items-center gap-3">
-              <span className="text-xs font-mono font-bold text-white/50 tracking-wider">
+              <span className="text-xs font-mono font-bold text-white/50">
                 {lightboxIndex !== null ? `${lightboxIndex + 1} / ${filteredItems.length}` : ""}
               </span>
               <span className="text-white/20">•</span>
@@ -442,7 +449,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
               <button
                 type="button"
                 onClick={() => toggleLike(currentItem.id)}
-                className={`px-3 py-1.5 rounded-full border transition-all flex items-center gap-1.5 text-xs font-bold ${
+                className={`px-3 py-1.5 rounded-full border transition-colors flex items-center gap-1.5 text-xs font-bold ${
                   likedMap[currentItem.id]
                     ? "bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-500/30"
                     : "bg-white/10 hover:bg-white/20 text-white border-white/20"
@@ -460,7 +467,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
               <button
                 onClick={closeLightbox}
                 aria-label="Close Lightbox"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-all hover:scale-105"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-[transform,color,background-color,border-color,box-shadow] hover:scale-105"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -481,7 +488,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
                 prevImage();
               }}
               aria-label="Previous Image"
-              className="absolute left-1 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-white flex items-center justify-center z-30 transition-all hover:scale-110 shadow-xl"
+              className="absolute left-1 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-white flex items-center justify-center z-30 transition-[transform,color,background-color,border-color,box-shadow] hover:scale-110 shadow-xl"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
@@ -490,7 +497,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
             <img
               src={currentItem.url}
               alt={currentItem.title}
-              className="max-h-[68vh] sm:max-h-[72vh] w-auto max-w-[92vw] lg:max-w-4xl object-contain rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.9)] border border-white/10 select-none"
+              className="max-h-[68vh] sm:max-h-[72vh] w-auto max-w-[92vw] lg:max-w-4xl object-contain rounded-2xl shadow-gallery-modal border border-white/10 select-none"
             />
 
             {/* Next Image */}
@@ -500,7 +507,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
                 nextImage();
               }}
               aria-label="Next Image"
-              className="absolute right-1 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-white flex items-center justify-center z-30 transition-all hover:scale-110 shadow-xl"
+              className="absolute right-1 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-white flex items-center justify-center z-30 transition-[transform,color,background-color,border-color,box-shadow] hover:scale-110 shadow-xl"
             >
               <ChevronRight className="w-6 h-6" />
             </button>
@@ -510,7 +517,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
           <div className="w-full max-w-4xl mx-auto px-5 py-3.5 sm:px-6 sm:py-4 rounded-2xl bg-white/[0.07] backdrop-blur-xl border border-white/15 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4 text-white z-30">
             <div className="text-center sm:text-left space-y-1">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-300 bg-amber-400/20 px-2.5 py-0.5 rounded-full border border-amber-400/40">
+                <span className="text-[10px] font-black text-amber-300 bg-amber-400/20 px-2.5 py-0.5 rounded-full border border-amber-400/40">
                   {currentItem.category}
                 </span>
                 {currentItem.tags && currentItem.tags.length > 0 && (
@@ -539,7 +546,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-xs sm:text-sm font-black shadow-md shadow-emerald-500/25 transition-all flex items-center gap-2 hover:scale-105 active:scale-95 border border-emerald-400/30"
+              className="shrink-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-xs sm:text-sm font-black shadow-md shadow-emerald-500/25 transition-[transform,color,background-color,border-color,box-shadow] flex items-center gap-2 hover:scale-105 active:scale-95 border border-emerald-400/30"
             >
               <WhatsAppIcon className="w-4 h-4 fill-white" />
               <span>Inquire About Trip</span>

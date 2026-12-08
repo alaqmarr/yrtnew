@@ -10,7 +10,6 @@ import {
   Users,
   ArrowRightLeft,
   CheckCircle2,
-  Sparkles,
   ShieldCheck,
   Send,
   Loader2,
@@ -237,17 +236,12 @@ export default function FlightBookingPopup({
           <button
             onClick={handleDismiss}
             aria-label="Close flight popup"
-            className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-slate-300 hover:text-white flex items-center justify-center transition-all border border-white/10"
+            className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-slate-300 hover:text-white flex items-center justify-center transition-[transform,color,background-color,border-color,box-shadow] border border-white/10"
           >
             <X className="w-4 h-4" />
           </button>
 
           <div className="space-y-1 relative z-10 pr-7">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
-              <Plane className="w-3 h-3 rotate-45 text-amber-400" />
-              <span>IATA Flight Concierge</span>
-            </div>
-
             <h2 className="text-lg sm:text-xl font-black text-white tracking-tight leading-tight">
               {heading}
             </h2>
@@ -268,11 +262,8 @@ export default function FlightBookingPopup({
               </div>
 
               <div className="space-y-1">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  Fare Request Submitted
-                </span>
                 <h3 className="text-xl font-black text-slate-900 pt-1">
-                  Thank You, {customerName || "Traveler"}!
+                  Fare Request Submitted, {customerName || "Traveler"}!
                 </h3>
                 <p className="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed">
                   Our flight desk is matching the lowest offline GDS airline fares for{" "}
@@ -289,7 +280,7 @@ export default function FlightBookingPopup({
                   href={getWhatsAppDirectUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-whatsapp hover:bg-brand-whatsappDark transition-[color,background-color,border-color,box-shadow] flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20"
                 >
                   <WhatsAppIcon className="w-4 h-4 fill-white" />
                   <span>Chat on WhatsApp Directly</span>
@@ -328,7 +319,7 @@ export default function FlightBookingPopup({
                 <button
                   type="button"
                   onClick={() => setTripType("roundtrip")}
-                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all ${
+                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-colors ${
                     tripType === "roundtrip"
                       ? "bg-white text-slate-900 shadow-xs"
                       : "text-slate-600 hover:text-slate-900"
@@ -339,7 +330,7 @@ export default function FlightBookingPopup({
                 <button
                   type="button"
                   onClick={() => setTripType("oneway")}
-                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all ${
+                  className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-colors ${
                     tripType === "oneway"
                       ? "bg-white text-slate-900 shadow-xs"
                       : "text-slate-600 hover:text-slate-900"
@@ -352,7 +343,7 @@ export default function FlightBookingPopup({
               {/* Origin & Destination with Swap Button */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 relative bg-slate-50 p-2.5 rounded-2xl border border-slate-200/80">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1">
                     From (Origin)
                   </label>
                   <input
@@ -370,13 +361,13 @@ export default function FlightBookingPopup({
                   type="button"
                   onClick={swapCities}
                   title="Swap Origin and Destination"
-                  className="hidden sm:flex absolute left-1/2 top-[28px] -translate-x-1/2 w-6 h-6 rounded-full bg-white border border-slate-300 shadow-xs items-center justify-center text-slate-500 hover:text-amber-600 hover:border-amber-400 transition-all z-10 active:scale-95"
+                  className="hidden sm:flex absolute left-1/2 top-[28px] -translate-x-1/2 w-6 h-6 rounded-full bg-white border border-slate-300 shadow-xs items-center justify-center text-slate-500 hover:text-amber-600 hover:border-amber-400 transition-[transform,color,background-color,border-color,box-shadow] z-10 active:scale-95"
                 >
                   <ArrowRightLeft className="w-3 h-3" />
                 </button>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  <label className="block text-[10px] font-bold text-slate-500 mb-1">
                     To (Destination)
                   </label>
                   <input
@@ -393,7 +384,7 @@ export default function FlightBookingPopup({
               {/* Travel Dates */}
               <div className={`grid ${tripType === "roundtrip" ? "grid-cols-2" : "grid-cols-1"} gap-2`}>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  <label className="block text-[10px] font-bold text-slate-600 mb-1">
                     Departure Date
                   </label>
                   <input
@@ -407,7 +398,7 @@ export default function FlightBookingPopup({
 
                 {tripType === "roundtrip" && (
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">
                       Return Date
                     </label>
                     <input
@@ -424,7 +415,7 @@ export default function FlightBookingPopup({
               {/* Passengers & Class */}
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  <label className="block text-[10px] font-bold text-slate-600 mb-1">
                     Passengers
                   </label>
                   <select
@@ -440,7 +431,7 @@ export default function FlightBookingPopup({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  <label className="block text-[10px] font-bold text-slate-600 mb-1">
                     Cabin Class
                   </label>
                   <select
@@ -459,7 +450,7 @@ export default function FlightBookingPopup({
               <div className="space-y-2 pt-2 border-t border-slate-100">
                 {session?.user && familyMembers.length > 0 && (
                   <div className="p-2 rounded-xl bg-slate-50 border border-slate-200">
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">
                       Inquire For Passenger:
                     </label>
                     <select
@@ -479,7 +470,7 @@ export default function FlightBookingPopup({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                    <label className="block text-[10px] font-bold text-slate-700 mb-1">
                       Your Name *
                     </label>
                     <input
@@ -493,7 +484,7 @@ export default function FlightBookingPopup({
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                    <label className="block text-[10px] font-bold text-slate-700 mb-1">
                       WhatsApp Number *
                     </label>
                     <input
@@ -508,7 +499,7 @@ export default function FlightBookingPopup({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                  <label className="block text-[10px] font-bold text-slate-700 mb-1">
                     Email Address (Optional)
                   </label>
                   <input
@@ -526,7 +517,7 @@ export default function FlightBookingPopup({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-950 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-md shadow-amber-500/25 disabled:opacity-50"
+                  className="w-full py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-950 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 active:scale-[0.99] transition-[transform,color,background-color,border-color,box-shadow] flex items-center justify-center gap-2 shadow-md shadow-amber-500/25 disabled:opacity-50"
                 >
                   {loading ? (
                     <>
@@ -548,7 +539,7 @@ export default function FlightBookingPopup({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors"
                   >
-                    <WhatsAppIcon className="w-3.5 h-3.5 fill-[#25D366]" />
+                    <WhatsAppIcon className="w-3.5 h-3.5 fill-brand-whatsapp" />
                     <span>Inquire via WhatsApp</span>
                   </a>
 

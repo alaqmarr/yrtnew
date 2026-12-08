@@ -13,7 +13,6 @@ import {
   Building2,
   ArrowRight,
   CheckCircle2,
-  Sparkles,
   AlertCircle,
   Loader2,
 } from "lucide-react";
@@ -112,9 +111,6 @@ export default function InitialSetupWizard() {
         </div>
 
         <div className="space-y-2">
-          <span className="px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-            Setup Complete
-          </span>
           <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
             Administrator Initialized!
           </h2>
@@ -145,11 +141,6 @@ export default function InitialSetupWizard() {
               className="object-contain"
             />
           </div>
-        </div>
-
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>One-Time Initial System Setup</span>
         </div>
 
         <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
@@ -295,7 +286,7 @@ export default function InitialSetupWizard() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-4 rounded-2xl font-black text-sm text-slate-950 bg-gradient-to-r from-brand-yellow via-amber-400 to-amber-500 hover:opacity-95 transition-all flex items-center justify-center gap-2 shadow-xl shadow-amber-500/25 disabled:opacity-50 cursor-pointer pt-3"
+          className="w-full py-4 rounded-2xl font-black text-sm text-slate-950 bg-gradient-to-r from-brand-yellow via-amber-400 to-amber-500 hover:opacity-95 transition-[color,background-color,border-color,box-shadow] flex items-center justify-center gap-2 shadow-xl shadow-amber-500/25 disabled:opacity-50 cursor-pointer pt-3"
         >
           {loading ? (
             <>

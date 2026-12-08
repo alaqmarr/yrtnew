@@ -45,10 +45,23 @@ const nextConfig = {
         protocol: "https",
         hostname: "ui-avatars.com",
       },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+      },
+      {
+        protocol: "https",
+        hostname: "api.mapbox.com",
+      },
     ],
   },
   async redirects() {
     return [
+      {
+        source: "/destination/:path*",
+        destination: "/destinations/:path*",
+        permanent: true,
+      },
       {
         source: "/packages",
         destination: "/tours",
@@ -113,6 +126,37 @@ const nextConfig = {
         source: "/return-policy",
         destination: "/refund-policy",
         permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/videos/:path*.ts",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/videos/:path*.webp",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/videos/:path*.m3u8",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
       },
     ];
   },

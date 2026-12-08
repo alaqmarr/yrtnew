@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireStaffOrAdmin } from "@/infrastructure/auth/guards";
 import { reviewService } from "@/modules/reviews/service/review.service";
 
@@ -17,7 +18,14 @@ export async function GET(req: NextRequest) {
 
     const reviews = await reviewService.getPublishedReviews(minRating);
     const stats = await reviewService.getReviewStats();
-    return NextResponse.json({ reviews, stats });
+    return NextResponse.json(
+      { reviews, stats },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (error) {
     console.error("GET /api/reviews error:", error);
     return NextResponse.json({ error: "Failed to fetch reviews" }, { status: 500 });
@@ -33,10 +41,14 @@ export async function POST(req: NextRequest) {
       const { errorResponse } = await requireStaffOrAdmin();
       if (errorResponse) return errorResponse;
       const result = await reviewService.syncGoogleReviews();
+      revalidatePath("/");
+      revalidatePath("/review");
       return NextResponse.json(result);
     }
 
     const created = await reviewService.submitReview(body);
+    revalidatePath("/");
+    revalidatePath("/review");
     return NextResponse.json(created, { status: 201 });
   } catch (error) {
     console.error("POST /api/reviews error:", error);

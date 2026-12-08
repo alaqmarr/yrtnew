@@ -3,15 +3,19 @@ import { tourService } from "@/modules/tours/service/tour.service";
 import { destinationService } from "@/modules/destinations/service/destination.service";
 import { blogService } from "@/modules/blogs/service/blog.service";
 
-export const revalidate = 3600; // Revalidate sitemap hourly
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://yellowribbontravels.com";
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://yellowribbontravels.com"
+  ).replace(/\/+$/, "");
 
-  // Static routes
+  const toAbsoluteImages = (urls?: string[]) =>
+    (urls || []).filter((u) => u && (u.startsWith("https://") || u.startsWith("http://")));
+
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}`,
+      url: `${baseUrl}/`,
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 1.0,
@@ -108,44 +112,53 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Dynamic tours
   let tourRoutes: MetadataRoute.Sitemap = [];
   try {
     const tours = await tourService.getAllTours();
-    tourRoutes = tours.map((tour) => ({
-      url: `${baseUrl}/tours/${tour.slug || tour.id}`,
-      lastModified: tour.updated_at ? new Date(tour.updated_at) : new Date(),
-      changeFrequency: "weekly",
-      priority: 0.85,
-    }));
+    tourRoutes = tours.map((tour) => {
+      const imgs = toAbsoluteImages(tour.images);
+      return {
+        url: `${baseUrl}/tours/${tour.slug || tour.id}`,
+        lastModified: tour.updated_at ? new Date(tour.updated_at) : new Date(),
+        changeFrequency: "weekly",
+        priority: 0.85,
+        ...(imgs.length > 0 ? { images: imgs } : {}),
+      };
+    });
   } catch (err) {
     console.error("Error generating tour sitemap routes:", err);
   }
 
-  // Dynamic destinations
   let destinationRoutes: MetadataRoute.Sitemap = [];
   try {
     const destinations = await destinationService.getAllDestinations();
-    destinationRoutes = destinations.map((dest) => ({
-      url: `${baseUrl}/destinations/${dest.slug || dest.id}`,
-      lastModified: dest.updated_at ? new Date(dest.updated_at) : new Date(),
-      changeFrequency: "weekly",
-      priority: 0.85,
-    }));
+    destinationRoutes = destinations.map((dest) => {
+      const imgs = toAbsoluteImages(dest.hero_image ? [dest.hero_image] : []);
+      return {
+        url: `${baseUrl}/destinations/${dest.slug || dest.id}`,
+        lastModified: dest.updated_at ? new Date(dest.updated_at) : new Date(),
+        changeFrequency: "weekly",
+        priority: 0.85,
+        ...(imgs.length > 0 ? { images: imgs } : {}),
+      };
+    });
   } catch (err) {
     console.error("Error generating destination sitemap routes:", err);
   }
 
-  // Dynamic blogs
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
     const blogs = await blogService.getAllBlogs();
-    blogRoutes = blogs.map((blog) => ({
-      url: `${baseUrl}/blogs/${blog.slug || blog.id}`,
-      lastModified: blog.updated_at ? new Date(blog.updated_at) : new Date(),
-      changeFrequency: "weekly",
-      priority: 0.75,
-    }));
+    blogRoutes = blogs.map((blog) => {
+      const imgs = toAbsoluteImages(blog.cover_image ? [blog.cover_image] : []);
+      return {
+        url: `${baseUrl}/blogs/${blog.slug || blog.id}`,
+        lastModified: blog.updated_at ? new Date(blog.updated_at) : new Date(),
+        changeFrequency: "weekly",
+        priority: 0.75,
+        ...(imgs.length > 0 ? { images: imgs } : {}),
+      };
+    });
   } catch (err) {
     console.error("Error generating blog sitemap routes:", err);
   }

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/infrastructure/auth/auth-options";
 import { siteSettingService } from "@/modules/site-settings/service/site-setting.service";
@@ -23,7 +24,13 @@ export async function GET() {
         delete settings[key];
       }
     }
-    return NextResponse.json(settings);
+    return NextResponse.json(settings, {
+      headers: {
+        "Cache-Control": isAdmin
+          ? "private, no-store"
+          : "public, s-maxage=60, stale-while-revalidate=300",
+      },
+    });
   } catch (error) {
     console.error("GET /api/settings error:", error);
     return NextResponse.json({ error: "Failed to fetch settings" }, { status: 500 });
@@ -40,6 +47,7 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json();
     await siteSettingService.updateSettings(body);
+    revalidatePath("/", "layout");
     const updated = await siteSettingService.getSettingsMap();
     return NextResponse.json(updated);
   } catch (error) {

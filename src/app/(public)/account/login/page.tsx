@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { Mail, Lock, ArrowRight, ShieldCheck, Sparkles, Compass } from "lucide-react";
+import { Mail, Lock, ArrowRight, ShieldCheck, Compass } from "lucide-react";
 import IOSSpinner from "@/shared/components/IOSSpinner";
 import Breadcrumbs from "@/shared/components/Breadcrumbs";
 
@@ -50,7 +50,7 @@ export default function ClientLoginPage() {
       <div className="max-w-md mx-auto bg-gradient-to-br from-white via-white to-amber-50/45 rounded-3xl p-6 sm:p-8 border border-amber-200/70 shadow-xl space-y-6">
         <div className="text-center space-y-2">
           <div className="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto border border-amber-300/40">
-            <Sparkles className="w-7 h-7 text-amber-500" />
+            <Compass className="w-7 h-7 text-amber-500" aria-hidden="true" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             Client Portal Sign In
@@ -68,7 +68,7 @@ export default function ClientLoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-slate-700 mb-1">
               Email Address
             </label>
             <div className="relative">
@@ -85,7 +85,7 @@ export default function ClientLoginPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-slate-700 mb-1">
               Password
             </label>
             <div className="relative">
@@ -104,7 +104,7 @@ export default function ClientLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-2xl bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-md shadow-amber-500/25 transition-all flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 mt-2"
+            className="w-full py-3 rounded-2xl bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-md shadow-amber-500/25 transition-[transform,color,background-color,border-color,box-shadow] flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 mt-2"
           >
             {loading ? (
               <IOSSpinner size="sm" color="current" />

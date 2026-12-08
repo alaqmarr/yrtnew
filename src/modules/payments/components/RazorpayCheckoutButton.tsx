@@ -11,7 +11,6 @@ import {
   CreditCard,
   Smartphone,
   Building,
-  Sparkles,
 } from "lucide-react";
 
 interface RazorpayCheckoutButtonProps {
@@ -283,7 +282,7 @@ export default function RazorpayCheckoutButton({
       <button
         onClick={handlePayment}
         disabled={loading}
-        className={`inline-flex items-center justify-center gap-2 font-bold transition-all disabled:opacity-50 cursor-pointer ${
+        className={`inline-flex items-center justify-center gap-2 font-bold transition-colors disabled:opacity-50 cursor-pointer ${
           className ||
           "px-6 py-3.5 rounded-2xl text-white bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 shadow-lg shadow-amber-500/25"
         }`}
@@ -319,12 +318,8 @@ export default function RazorpayCheckoutButton({
 
             {/* Header */}
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500/15 text-amber-800 border border-amber-500/30">
-                <FlaskConical className="w-3.5 h-3.5 text-amber-600" />
-                <span>Razorpay Beta Sandbox Simulator</span>
-              </div>
               <h3 className="text-xl sm:text-2xl font-black text-slate-950">
-                Simulate Payment Gateway
+                Simulate Payment Gateway (Beta Sandbox)
               </h3>
               <p className="text-xs text-slate-600">
                 Safe testing environment. Simulate customer payments without using real cards or bank funds.
@@ -360,7 +355,7 @@ export default function RazorpayCheckoutButton({
 
             {/* Simulation Action Buttons */}
             <div className="space-y-3">
-              <span className="text-xs font-bold text-slate-700 block uppercase tracking-wider">
+              <span className="text-xs font-bold text-slate-700 block">
                 Select Test Action:
               </span>
 
@@ -369,7 +364,7 @@ export default function RazorpayCheckoutButton({
                 type="button"
                 disabled={Boolean(simulatingMethod)}
                 onClick={() => handleSimulatedSuccess("UPI / NetBanking")}
-                className="w-full p-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm flex items-center justify-between shadow-lg shadow-emerald-600/20 transition-all hover:scale-[1.01] disabled:opacity-50 cursor-pointer"
+                className="w-full p-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm flex items-center justify-between shadow-lg shadow-emerald-600/20 transition-[transform,color,background-color,border-color,box-shadow] hover:scale-[1.01] disabled:opacity-50 cursor-pointer"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
@@ -383,9 +378,9 @@ export default function RazorpayCheckoutButton({
                   </div>
                 </div>
                 {simulatingMethod ? (
-                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
                 ) : (
-                  <Sparkles className="w-5 h-5 text-emerald-200" />
+                  <ShieldCheck className="w-5 h-5 text-emerald-200" aria-hidden="true" />
                 )}
               </button>
 
@@ -395,7 +390,7 @@ export default function RazorpayCheckoutButton({
                   type="button"
                   disabled={Boolean(simulatingMethod)}
                   onClick={() => handleSimulatedSuccess("Google Pay / PhonePe UPI")}
-                  className="p-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-slate-700 hover:text-slate-900 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                  className="p-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-slate-700 hover:text-slate-900 text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Smartphone className="w-4 h-4 text-amber-600 shrink-0" />
                   <span className="truncate">Simulate UPI</span>
@@ -405,7 +400,7 @@ export default function RazorpayCheckoutButton({
                   type="button"
                   disabled={Boolean(simulatingMethod)}
                   onClick={() => handleSimulatedSuccess("Credit/Debit Card")}
-                  className="p-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-slate-700 hover:text-slate-900 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                  className="p-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-slate-700 hover:text-slate-900 text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <CreditCard className="w-4 h-4 text-amber-600 shrink-0" />
                   <span className="truncate">Simulate Card</span>

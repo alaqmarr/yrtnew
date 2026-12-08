@@ -19,7 +19,6 @@ import {
   User,
   Mail,
   Receipt,
-  Sparkles,
 } from "lucide-react";
 
 type RouteProps = {
@@ -29,10 +28,16 @@ type RouteProps = {
 export async function generateMetadata({ params }: RouteProps) {
   const { code } = await params;
   const link = await paymentService.getPaymentLinkByCode(code);
-  if (!link) return { title: "Payment Not Found | Yellow Ribbon Travels" };
+  if (!link) {
+    return {
+      title: "Payment Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
   return {
-    title: `Pay ₹${link.amount.toLocaleString("en-IN")} for ${link.purpose} | Yellow Ribbon Travels`,
+    title: `Pay ₹${link.amount.toLocaleString("en-IN")} for ${link.purpose}`,
     description: `Official secure payment link for ${link.customer_name}. Total: ₹${link.amount.toLocaleString("en-IN")}.`,
+    robots: { index: false, follow: false },
   };
 }
 
@@ -81,11 +86,11 @@ export default async function PaymentLinkDetailPage({ params }: RouteProps) {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-xs font-black uppercase tracking-wider text-amber-400 bg-amber-500/15 border border-amber-500/30 px-3.5 py-1 rounded-full">
+              <span className="font-mono text-xs font-black text-amber-400 bg-amber-500/15 border border-amber-500/30 px-3.5 py-1 rounded-full">
                 {link.link_code}
               </span>
               <span
-                className={`px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider ${
+                className={`px-3.5 py-1 rounded-full text-xs font-black ${
                   isPaid
                     ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"
                     : "bg-amber-500/20 text-amber-300 border border-amber-400/30"
@@ -109,7 +114,7 @@ export default async function PaymentLinkDetailPage({ params }: RouteProps) {
           </div>
 
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 flex flex-col items-start lg:items-end justify-center shrink-0">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+            <span className="text-xs font-bold text-amber-300">
               Total Amount
             </span>
             <div className="text-3xl sm:text-4xl font-black text-white mt-1">
@@ -151,14 +156,14 @@ export default async function PaymentLinkDetailPage({ params }: RouteProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-150 space-y-1">
-                <span className="text-slate-400 block text-[11px] font-bold uppercase tracking-wider">
+                <span className="text-slate-400 block text-[11px] font-bold">
                   Primary Traveler
                 </span>
                 <span className="font-bold text-slate-900 text-sm">{link.customer_name}</span>
               </div>
 
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-150 space-y-1">
-                <span className="text-slate-400 block text-[11px] font-bold uppercase tracking-wider">
+                <span className="text-slate-400 block text-[11px] font-bold">
                   WhatsApp Helpline
                 </span>
                 <span className="font-bold text-slate-900 text-sm">{link.customer_phone}</span>
@@ -166,7 +171,7 @@ export default async function PaymentLinkDetailPage({ params }: RouteProps) {
 
               {link.customer_email && (
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-150 space-y-1 sm:col-span-2">
-                  <span className="text-slate-400 block text-[11px] font-bold uppercase tracking-wider">
+                  <span className="text-slate-400 block text-[11px] font-bold">
                     Email for GST Receipt
                   </span>
                   <span className="font-semibold text-slate-800">{link.customer_email}</span>
@@ -177,7 +182,7 @@ export default async function PaymentLinkDetailPage({ params }: RouteProps) {
             {/* Inclusions / Notes Description */}
             {link.description && (
               <div className="space-y-2 pt-2 border-t border-slate-100">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+                <span className="text-xs font-bold text-slate-500 block">
                   Trip Inclusions & Payment Notes:
                 </span>
                 <div className="bg-slate-50/80 p-5 rounded-2xl border border-slate-200/70 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
@@ -232,7 +237,7 @@ export default async function PaymentLinkDetailPage({ params }: RouteProps) {
         <div className="lg:col-span-4 space-y-6">
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xl space-y-6">
             <div className="space-y-1 pb-4 border-b border-slate-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold text-slate-400">
                 Amount Payable
               </span>
               <div className="text-3xl sm:text-4xl font-black text-slate-950">
@@ -283,7 +288,7 @@ export default async function PaymentLinkDetailPage({ params }: RouteProps) {
                     href={`https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels,%20payment%20link%20${link.link_code}%20has%20been%20settled.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3.5 rounded-2xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] flex items-center justify-center gap-2 transition-transform hover:scale-102"
+                    className="w-full py-3.5 rounded-2xl text-xs font-bold text-white bg-brand-whatsapp hover:bg-brand-whatsappDark flex items-center justify-center gap-2 transition-transform hover:scale-102"
                   >
                     <WhatsAppIcon className="w-4 h-4 fill-white" />
                     <span>WhatsApp Tour Manager</span>

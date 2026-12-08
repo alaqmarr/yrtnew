@@ -3,7 +3,7 @@ import Breadcrumbs from "@/shared/components/Breadcrumbs";
 import { ShieldCheck, Lock, Eye, FileText, Mail, Phone } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Yellow Ribbon Travels",
+  title: "Privacy Policy",
   description:
     "Learn how Yellow Ribbon Travels collects, protects, and handles personal data, payment information, and holiday bookings in compliance with data privacy regulations.",
   alternates: {
@@ -13,17 +13,13 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="w-full bg-[#FCFDFE] py-10 sm:py-16">
+    <div className="w-full bg-brand-surface py-10 sm:py-16">
       <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Breadcrumbs */}
         <Breadcrumbs items={[{ label: "Privacy Policy" }]} />
 
         {/* Header */}
         <div className="space-y-3 border-b border-slate-200 pb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Data Protection & Privacy</span>
-          </div>
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Privacy Policy
           </h1>

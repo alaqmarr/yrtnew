@@ -155,7 +155,7 @@ export default function AdminPaymentsManager({ initialLinks }: AdminPaymentsMana
             setError("");
             setIsModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 shadow-md transition-all self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 shadow-md transition-[color,background-color,border-color,box-shadow] self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Create Payment Link</span>
@@ -165,7 +165,7 @@ export default function AdminPaymentsManager({ initialLinks }: AdminPaymentsMana
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-xs space-y-1">
-          <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+          <div className="text-xs font-bold text-slate-400">
             Total Paid Collections
           </div>
           <div className="text-2xl sm:text-3xl font-black text-emerald-600">
@@ -177,7 +177,7 @@ export default function AdminPaymentsManager({ initialLinks }: AdminPaymentsMana
         </div>
 
         <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-xs space-y-1">
-          <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+          <div className="text-xs font-bold text-slate-400">
             Pending Links Volume
           </div>
           <div className="text-2xl sm:text-3xl font-black text-amber-500">
@@ -189,7 +189,7 @@ export default function AdminPaymentsManager({ initialLinks }: AdminPaymentsMana
         </div>
 
         <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-xs space-y-1">
-          <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+          <div className="text-xs font-bold text-slate-400">
             Gateway Status
           </div>
           <div className="text-2xl sm:text-3xl font-black text-cyan-600 flex items-center gap-2">
@@ -205,7 +205,7 @@ export default function AdminPaymentsManager({ initialLinks }: AdminPaymentsMana
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <button
             onClick={() => setFilter("all")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
               filter === "all" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
             }`}
           >
@@ -213,7 +213,7 @@ export default function AdminPaymentsManager({ initialLinks }: AdminPaymentsMana
           </button>
           <button
             onClick={() => setFilter("pending")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
               filter === "pending" ? "bg-amber-500 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
             }`}
           >
@@ -221,7 +221,7 @@ export default function AdminPaymentsManager({ initialLinks }: AdminPaymentsMana
           </button>
           <button
             onClick={() => setFilter("paid")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
               filter === "paid" ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
             }`}
           >
@@ -245,7 +245,7 @@ export default function AdminPaymentsManager({ initialLinks }: AdminPaymentsMana
       <div className="bg-white rounded-3xl border border-slate-200 shadow-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-600">
-            <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200">
+            <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 border-b border-slate-200">
               <tr>
                 <th className="py-4 px-6">Link Code</th>
                 <th className="py-4 px-6">Customer</th>
@@ -293,7 +293,7 @@ export default function AdminPaymentsManager({ initialLinks }: AdminPaymentsMana
 
                     <td className="py-4 px-6">
                       <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${
                           l.status === "paid"
                             ? "bg-emerald-100 text-emerald-800"
                             : "bg-amber-100 text-amber-800"
@@ -332,7 +332,7 @@ export default function AdminPaymentsManager({ initialLinks }: AdminPaymentsMana
                           className="p-2 rounded-lg text-emerald-600 hover:bg-emerald-50 transition-colors"
                           title="Share on WhatsApp with Client"
                         >
-                          <WhatsAppIcon className="w-4 h-4 fill-[#25D366]" />
+                          <WhatsAppIcon className="w-4 h-4 fill-brand-whatsapp" />
                         </a>
 
                         {/* Open Link */}
@@ -479,7 +479,7 @@ export default function AdminPaymentsManager({ initialLinks }: AdminPaymentsMana
               </div>
             </div>
 
-            <div className="p-4 px-6 border-t border-slate-100 bg-white/95 backdrop-blur-xs flex items-center justify-end gap-3 shrink-0 rounded-b-3xl shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
+            <div className="p-4 px-6 border-t border-slate-100 bg-white/95 backdrop-blur-xs flex items-center justify-end gap-3 shrink-0 rounded-b-3xl shadow-sticky-top">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}

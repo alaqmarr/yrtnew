@@ -4,9 +4,10 @@ import Breadcrumbs from "@/shared/components/Breadcrumbs";
 import { Award, Compass, ShieldCheck, Heart, Users, MapPin, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const metadata = {
-  title: "About Us | Yellow Ribbon Travels",
+  title: "About Us",
   description:
     "Learn about Yellow Ribbon Travels, an accredited travel agency and tour operator dedicated to crafting unforgettable journeys with transparent pricing and human care.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
@@ -16,17 +17,14 @@ export default function AboutPage() {
       {/* Hero */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
-            <Compass className="w-3.5 h-3.5" /> Our Identity & Purpose
-          </div>
           <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             Crafting Travel Experiences That Touch The Heart
           </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Headquartered in Secunderabad (Hyderabad) with branch offices across India, <strong>Yellow Ribbon Travels</strong> was founded with a clear mission: to make world travel seamless, transparent, and profoundly memorable.
+            Headquartered in Secunderabad (Hyderabad) with branch offices across India, <strong>Yellow Ribbon Travels</strong> was founded with a clear mission: to make international and domestic holidays smooth, transparent, and memorable.
           </p>
           <p className="text-sm text-slate-600 leading-relaxed">
-            We believe that vacations are not merely ticket bookings and hotel vouchers. They are milestone family reunions, romantic honeymoon celebrations, and soul-stirring explorations. Our travel architects work side-by-side with you to ensure every moment is effortless.
+            We believe that vacations are not merely ticket bookings and hotel vouchers. They are milestone family reunions, romantic honeymoon celebrations, and lasting explorations. Our travel architects work side-by-side with you to keep every transfer and check-in well organized.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -79,7 +77,7 @@ export default function AboutPage() {
           </div>
           <h3 className="text-2xl font-bold text-slate-900">Our Mission</h3>
           <p className="text-sm text-slate-600 leading-relaxed">
-            To provide world-class, personalized travel curation with absolute price transparency, unwavering integrity, and 24/7 dedicated support, ensuring every traveler returns with cherished memories.
+            To deliver carefully planned, personalized travel curation with clear upfront pricing, honest guidance, and 24/7 support so every family returns home with cherished memories.
           </p>
         </div>
 
@@ -89,7 +87,7 @@ export default function AboutPage() {
           </div>
           <h3 className="text-2xl font-bold text-slate-900">Our Vision</h3>
           <p className="text-sm text-slate-600 leading-relaxed">
-            To be recognized as India's most dependable, customer-first boutique travel agency—celebrated for deep destination expertise, genuine human relationships, and ethical tourism practices.
+            To be recognized as India&apos;s most dependable, customer-first boutique travel agency, celebrated for deep destination expertise, genuine human relationships, and ethical tourism practices.
           </p>
         </div>
       </div>

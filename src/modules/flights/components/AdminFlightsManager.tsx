@@ -63,7 +63,7 @@ export default function AdminFlightsManager({ initialInquiries }: AdminFlightsMa
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-600">
-              <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200">
+              <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 border-b border-slate-200">
                 <tr>
                   <th className="py-4 px-6">Customer</th>
                   <th className="py-4 px-6">Route</th>
@@ -91,7 +91,7 @@ export default function AdminFlightsManager({ initialInquiries }: AdminFlightsMa
                         <ArrowRight className="w-3.5 h-3.5 text-cyan-600" />
                         <span>{f.to_city}</span>
                       </div>
-                      <span className="text-[10px] font-semibold text-slate-400 uppercase">
+                      <span className="text-[10px] font-semibold text-slate-400">
                         {f.trip_type}
                       </span>
                     </td>
@@ -120,7 +120,7 @@ export default function AdminFlightsManager({ initialInquiries }: AdminFlightsMa
                       <select
                         value={f.status}
                         onChange={(e) => handleStatusChange(f.id, e.target.value as any)}
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-bold uppercase border-0 cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-bold border-0 cursor-pointer ${
                           f.status === "booked"
                             ? "bg-emerald-100 text-emerald-800"
                             : f.status === "quoted"
@@ -146,7 +146,7 @@ export default function AdminFlightsManager({ initialInquiries }: AdminFlightsMa
                           href={`https://wa.me/${f.customer_phone.replace(/[^0-9]/g, "")}?text=Hi%20${encodeURIComponent(f.customer_name)},%20this%20is%20Yellow%20Ribbon%20Travels%20regarding%20your%20flight%20quote%20for%20${encodeURIComponent(f.from_city)}%20to%20${encodeURIComponent(f.to_city)}.`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 rounded-lg text-white bg-[#25D366] hover:bg-[#20bd5a] transition-colors"
+                          className="p-1.5 rounded-lg text-white bg-brand-whatsapp hover:bg-brand-whatsappDark transition-colors"
                           title="Message on WhatsApp"
                         >
                           <WhatsAppIcon className="w-4 h-4 fill-white" />

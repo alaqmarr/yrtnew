@@ -4,6 +4,7 @@ import { contactService } from "@/modules/contact/service/contact.service";
 import { branchService } from "@/modules/branches/service/branch.service";
 import { sendEmail } from "@/infrastructure/email/mailer";
 import { siteSettingService } from "@/modules/site-settings/service/site-setting.service";
+import { validateFieldLengths } from "@/shared/utils/validate-input";
 
 export async function GET() {
   try {
@@ -21,6 +22,18 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+
+    const lengthError = validateFieldLengths(body, {
+      name: 120,
+      email: 160,
+      phone: 30,
+      subject: 200,
+      message: 4000,
+    });
+    if (lengthError) {
+      return NextResponse.json({ error: lengthError }, { status: 400 });
+    }
+
     const created = await contactService.sendMessage(body);
 
     // Dispatch emails to concerned branch manager & head office asynchronously
@@ -51,7 +64,7 @@ export async function POST(req: NextRequest) {
           replyTo: created.email,
           subject: `[New Lead - ${branchTitle}] ${created.subject} from ${created.name}`,
           html: `
-            <div style="font-family: Arial, sans-serif; max-width: 600px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background: #ffffff;">
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background: #ffffff;">
               <div style="border-bottom: 2px solid #f59e0b; padding-bottom: 12px; margin-bottom: 16px;">
                 <h2 style="color: #0f172a; margin: 0; font-size: 20px;">Yellow Ribbon Travels - Web Inquiry</h2>
                 <p style="color: #64748b; margin: 4px 0 0 0; font-size: 13px;">
@@ -70,7 +83,7 @@ export async function POST(req: NextRequest) {
 
               <div style="margin-bottom: 16px;">
                 <p style="font-weight: bold; margin-bottom: 6px; color: #334155;">Customer Message:</p>
-                <blockquote style="background: #fffbeb; border-left: 4px solid #f59e0b; margin: 0; padding: 14px; border-radius: 6px; color: #1e293b; font-size: 14px; line-height: 1.5;">
+                <blockquote style="background: #fffbeb; border: 1px solid #fde68a; margin: 0; padding: 14px; border-radius: 12px; color: #1e293b; font-size: 14px; line-height: 1.5;">
                   ${created.message.replace(/\n/g, "<br/>")}
                 </blockquote>
               </div>
@@ -88,7 +101,7 @@ export async function POST(req: NextRequest) {
             to: created.email,
             subject: `Thank you for contacting Yellow Ribbon Travels - We have received your inquiry`,
             html: `
-              <div style="font-family: Arial, sans-serif; max-width: 600px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background: #ffffff;">
+              <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background: #ffffff;">
                 <div style="text-align: center; margin-bottom: 20px;">
                   <h2 style="color: #f59e0b; margin: 0; font-size: 22px;">Yellow Ribbon Travels</h2>
                   <p style="color: #64748b; font-size: 13px; margin: 4px 0 0 0;">Tailored Holidays, Flight Bookings & Global Vacations</p>

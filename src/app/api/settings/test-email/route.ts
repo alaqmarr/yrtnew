@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
       to: targetEmail,
       subject: "Test Email from Yellow Ribbon Travels Admin",
       html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
           <h2 style="color: #f59e0b; margin-top: 0;">Yellow Ribbon Travels</h2>
           <p>This is a test notification verifying that your database-configured SMTP credentials (Nodemailer / Gmail) are operating correctly!</p>
           <hr style="border: 0; border-top: 1px solid #f1f5f9; margin: 20px 0;" />

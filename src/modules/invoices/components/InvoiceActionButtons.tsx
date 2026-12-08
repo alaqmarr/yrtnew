@@ -71,7 +71,7 @@ export default function InvoiceActionButtons({
           href={`https://wa.me/${clientPhone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(waMessage)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] transition-colors shadow-xs"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-whatsapp hover:bg-brand-whatsappDark transition-colors shadow-xs"
         >
           <WhatsAppIcon className="w-3.5 h-3.5 fill-white" />
           <span>Share on WhatsApp with Client</span>

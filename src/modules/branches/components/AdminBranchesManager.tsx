@@ -138,7 +138,7 @@ export default function AdminBranchesManager({ initialBranches }: AdminBranchesM
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-sm"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-[color,background-color,border-color,box-shadow] shadow-sm"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Branch</span>
@@ -148,7 +148,7 @@ export default function AdminBranchesManager({ initialBranches }: AdminBranchesM
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-600">
-            <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200">
+            <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 border-b border-slate-200">
               <tr>
                 <th className="py-4 px-6">Branch & City</th>
                 <th className="py-4 px-6">Type</th>
@@ -165,7 +165,7 @@ export default function AdminBranchesManager({ initialBranches }: AdminBranchesM
                     <div className="flex items-center gap-1.5 font-bold text-sm text-slate-900">
                       <span>{b.city}</span>
                       {b.is_international && (
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-blue-100 text-blue-700">
+                        <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-blue-100 text-blue-700">
                           Intl
                         </span>
                       )}
@@ -177,7 +177,7 @@ export default function AdminBranchesManager({ initialBranches }: AdminBranchesM
 
                   <td className="py-4 px-6">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                         b.branch_type === "Head Office"
                           ? "bg-amber-100 text-amber-800"
                           : "bg-slate-100 text-slate-700"
@@ -444,8 +444,8 @@ export default function AdminBranchesManager({ initialBranches }: AdminBranchesM
                           , Lng{" "}
                           <code className="font-mono font-bold bg-white px-1 py-0.5 rounded">
                             {extracted.lng}
-                          </code>{" "}
-                          — used for exact distance & nearest branch calculation.
+                          </code>
+                          , used for exact distance & nearest branch calculation.
                         </span>
                       </div>
                     );

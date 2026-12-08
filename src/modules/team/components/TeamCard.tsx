@@ -8,7 +8,7 @@ interface TeamCardProps {
 
 export default function TeamCard({ member }: TeamCardProps) {
   return (
-    <div className="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col group">
+    <div className="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-card hover:shadow-card-hover transition-[color,background-color,border-color,box-shadow] duration-300 flex flex-col group">
       <div className="relative aspect-[4/4] overflow-hidden bg-slate-100">
         <Image
           src={member.image_url}
@@ -42,12 +42,12 @@ export default function TeamCard({ member }: TeamCardProps) {
       </div>
 
       <div className="p-6 flex flex-col flex-grow">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-600 mb-1">
-          {member.department}
-        </span>
         <h3 className="font-bold text-lg text-slate-900 leading-snug">
           {member.name}
         </h3>
+        <span className="text-[11px] font-bold text-amber-600 mt-0.5">
+          {member.department}
+        </span>
         <span className="text-xs font-medium text-slate-500 mb-3">
           {member.designation}
         </span>

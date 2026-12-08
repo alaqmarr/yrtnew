@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { blogService } from "@/modules/blogs/service/blog.service";
-import { Calendar, Clock, User, ChevronRight, ArrowLeft, Tag, Share2, Sparkles } from "lucide-react";
+import { Calendar, Clock, User, ChevronRight, ArrowLeft, Tag, Share2 } from "lucide-react";
 import WhatsAppIcon from "@/shared/components/WhatsAppIcon";
 import Breadcrumbs from "@/shared/components/Breadcrumbs";
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps) {
   if (!blog) return { title: "Blog Not Found" };
 
   return {
-    title: `${blog.title} | Yellow Ribbon Travels`,
+    title: blog.title,
     description: blog.excerpt,
     alternates: {
       canonical: `/blogs/${blog.slug || slug}`,
@@ -155,7 +155,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
             href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels,%20I%20read%20your%20travel%20guide%20and%20want%20to%20plan%20a%20trip!"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-full text-xs font-bold bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-md transition-transform hover:scale-105 flex items-center gap-2"
+            className="px-6 py-3 rounded-full text-xs font-bold bg-brand-whatsapp hover:bg-brand-whatsappDark text-white shadow-md transition-transform hover:scale-105 flex items-center gap-2"
           >
             <WhatsAppIcon className="w-4 h-4 fill-white" />
             <span>Chat on WhatsApp</span>

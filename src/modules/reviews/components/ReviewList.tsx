@@ -4,21 +4,32 @@ import { useState } from "react";
 import Image from "next/image";
 import { Review, ReviewStats } from "../domain/review.entity";
 import WriteReviewModal from "./WriteReviewModal";
-import { Star, CheckCircle, ThumbsUp, PenLine, Sparkles } from "lucide-react";
+import { Star, CheckCircle, ThumbsUp, PenLine } from "lucide-react";
 
 interface ReviewListProps {
   initialReviews: Review[];
   stats: ReviewStats;
 }
 
+const PAGE_SIZE = 18;
+
 export default function ReviewList({ initialReviews, stats }: ReviewListProps) {
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
   const [filterRating, setFilterRating] = useState<number | null>(null);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const filteredReviews = filterRating
     ? reviews.filter((r) => r.rating === filterRating)
     : reviews;
+
+  const displayedReviews = filteredReviews.slice(0, visibleCount);
+  const remainingCount = filteredReviews.length - displayedReviews.length;
+
+  const handleFilterChange = (rating: number | null) => {
+    setFilterRating(rating);
+    setVisibleCount(PAGE_SIZE);
+  };
 
   const reloadReviews = async () => {
     try {
@@ -57,17 +68,28 @@ export default function ReviewList({ initialReviews, stats }: ReviewListProps) {
               ))}
             </div>
 
-            <p className="text-xs text-slate-500 mt-1">
-              Based on <strong>480+ authentic traveler experiences</strong> across India & worldwide.
+            <p className="text-xs text-slate-500 mt-1 tabular-nums">
+              Based on <strong>{stats.totalReviews} verified traveler reviews</strong> across India &amp; worldwide.
             </p>
 
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className="mt-5 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:opacity-95 shadow-md shadow-amber-500/20 transition-all"
-            >
-              <PenLine className="w-4 h-4" />
-              <span>Write a Review</span>
-            </button>
+            <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 w-full sm:w-auto">
+              <button
+                onClick={() => setIsModalOpen(true)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:opacity-95 shadow-md shadow-amber-500/20 transition-[color,background-color,border-color,box-shadow]"
+              >
+                <PenLine className="w-4 h-4" />
+                <span>Write a Review</span>
+              </button>
+
+              <a
+                href="https://g.co/kgs/jdJ6rv"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
+              >
+                <span>View on Google</span>
+              </a>
+            </div>
           </div>
 
           {/* Rating Breakdown Bar Chart */}
@@ -85,7 +107,7 @@ export default function ReviewList({ initialReviews, stats }: ReviewListProps) {
 
                   <div className="flex-grow h-3 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-500 ${
+                      className={`h-full rounded-full transition-colors duration-500 ${
                         ratingVal >= 4 ? "bg-amber-400" : "bg-slate-300"
                       }`}
                       style={{ width: `${percentage}%` }}
@@ -103,11 +125,11 @@ export default function ReviewList({ initialReviews, stats }: ReviewListProps) {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div className="flex items-center gap-2">
           <button
-            onClick={() => setFilterRating(null)}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
+            onClick={() => handleFilterChange(null)}
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors tabular-nums ${
               filterRating === null
                 ? "bg-slate-900 text-white"
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -116,7 +138,7 @@ export default function ReviewList({ initialReviews, stats }: ReviewListProps) {
             All Reviews ({reviews.length})
           </button>
           <button
-            onClick={() => setFilterRating(5)}
+            onClick={() => handleFilterChange(5)}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1 ${
               filterRating === 5
                 ? "bg-slate-900 text-white"
@@ -137,19 +159,19 @@ export default function ReviewList({ initialReviews, stats }: ReviewListProps) {
         </button>
       </div>
 
-      {/* Reviews Grid */}
+      {/* Reviews Grid (Paginated 18 at a time) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-6 w-full">
-        {filteredReviews.map((review) => (
+        {displayedReviews.map((review) => (
           <div
             key={review.id}
-            className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-card-hover border border-slate-200/80 transition-all flex flex-col justify-between"
+            className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-card-hover border border-slate-200/80 transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between"
           >
             <div>
               {/* Card Header */}
               <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-full overflow-hidden bg-amber-100 shrink-0 relative">
-                    {review.author_avatar ? (
+                    {review.author_avatar && !review.author_avatar.includes("dicebear.com") ? (
                       <Image
                         src={review.author_avatar}
                         alt={review.author_name}
@@ -159,8 +181,13 @@ export default function ReviewList({ initialReviews, stats }: ReviewListProps) {
                         className="object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center font-bold text-amber-700 text-sm">
-                        {review.author_name.charAt(0)}
+                      <div className="w-full h-full flex items-center justify-center font-bold text-amber-800 text-xs">
+                        {review.author_name
+                          .split(/\s+/)
+                          .filter(Boolean)
+                          .slice(0, 2)
+                          .map((w) => w[0]?.toUpperCase() || "")
+                          .join("") || "YR"}
                       </div>
                     )}
                   </div>
@@ -217,6 +244,18 @@ export default function ReviewList({ initialReviews, stats }: ReviewListProps) {
           </div>
         ))}
       </div>
+
+      {remainingCount > 0 && (
+        <div className="text-center pt-2">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+            className="px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-900 hover:border-amber-400 hover:bg-amber-50/40 transition-colors shadow-xs tabular-nums"
+          >
+            Load More Reviews ({remainingCount} remaining)
+          </button>
+        </div>
+      )}
 
       <WriteReviewModal
         isOpen={isModalOpen}

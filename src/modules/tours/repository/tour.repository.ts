@@ -98,6 +98,70 @@ export class TourRepository {
     return res.rows.map((r) => mapRowToTour(r as unknown as Record<string, unknown>));
   }
 
+  async findAllSummaries(options?: TourFilterOptions): Promise<Tour[]> {
+    let sql = `
+      SELECT t.id, t.destination_id, d.name as destination_name, t.slug, t.title, t.subtitle,
+             t.duration_days, t.duration_nights, t.price, t.original_price, t.featured,
+             t.category, t.tour_type, SUBSTR(t.overview, 1, 240) as overview,
+             t.highlights_json, t.images_json, t.rating, t.review_count,
+             t.max_group_size, t.created_at, t.updated_at
+      FROM tours t
+      LEFT JOIN destinations d ON t.destination_id = d.id
+      WHERE 1=1
+    `;
+    const args: (string | number)[] = [];
+
+    if (options?.destinationId) {
+      sql += " AND t.destination_id = ?";
+      args.push(options.destinationId);
+    }
+    if (options?.destinationSlug) {
+      sql += " AND d.slug = ?";
+      args.push(options.destinationSlug);
+    }
+    if (options?.featuredOnly) {
+      sql += " AND t.featured = 1";
+    }
+    if (options?.category && options.category !== "All") {
+      sql += " AND t.category LIKE ?";
+      args.push(`%${options.category}%`);
+    }
+    if (options?.minPrice) {
+      sql += " AND t.price >= ?";
+      args.push(options.minPrice);
+    }
+    if (options?.maxPrice) {
+      sql += " AND t.price <= ?";
+      args.push(options.maxPrice);
+    }
+    if (options?.search) {
+      sql += " AND (t.title LIKE ? OR t.overview LIKE ? OR d.name LIKE ?)";
+      const pattern = `%${options.search}%`;
+      args.push(pattern, pattern, pattern);
+    }
+
+    sql += " ORDER BY t.featured DESC, t.price ASC";
+    const res = await db.execute({ sql, args });
+    return res.rows.map((r) => mapRowToTour(r as unknown as Record<string, unknown>));
+  }
+
+  async findFeaturedSummaries(limit = 6): Promise<Tour[]> {
+    const res = await db.execute({
+      sql: `SELECT t.id, t.destination_id, d.name as destination_name, t.slug, t.title, t.subtitle,
+                   t.duration_days, t.duration_nights, t.price, t.original_price, t.featured,
+                   t.category, t.tour_type, SUBSTR(t.overview, 1, 240) as overview,
+                   t.highlights_json, t.images_json, t.rating, t.review_count,
+                   t.max_group_size, t.created_at, t.updated_at
+            FROM tours t
+            LEFT JOIN destinations d ON t.destination_id = d.id
+            WHERE t.featured = 1
+            ORDER BY t.rating DESC, t.price ASC
+            LIMIT ?`,
+      args: [limit],
+    });
+    return res.rows.map((r) => mapRowToTour(r as unknown as Record<string, unknown>));
+  }
+
   async findById(id: string): Promise<Tour | null> {
     const res = await db.execute({
       sql: `SELECT t.*, d.name as destination_name 

@@ -1,20 +1,28 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Great_Vibes } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import AuthProvider from "@/shared/components/AuthProvider";
 import JsonLdSchema from "@/shared/components/JsonLdSchema";
 import GoogleAnalytics from "@/shared/components/GoogleAnalytics";
 import { siteSettingService } from "@/modules/site-settings/service/site-setting.service";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#fffdf9",
+};
+
+const plusJakarta = localFont({
+  src: "./fonts/PlusJakartaSans-Variable.woff2",
+  weight: "200 800",
   variable: "--font-sans",
   display: "swap",
 });
 
-const greatVibes = Great_Vibes({
+const greatVibes = localFont({
+  src: "./fonts/GreatVibes-Regular.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-cursive",
   display: "swap",
 });
@@ -29,6 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://yellowribbontravels.com"),
+    applicationName: "Yellow Ribbon Travels",
+    manifest: "/manifest.webmanifest",
     title: {
       default: "Yellow Ribbon Travels | Tailored Holidays, Flight Bookings & Tours",
       template: "%s | Yellow Ribbon Travels",

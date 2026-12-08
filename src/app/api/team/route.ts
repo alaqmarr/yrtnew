@@ -5,7 +5,11 @@ import { teamService } from "@/modules/team/service/team.service";
 export async function GET() {
   try {
     const team = await teamService.getAllTeam();
-    return NextResponse.json(team);
+    return NextResponse.json(team, {
+      headers: {
+        "Cache-Control": "public, s-maxage=120, stale-while-revalidate=600",
+      },
+    });
   } catch (error) {
     console.error("GET /api/team error:", error);
     return NextResponse.json({ error: "Failed to fetch team members" }, { status: 500 });

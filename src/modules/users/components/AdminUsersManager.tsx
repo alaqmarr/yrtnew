@@ -23,7 +23,6 @@ import {
   AlertCircle,
   Copy,
   Check,
-  Sparkles,
   Users,
   Briefcase,
   X,
@@ -346,7 +345,7 @@ export default function AdminUsersManager({
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               Staff & Administrator Accounts
             </h1>
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
               Access Control
             </span>
           </div>
@@ -357,7 +356,7 @@ export default function AdminUsersManager({
 
         <button
           onClick={handleOpenCreate}
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition-[transform,color,background-color,border-color,box-shadow] shadow-md hover:shadow-lg hover:-translate-y-0.5 shrink-0"
         >
           <UserPlus className="w-4 h-4" />
           <span>Create New Account</span>
@@ -368,7 +367,7 @@ export default function AdminUsersManager({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-xs font-bold text-slate-500">
               Total Accounts
             </span>
             <Users className="w-4 h-4 text-slate-400" />
@@ -381,7 +380,7 @@ export default function AdminUsersManager({
 
         <div className="bg-amber-50/70 p-4 sm:p-5 rounded-2xl border border-amber-200/80 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-amber-800 uppercase tracking-wider">
+            <span className="text-xs font-bold text-amber-800">
               Administrators
             </span>
             <ShieldCheck className="w-4 h-4 text-amber-600" />
@@ -390,20 +389,20 @@ export default function AdminUsersManager({
           <div className="text-[11px] text-amber-700 mt-0.5">Full System Access</div>
         </div>
 
-        <div className="bg-indigo-50/70 p-4 sm:p-5 rounded-2xl border border-indigo-200/80 shadow-xs">
+        <div className="bg-cyan-50/70 p-4 sm:p-5 rounded-2xl border border-cyan-200/80 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-indigo-800 uppercase tracking-wider">
+            <span className="text-xs font-bold text-cyan-800">
               Staff & Ops
             </span>
-            <Briefcase className="w-4 h-4 text-indigo-600" />
+            <Briefcase className="w-4 h-4 text-cyan-700" aria-hidden="true" />
           </div>
-          <div className="text-2xl font-black text-indigo-950 mt-2">{stats.staff}</div>
-          <div className="text-[11px] text-indigo-700 mt-0.5">Branch & Booking Ops</div>
+          <div className="text-2xl font-black text-slate-900 mt-2 tabular-nums">{stats.staff}</div>
+          <div className="text-[11px] text-cyan-800 mt-0.5">Branch & Booking Ops</div>
         </div>
 
         <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
+            <span className="text-xs font-bold text-slate-600">
               Traveler Clients
             </span>
             <UserCheck className="w-4 h-4 text-slate-500" />
@@ -420,7 +419,7 @@ export default function AdminUsersManager({
           <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
             <button
               onClick={() => setRoleFilter("all")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                 roleFilter === "all"
                   ? "bg-slate-900 text-white shadow-xs"
                   : "bg-slate-100 hover:bg-slate-200 text-slate-700"
@@ -431,7 +430,7 @@ export default function AdminUsersManager({
 
             <button
               onClick={() => setRoleFilter("admin")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1 ${
                 roleFilter === "admin"
                   ? "bg-amber-500 text-slate-950 shadow-xs font-black"
                   : "bg-amber-50 text-amber-800 hover:bg-amber-100"
@@ -443,7 +442,7 @@ export default function AdminUsersManager({
 
             <button
               onClick={() => setRoleFilter("staff")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1 ${
                 roleFilter === "staff"
                   ? "bg-indigo-600 text-white shadow-xs"
                   : "bg-indigo-50 text-indigo-800 hover:bg-indigo-100"
@@ -455,7 +454,7 @@ export default function AdminUsersManager({
 
             <button
               onClick={() => setRoleFilter("client")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1 ${
                 roleFilter === "client"
                   ? "bg-slate-700 text-white shadow-xs"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
@@ -524,7 +523,7 @@ export default function AdminUsersManager({
       <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50/80 text-slate-500 uppercase tracking-wider font-bold border-b border-slate-200">
+            <thead className="bg-slate-50/80 text-slate-500 font-bold border-b border-slate-200">
               <tr>
                 <th className="py-3.5 px-4 sm:px-6">User / Account</th>
                 <th className="py-3.5 px-4">Role & Privileges</th>
@@ -578,8 +577,8 @@ export default function AdminUsersManager({
                     {/* Role Badge */}
                     <td className="py-3.5 px-4">
                       {isSuper ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-2xs border border-amber-300">
-                          <Sparkles className="w-3 h-3" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-400 text-slate-950 shadow-2xs border border-amber-300">
+                          <ShieldCheck className="w-3 h-3" aria-hidden="true" />
                           <span>Super Admin</span>
                         </span>
                       ) : isAdmin ? (
@@ -588,8 +587,8 @@ export default function AdminUsersManager({
                           <span>Admin</span>
                         </span>
                       ) : isStaff ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
-                          <Briefcase className="w-3 h-3 text-indigo-600" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-50 text-cyan-800 border border-cyan-200">
+                          <Briefcase className="w-3 h-3 text-cyan-600" />
                           <span>Staff / Ops</span>
                         </span>
                       ) : (
@@ -631,7 +630,7 @@ export default function AdminUsersManager({
                       <button
                         onClick={() => handleToggleStatus(user)}
                         disabled={isSelf}
-                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold transition-all ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold transition-colors ${
                           user.is_active
                             ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
                             : "bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100"
@@ -737,37 +736,37 @@ export default function AdminUsersManager({
                   <button
                     type="button"
                     onClick={() => setCreateForm({ ...createForm, role: "staff" })}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all text-center ${
+                    className={`py-2 px-3 rounded-xl text-xs font-bold border transition-colors text-center ${
                       createForm.role === "staff"
-                        ? "bg-indigo-50 border-indigo-400 text-indigo-900 shadow-2xs"
+                        ? "bg-cyan-50 border-cyan-400 text-cyan-900 shadow-2xs"
                         : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-white"
                     }`}
                   >
-                    💼 Staff Member
+                    Staff Member
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setCreateForm({ ...createForm, role: "admin" })}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all text-center ${
+                    className={`py-2 px-3 rounded-xl text-xs font-bold border transition-colors text-center ${
                       createForm.role === "admin"
                         ? "bg-amber-100 border-amber-400 text-amber-950 shadow-2xs"
                         : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-white"
                     }`}
                   >
-                    🛡️ Administrator
+                    Administrator
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setCreateForm({ ...createForm, role: "client" })}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all text-center ${
+                    className={`py-2 px-3 rounded-xl text-xs font-bold border transition-colors text-center ${
                       createForm.role === "client"
                         ? "bg-slate-200 border-slate-400 text-slate-900 shadow-2xs"
                         : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-white"
                     }`}
                   >
-                    👤 Client Traveler
+                    Client Traveler
                   </button>
                 </div>
               </div>
@@ -995,9 +994,9 @@ export default function AdminUsersManager({
                   onChange={(e) => setEditForm({ ...editForm, role: e.target.value as UserRole })}
                   className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs bg-white"
                 >
-                  <option value="staff">💼 Staff Member</option>
-                  <option value="admin">🛡️ Administrator</option>
-                  <option value="client">👤 Client Traveler</option>
+                  <option value="staff">Staff Member</option>
+                  <option value="admin">Administrator</option>
+                  <option value="client">Client Traveler</option>
                 </select>
               </div>
 

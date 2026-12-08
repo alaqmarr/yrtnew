@@ -185,7 +185,7 @@ export default function WriteReviewModal({ isOpen, onClose, onSubmitted }: Write
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-yellow to-brand-coral hover:opacity-95 shadow-md shadow-brand-yellow/20 transition-all disabled:opacity-50"
+                className="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-yellow to-brand-coral hover:opacity-95 shadow-md shadow-brand-yellow/20 transition-[color,background-color,border-color,box-shadow] disabled:opacity-50"
               >
                 {loading ? "Submitting Review..." : "Submit Review"}
               </button>

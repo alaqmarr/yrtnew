@@ -12,7 +12,7 @@ import {
   Heart,
   Lock,
   Plane,
-  Sparkles,
+  Compass,
   CheckCircle2,
   ExternalLink,
 } from "lucide-react";
@@ -20,64 +20,60 @@ import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-gradient-to-b from-slate-900 via-slate-950 to-[#060a14] text-slate-300 pt-16 pb-12 border-t border-slate-800/80 relative overflow-hidden">
-      {/* Subtle Ambient Glow Orbs */}
-      <div className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-amber-500/5 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-cyan-500/5 blur-3xl" />
-
+    <footer className="w-full bg-gradient-to-b from-slate-900 via-slate-950 to-brand-midnight text-slate-300 pt-16 pb-12 border-t border-slate-800/80 relative overflow-hidden">
       {/* Brand Ribbon Line Top */}
       <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-brand-yellow via-brand-coral via-brand-cyan to-brand-green opacity-80" />
 
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 space-y-12">
-        {/* Top Feature Trust Badges */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 pb-12 border-b border-slate-800/80">
-          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800/80 shadow-xs">
-            <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
-              <Star className="w-5 h-5 fill-amber-400" />
+        {/* Top Feature Trust Badges (Flattened hairline row — no nested cards) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 pb-10 border-b border-slate-800/80">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+              <Star className="w-5 h-5 fill-amber-400" aria-hidden="true" />
             </div>
             <div>
-              <div className="font-bold text-white text-sm">4.9 / 5 Rating</div>
+              <div className="font-bold text-white text-sm tabular-nums">4.9 / 5 Rating</div>
               <div className="text-xs text-slate-400">480+ Google Reviews</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800/80 shadow-xs">
-            <div className="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
-              <Award className="w-5 h-5" />
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+              <Award className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <div className="font-bold text-white text-sm">IATA Certified</div>
+              <div className="font-bold text-white text-sm">IATA & BNI Member</div>
               <div className="text-xs text-slate-400">Accredited Global Ticketing</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800/80 shadow-xs">
-            <div className="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5" />
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
               <div className="font-bold text-white text-sm">24/7 Trip Support</div>
-              <div className="text-xs text-slate-400">Dedicated tour concierge</div>
+              <div className="text-xs text-slate-400">Dedicated tour coordinator</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800/80 shadow-xs">
-            <div className="w-11 h-11 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0">
-              <MapPin className="w-5 h-5" />
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0">
+              <MapPin className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
               <div className="font-bold text-white text-sm">Domestic & Global</div>
-              <div className="text-xs text-slate-400">8+ Offices in India & Abroad</div>
+              <div className="text-xs text-slate-400">Physical Neighborhood Offices</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800/80 shadow-xs sm:col-span-2 lg:col-span-1">
-            <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5" />
+          <div className="flex items-center gap-3.5 sm:col-span-2 lg:col-span-1">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
               <div className="font-bold text-white text-sm">Razorpay Protected</div>
-              <div className="text-xs text-slate-400">100% 256-Bit SSL Gateway</div>
+              <div className="text-xs text-slate-400">UPI, Cards, NetBanking</div>
             </div>
           </div>
         </div>
@@ -102,7 +98,7 @@ export default function Footer() {
                 <span className="font-extrabold text-xl text-white tracking-tight">
                   YELLOW RIBBON
                 </span>
-                <span className="block text-[10px] tracking-widest uppercase font-semibold text-amber-400">
+                <span className="block text-[10px] font-semibold text-amber-400">
                   TRAVELS & TOURS
                 </span>
               </div>
@@ -126,12 +122,12 @@ export default function Footer() {
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <WhatsAppIcon className="w-4 h-4 fill-[#25D366] shrink-0" />
+                <WhatsAppIcon className="w-4 h-4 fill-brand-whatsapp shrink-0" />
                 <a
                   href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#25D366] hover:underline font-semibold"
+                  className="text-brand-whatsapp hover:underline font-semibold"
                 >
                   WhatsApp: +91 91002 28152 (24/7 Desk)
                 </a>
@@ -151,48 +147,48 @@ export default function Footer() {
 
           {/* Tour Packages (2 cols) */}
           <div className="lg:col-span-2">
-            <h4 className="text-white font-bold text-xs tracking-wider uppercase mb-4 text-amber-400">
+            <h4 className="text-white font-bold text-xs mb-4 text-amber-400">
               Popular Tours
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-400">
               <li>
-                <Link href="/tours" className="hover:text-white transition-colors">
-                  Enchanting Kashmir
+                <Link href="/tours/vibrant-singapore-sojourn" className="hover:text-white transition-colors">
+                  Vibrant Singapore Sojourn
                 </Link>
               </li>
               <li>
-                <Link href="/tours" className="hover:text-white transition-colors">
-                  Exotic Bali & Nusa Penida
+                <Link href="/tours/icelandic-aurora-quest" className="hover:text-white transition-colors">
+                  Icelandic Aurora Quest
                 </Link>
               </li>
               <li>
-                <Link href="/tours" className="hover:text-white transition-colors">
-                  Dazzling Dubai Luxury
+                <Link href="/tours/mirage-city-discovery" className="hover:text-white transition-colors">
+                  Dubai Mirage Discovery
                 </Link>
               </li>
               <li>
-                <Link href="/tours" className="hover:text-white transition-colors">
-                  Serene Kerala Backwaters
+                <Link href="/tours/the-turkey-odyssey" className="hover:text-white transition-colors">
+                  The Turkey Odyssey
                 </Link>
               </li>
               <li>
-                <Link href="/tours" className="hover:text-white transition-colors">
-                  Vietnam & Halong Bay
+                <Link href="/tours/vibrant-vietnam" className="hover:text-white transition-colors">
+                  Vibrant Vietnam
                 </Link>
               </li>
               <li>
-                <Link href="/tours" className="hover:text-white transition-colors">
-                  Switzerland Alpine Highlights
+                <Link href="/tours/ancient-azerbaijan-trails" className="hover:text-white transition-colors">
+                  Ancient Azerbaijan Trails
                 </Link>
               </li>
               <li>
-                <Link href="/tours" className="hover:text-white transition-colors">
-                  Thailand & Phuket Beach Escape
+                <Link href="/tours/coral-reef-frontier" className="hover:text-white transition-colors">
+                  Mauritius Reef Frontier
                 </Link>
               </li>
               <li>
-                <Link href="/tours" className="hover:text-white transition-colors">
-                  Andaman Island Honeymoon
+                <Link href="/tours/kazak" className="hover:text-white transition-colors">
+                  Kazakhstan Alpine Tour
                 </Link>
               </li>
             </ul>
@@ -200,7 +196,7 @@ export default function Footer() {
 
           {/* Quick Links & Services (2 cols) */}
           <div className="lg:col-span-2">
-            <h4 className="text-white font-bold text-xs tracking-wider uppercase mb-4 text-cyan-400">
+            <h4 className="text-white font-bold text-xs mb-4 text-cyan-400">
               Explore & Services
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-400">
@@ -250,7 +246,7 @@ export default function Footer() {
 
           {/* Branches (2 cols) */}
           <div className="lg:col-span-2">
-            <h4 className="text-white font-bold text-xs tracking-wider uppercase mb-4 text-rose-400">
+            <h4 className="text-white font-bold text-xs mb-4 text-rose-400">
               Our Branches
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
@@ -310,34 +306,41 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Quick VIP Assistance Card (2 cols) */}
-          <div className="lg:col-span-2">
-            <div className="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-3.5">
-              <div className="flex items-center gap-2 text-white font-bold text-xs uppercase tracking-wider text-amber-400">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Instant Inquiry</span>
-              </div>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Connect directly with a certified travel designer for custom holiday quotes and flight bookings.
-              </p>
-              <div className="space-y-2 pt-1">
-                <a
-                  href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels,%20I%20would%20like%20to%20plan%20a%20holiday!"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-xs font-bold text-white flex items-center justify-center gap-1.5 shadow-sm transition-transform hover:scale-102"
-                >
-                  <WhatsAppIcon className="w-3.5 h-3.5 fill-white" />
-                  <span>WhatsApp Us</span>
-                </a>
-                <a
-                  href="tel:+919100228152"
-                  className="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-750 text-xs font-bold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition-colors border border-slate-700"
-                >
-                  <Phone className="w-3 h-3 text-amber-400" />
-                  <span>Call: +91 91002 28152</span>
-                </a>
-              </div>
+          {/* Quick VIP Assistance Column (Flattened) */}
+          <div className="lg:col-span-2 space-y-3.5 lg:border-l lg:border-slate-800/80 lg:pl-6">
+            <div className="flex items-center gap-2 font-bold text-xs text-amber-400">
+              <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Instant Inquiry</span>
+            </div>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Connect directly with a certified travel specialist for custom holiday quotes and flight bookings.
+            </p>
+            <div className="space-y-2 pt-1">
+              <a
+                href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels,%20I%20would%20like%20to%20plan%20a%20holiday!"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 px-3 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-xs font-bold text-white flex items-center justify-center gap-1.5 shadow-sm transition-colors whitespace-nowrap"
+              >
+                <WhatsAppIcon className="w-3.5 h-3.5 fill-white" />
+                <span>WhatsApp Us</span>
+              </a>
+              <a
+                href="tel:+919100228152"
+                className="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-750 text-xs font-bold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition-colors border border-slate-700 whitespace-nowrap"
+              >
+                <Phone className="w-3 h-3 text-amber-400" aria-hidden="true" />
+                <span>Call: +91 91002 28152</span>
+              </a>
+              <a
+                href="https://www.instagram.com/yellowribbontravels"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition-colors border border-slate-800 whitespace-nowrap"
+              >
+                <span>Instagram</span>
+                <ExternalLink className="w-3 h-3 opacity-75" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
@@ -351,7 +354,7 @@ export default function Footer() {
           {/* Centered Prominent RapidShift Labs Credit */}
           <div className="flex items-center gap-2 py-1.5 px-4 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300 shadow-xs">
             <span className="text-slate-400">The website is powered, created, maintained and managed by</span>
-            <span className="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">
+            <span className="font-extrabold text-amber-400">
               RapidShift Labs
             </span>
           </div>
@@ -374,7 +377,7 @@ export default function Footer() {
               href="/beta"
               className="inline-flex items-center gap-1 text-amber-400/90 hover:text-amber-300 transition-colors bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded text-[11px] font-semibold"
             >
-              <span>🧪 Beta QA Lab</span>
+              <span>Beta QA Lab</span>
             </Link>
             <Link
               href="/admin/login"
@@ -383,6 +386,13 @@ export default function Footer() {
               <Lock className="w-3 h-3" />
               <span>Admin</span>
             </Link>
+            <a
+              href="#top"
+              className="inline-flex items-center gap-1 text-slate-400 hover:text-amber-300 transition-colors whitespace-nowrap"
+            >
+              <span>Back to top</span>
+              <span aria-hidden="true">↑</span>
+            </a>
           </div>
         </div>
       </div>

@@ -23,12 +23,18 @@ type RouteProps = {
 export async function generateMetadata({ params }: RouteProps) {
   const { id } = await params;
   const invoice = await invoiceService.getInvoiceById(id);
-  if (!invoice) return { title: "Document Not Found | Yellow Ribbon Travels" };
+  if (!invoice) {
+    return {
+      title: "Document Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
   return {
-    title: `${invoice.type} ${invoice.invoice_number} - ${invoice.client_name} | Yellow Ribbon Travels`,
+    title: `${invoice.type} ${invoice.invoice_number} - ${invoice.client_name}`,
     description: `Official ${invoice.type} for ${invoice.client_name}. Total: ₹${invoice.total_amount.toLocaleString(
       "en-IN"
     )}.`,
+    robots: { index: false, follow: false },
   };
 }
 
@@ -85,8 +91,8 @@ export default async function ClientInvoicePage({ params }: RouteProps) {
               <span className="font-black text-2xl tracking-tight text-slate-950 block">
                 YELLOW RIBBON TRAVELS
               </span>
-              <p className="text-xs text-amber-600 font-bold uppercase tracking-widest">
-                Tailored Holidays • Wholesale Flights • Global Concierge
+              <p className="text-xs text-amber-600 font-bold">
+                Tailored Holidays, Wholesale Flights, Global Concierge
               </p>
               <p className="text-[11px] text-slate-500 mt-1 max-w-sm">
                 2-2-51, Shop No. 2, Mittal Chambers, M.G. Road, Secunderabad, Telangana - 500003
@@ -99,7 +105,7 @@ export default async function ClientInvoicePage({ params }: RouteProps) {
 
           <div className="text-xs text-slate-600 sm:text-right space-y-1">
             <span
-              className={`inline-block px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider mb-1 ${
+              className={`inline-block px-3 py-1 rounded-full text-xs font-black mb-1 ${
                 isQuote
                   ? "bg-cyan-100 text-cyan-800"
                   : isPaid
@@ -115,7 +121,7 @@ export default async function ClientInvoicePage({ params }: RouteProps) {
             <div>Date of Issue: {new Date(inv.created_at).toLocaleDateString("en-IN", { dateStyle: "medium" })}</div>
             {inv.due_date && <div>Due Date: {new Date(inv.due_date).toLocaleDateString("en-IN", { dateStyle: "medium" })}</div>}
             <div className="pt-1 text-[11px] text-slate-400">
-              India • UAE • UK • Singapore
+              India, UAE, UK, Singapore
             </div>
           </div>
         </div>
@@ -123,7 +129,7 @@ export default async function ClientInvoicePage({ params }: RouteProps) {
         {/* 2. BILLED TO / CLIENT DETAILS */}
         <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/90 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+            <span className="text-[11px] font-bold text-slate-400 block mb-1">
               Billed To / Prepared For:
             </span>
             <div className="font-black text-base text-slate-900">{inv.client_name}</div>
@@ -133,7 +139,7 @@ export default async function ClientInvoicePage({ params }: RouteProps) {
           </div>
 
           <div className="sm:text-right space-y-1 sm:border-l sm:border-slate-200 sm:pl-6">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+            <span className="text-[11px] font-bold text-slate-400 block mb-1">
               Payment Terms & Currency:
             </span>
             <div>Currency: <strong>{inv.currency} (Indian Rupees)</strong></div>
@@ -145,7 +151,7 @@ export default async function ClientInvoicePage({ params }: RouteProps) {
         {/* 3. ITEMIZED CHARGES TABLE */}
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-slate-900 text-white text-[11px] font-bold uppercase tracking-wider">
+            <thead className="bg-slate-900 text-white text-[11px] font-bold">
               <tr>
                 <th className="py-3 px-4 rounded-l-xl">Description of Services</th>
                 <th className="py-3 px-4 text-center">Qty / Pax</th>
@@ -209,7 +215,7 @@ export default async function ClientInvoicePage({ params }: RouteProps) {
         {!isPaid && (
           <div className="bg-gradient-to-r from-amber-500 via-amber-600 to-brand-coral rounded-2xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg print:hidden">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-yellow-100">
+              <div className="text-xs font-bold text-yellow-100">
                 Quick Online Payment
               </div>
               <h4 className="text-xl font-black">Settle This {inv.type} Instantly</h4>
@@ -222,7 +228,7 @@ export default async function ClientInvoicePage({ params }: RouteProps) {
               href={`/pay?ref=${encodeURIComponent(inv.invoice_number)}&amount=${inv.total_amount}&name=${encodeURIComponent(
                 inv.client_name
               )}`}
-              className="px-6 py-3.5 rounded-xl font-black text-xs text-slate-950 bg-white hover:bg-yellow-50 shadow-md transition-all flex items-center justify-center gap-2 shrink-0"
+              className="px-6 py-3.5 rounded-xl font-black text-xs text-slate-950 bg-white hover:bg-yellow-50 shadow-md transition-[color,background-color,border-color,box-shadow] flex items-center justify-center gap-2 shrink-0"
             >
               <CreditCard className="w-4 h-4 text-amber-600" />
               <span>Pay ₹{inv.total_amount.toLocaleString("en-IN")} via Razorpay</span>

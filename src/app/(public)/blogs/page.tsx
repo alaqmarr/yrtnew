@@ -5,11 +5,16 @@ import { BookOpen } from "lucide-react";
 
 export const revalidate = 60;
 
-export const metadata = {
-  title: "Travel Guides, Visa Tips & Insights | Yellow Ribbon Travels",
-  description:
-    "Expert travel advice, visa instructions, destination comparisons, and packing guides from the Yellow Ribbon Travels editorial team.",
-};
+export async function generateMetadata({ searchParams }: BlogsPageProps) {
+  const { tag } = await searchParams;
+  return {
+    title: "Travel Guides, Visa Tips & Insights",
+    description:
+      "Expert travel advice, visa instructions, destination comparisons, and packing guides from the Yellow Ribbon Travels editorial team.",
+    alternates: { canonical: "/blogs" },
+    ...(tag ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 interface BlogsPageProps {
   searchParams: Promise<{ tag?: string }>;
@@ -24,9 +29,6 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
       <Breadcrumbs items={[{ label: "Travel Guides & Blogs" }]} />
       {/* Header */}
       <div className="text-center max-w-4xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-50 text-cyan-700 border border-cyan-200">
-          <BookOpen className="w-3.5 h-3.5" /> Travel Guides & Journal
-        </div>
         <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black text-slate-950 tracking-tight">
           Inspiration for Your Next Adventure
         </h1>

@@ -7,9 +7,10 @@ import BetaLabView from "@/modules/beta/components/BetaLabView";
 export const revalidate = 0;
 
 export const metadata = {
-  title: "Beta & QA Testing Suite | Yellow Ribbon Travels Official Lab",
+  title: "Beta & QA Testing Suite",
   description:
-    "Comprehensive testing suite for Yellow Ribbon Travels. Run test Razorpay transactions, verify itinerary and invoice PDF exports, inspect API diagnostics, and test SMTP email notifications.",
+    "Testing suite for Yellow Ribbon Travels. Run test Razorpay transactions, verify itinerary and invoice PDF exports, and test API diagnostics.",
+  robots: { index: false, follow: false },
 };
 
 export default async function BetaPage() {

@@ -6,7 +6,7 @@ import { BranchWithDistance, UserLocation } from "@/modules/branches/utils/geo";
 import NearestBranchFinder from "@/modules/branches/components/NearestBranchFinder";
 import BranchCard from "@/modules/branches/components/BranchCard";
 import ContactForm from "./ContactForm";
-import { Clock, Building2, MapPin, Sparkles } from "lucide-react";
+import { Clock, Building2, MapPin } from "lucide-react";
 
 interface ContactViewProps {
   branches: Branch[];
@@ -60,7 +60,7 @@ export default function ContactView({ branches }: ContactViewProps) {
         {/* Right Column: Dynamic Local Branch Card */}
         <div className="lg:col-span-5 space-y-6">
           <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+            <span className="text-xs font-bold text-slate-500 flex items-center gap-1.5">
               <Building2 className="w-4 h-4 text-amber-500" />
               <span>
                 {closestBranch ? "Your Closest Branch Office" : "Corporate Headquarters"}
@@ -69,7 +69,7 @@ export default function ContactView({ branches }: ContactViewProps) {
 
             {closestBranch && (
               <span className="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
-                ⭐ {closestBranch.distanceFormatted}
+                {closestBranch.distanceFormatted} away
               </span>
             )}
           </div>
@@ -86,7 +86,7 @@ export default function ContactView({ branches }: ContactViewProps) {
 
           {/* Operating Hours Box */}
           <div className="bg-white/80 backdrop-blur-md rounded-3xl p-5 border border-slate-200/80 shadow-xs space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-800 uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
               <Clock className="w-4 h-4 text-amber-500" />
               <span>Office Operating Hours</span>
             </div>

@@ -20,7 +20,6 @@ import {
   ChevronRight,
   Info,
   Clock,
-  Sparkles,
   CheckCircle2,
 } from "lucide-react";
 import { FamilyMember, FamilyRelationship, AgeGroup } from "../domain/family.entity";
@@ -149,7 +148,7 @@ export default function FamilyHub({
           </div>
           <button
             onClick={() => setNotification(null)}
-            className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 hover:underline"
+            className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
           >
             Dismiss
           </button>
@@ -159,12 +158,10 @@ export default function FamilyHub({
       {/* TOP BANNER */}
       {isFamilyHead ? (
         <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-amber-950 via-slate-900 to-slate-950 text-white shadow-xl border border-white/10 relative overflow-hidden">
-          <div className="absolute right-0 top-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow-sm flex items-center gap-1.5">
+                <span className="px-3 py-1 rounded-full text-[11px] font-black bg-amber-400 text-slate-950 shadow-sm flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-slate-950" />
                   Primary Family Head
                 </span>
@@ -186,7 +183,7 @@ export default function FamilyHub({
                 setEditingMember(null);
                 setIsAddModalOpen(true);
               }}
-              className="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-xl shadow-amber-500/25 transition-all flex items-center justify-center gap-2.5 hover:scale-105 active:scale-95 shrink-0"
+              className="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-xl shadow-amber-500/25 transition-[transform,color,background-color,border-color,box-shadow] flex items-center justify-center gap-2.5 hover:scale-105 active:scale-95 shrink-0"
             >
               <UserPlus className="w-4 h-4 stroke-[2.5]" />
               <span>Add Family Member</span>
@@ -222,15 +219,11 @@ export default function FamilyHub({
         </div>
       ) : (
         /* Sub-Account View Banner */
-        <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-950 text-white shadow-xl border border-white/10">
+        <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-cyan-950 to-slate-950 text-white shadow-xl border border-white/10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
-                <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
-                Family Sub-Account
-              </div>
               <h2 className="text-xl sm:text-2xl font-black text-white">
-                Personal Travel Account
+                Personal Travel Account (Family Sub-Account)
               </h2>
               <p className="text-sm text-slate-300 max-w-xl leading-relaxed">
                 You are registered as a family member linked to primary account holder{" "}
@@ -258,14 +251,14 @@ export default function FamilyHub({
       {isFamilyHead && (
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider pl-1">
+            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 pl-1">
               Filter:
             </span>
             {["all", "Spouse", "Child", "Parent", "Adult"].map((filter) => (
               <button
                 key={filter}
                 onClick={() => setFilterRelationship(filter)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition-all ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition-colors ${
                   filterRelationship === filter
                     ? "bg-amber-500 text-white shadow-sm"
                     : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
@@ -311,7 +304,7 @@ export default function FamilyHub({
                     <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                       {profile.name}
                     </h3>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-slate-950">
                       Primary Head
                     </span>
                   </div>
@@ -361,7 +354,7 @@ export default function FamilyHub({
                     setEditingMember(null);
                     setIsAddModalOpen(true);
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md transition-all inline-flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow] inline-flex items-center gap-2"
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>Add First Family Member</span>
@@ -377,7 +370,7 @@ export default function FamilyHub({
                 return (
                   <div
                     key={member.id}
-                    className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+                    className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between space-y-4"
                   >
                     {/* Top Row: Avatar & Basic Info */}
                     <div className="flex items-start justify-between gap-3">
@@ -457,7 +450,7 @@ export default function FamilyHub({
                       {/* Travel Credentials */}
                       <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
                         <div>
-                          <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+                          <div className="text-[10px] font-semibold text-slate-400">
                             Passport
                           </div>
                           <div className="font-mono font-medium text-slate-800 dark:text-slate-200 mt-0.5">
@@ -471,7 +464,7 @@ export default function FamilyHub({
                         </div>
 
                         <div>
-                          <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+                          <div className="text-[10px] font-semibold text-slate-400">
                             Meal Preference
                           </div>
                           <div className="font-medium text-slate-800 dark:text-slate-200 mt-0.5 flex items-center gap-1">
@@ -517,7 +510,7 @@ export default function FamilyHub({
                       ) : (
                         <button
                           onClick={() => setAccountTargetMember(member)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-white dark:hover:bg-amber-500 transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-white dark:hover:bg-amber-500 transition-colors cursor-pointer"
                         >
                           <KeyRound className="w-3.5 h-3.5" />
                           <span>Enable Separate Login</span>

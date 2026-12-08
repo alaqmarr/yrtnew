@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import Breadcrumbs from "@/shared/components/Breadcrumbs";
-import { Sparkles, Heart, Compass, MapPin, ArrowRight } from "lucide-react";
+import { Heart, Compass, MapPin, ArrowRight } from "lucide-react";
 
 export const metadata = {
-  title: "Our Story | Yellow Ribbon Travels",
+  title: "Our Story",
   description:
-    "The journey of Yellow Ribbon Travels from Secunderabad to becoming a trusted pan-India travel curator with 5 branch offices.",
+    "The journey of Yellow Ribbon Travels from Secunderabad to becoming a trusted pan-India travel curator with branch offices across India and abroad.",
+  alternates: { canonical: "/our-story" },
 };
 
 export default function OurStoryPage() {
@@ -38,9 +39,6 @@ export default function OurStoryPage() {
       <Breadcrumbs items={[{ label: "Our Story" }]} />
       {/* Top Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-50 text-rose-700 border border-rose-200">
-          <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" /> The Story Behind The Name
-        </div>
         <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
           Why "Yellow Ribbon"?
         </h1>
@@ -95,7 +93,7 @@ export default function OurStoryPage() {
               key={idx}
               className="bg-gradient-to-br from-white via-white to-amber-50/45 rounded-2xl p-6 border border-amber-200/60 shadow-sm relative group hover:shadow-md transition-shadow"
             >
-              <span className="text-xs font-black uppercase tracking-wider text-amber-600 block mb-2">
+              <span className="text-xs font-black text-amber-600 block mb-2">
                 {m.year}
               </span>
               <h4 className="font-bold text-base text-slate-900 mb-2">

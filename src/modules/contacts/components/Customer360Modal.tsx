@@ -18,7 +18,6 @@ import {
   Compass,
   CheckCircle2,
   Clock,
-  Sparkles,
   ExternalLink,
   Save,
   Tag,
@@ -134,7 +133,7 @@ export default function Customer360Modal({
 
                 {/* Tier Badge */}
                 <span
-                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black ${
                     tier === "VIP" || isVip
                       ? "bg-amber-400 text-slate-950 border border-amber-300"
                       : tier === "Platinum"
@@ -188,7 +187,7 @@ export default function Customer360Modal({
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] flex items-center gap-1.5 transition-transform hover:scale-105 active:scale-95 shadow-xs"
+                className="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-brand-whatsapp hover:bg-brand-whatsappDark flex items-center gap-1.5 transition-transform hover:scale-105 active:scale-95 shadow-xs"
                 title="Open WhatsApp chat with client"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 fill-white" />
@@ -209,7 +208,7 @@ export default function Customer360Modal({
         {/* Financial KPI Banner */}
         <div className="bg-slate-900 px-6 py-3.5 border-b border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4 text-white">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-[10px] font-bold text-slate-400 block">
               Lifetime Dealt Value
             </span>
             <span className="text-lg font-black text-amber-400">
@@ -218,7 +217,7 @@ export default function Customer360Modal({
           </div>
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-[10px] font-bold text-slate-400 block">
               Deals / Inquiries
             </span>
             <span className="text-lg font-black text-slate-200">
@@ -227,7 +226,7 @@ export default function Customer360Modal({
           </div>
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-[10px] font-bold text-slate-400 block">
               Quotes Generated
             </span>
             <span className="text-lg font-black text-cyan-400">
@@ -236,7 +235,7 @@ export default function Customer360Modal({
           </div>
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-[10px] font-bold text-slate-400 block">
               Settled Payments
             </span>
             <span className="text-lg font-black text-emerald-400">
@@ -255,7 +254,7 @@ export default function Customer360Modal({
                 : "border-transparent hover:text-slate-900"
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Tag className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Preferences & VIP Notes</span>
           </button>
 
@@ -345,7 +344,7 @@ export default function Customer360Modal({
                     <div>
                       <div className="flex items-center gap-2">
                         <Crown className="w-4 h-4 text-amber-600" />
-                        <h4 className="text-xs font-black uppercase tracking-wider text-amber-900">
+                        <h4 className="text-xs font-black text-amber-900">
                           Client VIP Status & Tier Overrides
                         </h4>
                       </div>
@@ -382,7 +381,7 @@ export default function Customer360Modal({
                   {/* Travel Preferences Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                      <h4 className="text-xs font-black text-slate-700 flex items-center gap-1.5">
                         <Compass className="w-3.5 h-3.5 text-amber-500" />
                         <span>Stay & Transport Preferences</span>
                       </h4>
@@ -428,8 +427,8 @@ export default function Customer360Modal({
                     </div>
 
                     <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-cyan-500" />
+                      <h4 className="text-xs font-black text-slate-700 flex items-center gap-1.5">
+                        <Compass className="w-3.5 h-3.5 text-cyan-500" aria-hidden="true" />
                         <span>Dining & Flight Style</span>
                       </h4>
 
@@ -504,7 +503,7 @@ export default function Customer360Modal({
                       type="button"
                       disabled={saving}
                       onClick={handleSavePreferences}
-                      className="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition-all flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
+                      className="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition-[color,background-color,border-color,box-shadow] flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
                     >
                       <Save className="w-4 h-4" />
                       <span>{saving ? "Saving..." : "Save Preferences"}</span>
@@ -533,11 +532,9 @@ export default function Customer360Modal({
                                 {itn.title}
                               </span>
                             </div>
-                            <div className="text-[11px] text-slate-500 mt-0.5 space-x-2">
+                            <div className="text-[11px] text-slate-500 mt-0.5 flex flex-wrap gap-x-3">
                               <span>Destination: <strong>{itn.destination}</strong></span>
-                              <span>•</span>
                               <span>{itn.duration_nights}N / {itn.duration_days}D</span>
-                              <span>•</span>
                               <span>Created: {new Date(itn.created_at).toLocaleDateString("en-IN")}</span>
                             </div>
                           </div>
@@ -582,7 +579,7 @@ export default function Customer360Modal({
                                   {p.link_code}
                                 </span>
                                 <span
-                                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                                     isPaid
                                       ? "bg-emerald-100 text-emerald-800"
                                       : "bg-amber-100 text-amber-800"
@@ -646,7 +643,7 @@ export default function Customer360Modal({
                                 {inv.type}
                               </span>
                               <span
-                                className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${
+                                className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                                   inv.status === "Paid"
                                     ? "bg-emerald-100 text-emerald-800"
                                     : "bg-amber-100 text-amber-800"
@@ -769,22 +766,22 @@ export default function Customer360Modal({
 
                           <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-2 border-t border-slate-200/60">
                             <div>
-                              <span className="text-[10px] font-bold text-slate-400 block uppercase">Passport</span>
+                              <span className="text-[10px] font-bold text-slate-400 block">Passport</span>
                               <span className="font-mono font-medium text-slate-800">{m.passport_number || "None"}</span>
                               {m.passport_expiry && (
                                 <div className="text-[10px] text-slate-500">Exp: {m.passport_expiry}</div>
                               )}
                             </div>
                             <div>
-                              <span className="text-[10px] font-bold text-slate-400 block uppercase">Meal / Diet</span>
+                              <span className="text-[10px] font-bold text-slate-400 block">Meal / Diet</span>
                               <span className="font-medium text-slate-800">{m.dietary_preference || "Any"}</span>
                             </div>
                           </div>
 
                           {(m.email || m.phone) && (
                             <div className="text-xs text-slate-500 flex flex-wrap gap-3 pt-1 border-t border-slate-200/40">
-                              {m.email && <span>📧 {m.email}</span>}
-                              {m.phone && <span>📞 {m.phone}</span>}
+                              {m.email && <span>Email: {m.email}</span>}
+                              {m.phone && <span>Phone: {m.phone}</span>}
                             </div>
                           )}
 

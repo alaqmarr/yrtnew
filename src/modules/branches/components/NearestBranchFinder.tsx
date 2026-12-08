@@ -16,7 +16,6 @@ import {
   Compass,
   Phone,
   Clock,
-  Sparkles,
   ChevronDown,
   RotateCcw,
   CheckCircle2,
@@ -212,17 +211,14 @@ export default function NearestBranchFinder({
     <div className="w-full">
       {/* 1. STATE: LOCATION DETECTED - SHOW SPOTLIGHT CLOSEST BRANCH */}
       {closestBranch && userLocation ? (
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/10 via-white/90 to-amber-500/5 backdrop-blur-md border-2 border-amber-400/80 shadow-xl p-5 sm:p-7 transition-all animate-in fade-in slide-in-from-top-3 duration-300">
-          {/* Subtle Background Glow */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/10 via-white/90 to-amber-500/5 backdrop-blur-md border-2 border-amber-400/80 shadow-xl p-5 sm:p-7 transition-[color,background-color,border-color,box-shadow] animate-in fade-in slide-in-from-top-3 duration-300">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             {/* Left Column: Nearest Branch Information */}
             <div className="space-y-3 max-w-2xl">
               {/* Badges Bar */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500 text-slate-950 shadow-xs border border-amber-300">
-                  <Sparkles className="w-3.5 h-3.5 fill-slate-950" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-amber-500 text-slate-950 shadow-xs border border-amber-300">
+                  <MapPin className="w-3.5 h-3.5 text-slate-950" aria-hidden="true" />
                   <span>Closest Office To You</span>
                 </span>
 
@@ -245,7 +241,7 @@ export default function NearestBranchFinder({
               <div>
                 <h3 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight flex items-center gap-2.5">
                   <span>{closestBranch.city}</span>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                  <span className="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
                     {closestBranch.branch_type}
                   </span>
                 </h3>
@@ -288,7 +284,7 @@ export default function NearestBranchFinder({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all shadow-md hover:-translate-y-0.5"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold text-white bg-brand-whatsapp hover:bg-brand-whatsappDark transition-[transform,color,background-color,border-color,box-shadow] shadow-md hover:-translate-y-0.5"
                 >
                   <WhatsAppIcon className="w-4 h-4 fill-white" />
                   <span>Chat With Branch</span>
@@ -299,7 +295,7 @@ export default function NearestBranchFinder({
                   href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 transition-all shadow-md hover:-translate-y-0.5"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 transition-[transform,color,background-color,border-color,box-shadow] shadow-md hover:-translate-y-0.5"
                 >
                   <Navigation className="w-4 h-4 fill-slate-900" />
                   <span>Get Directions</span>
@@ -338,7 +334,7 @@ export default function NearestBranchFinder({
                   <button
                     key={c.label}
                     onClick={() => handleSelectCity(c)}
-                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/90 hover:bg-amber-500 hover:text-slate-950 text-slate-700 border border-slate-200/80 transition-all shadow-2xs"
+                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/90 hover:bg-amber-500 hover:text-slate-950 text-slate-700 border border-slate-200/80 transition-[color,background-color,border-color,box-shadow] shadow-2xs"
                   >
                     {c.label}
                   </button>
@@ -349,7 +345,7 @@ export default function NearestBranchFinder({
         </div>
       ) : (
         /* 2. STATE: UNPROMPTED OR LOCATION NEEDED - PROMPT BANNER */
-        <div className="relative overflow-hidden rounded-3xl bg-white/80 backdrop-blur-md border border-slate-200/90 shadow-sm p-5 sm:p-6 transition-all">
+        <div className="relative overflow-hidden rounded-3xl bg-white/80 backdrop-blur-md border border-slate-200/90 shadow-sm p-5 sm:p-6 transition-[color,background-color,border-color,box-shadow]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
             {/* Left Prompt Info */}
             <div className="flex items-start gap-4">
@@ -361,7 +357,7 @@ export default function NearestBranchFinder({
                   <h3 className="text-lg font-black text-slate-900 tracking-tight">
                     Find Your Closest Branch Office
                   </h3>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-full">
                     GPS Powered
                   </span>
                 </div>
@@ -376,7 +372,7 @@ export default function NearestBranchFinder({
               <button
                 onClick={handleDetectLocation}
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 disabled:opacity-60 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 disabled:opacity-60 shadow-md hover:shadow-lg transition-[transform,color,background-color,border-color,box-shadow] hover:-translate-y-0.5"
               >
                 {loading ? (
                   <>
@@ -433,7 +429,7 @@ export default function NearestBranchFinder({
                   <button
                     key={c.label}
                     onClick={() => handleSelectCity(c)}
-                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-amber-500 hover:text-slate-950 text-slate-700 border border-slate-200 transition-all shadow-2xs hover:scale-105"
+                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-amber-500 hover:text-slate-950 text-slate-700 border border-slate-200 transition-[transform,color,background-color,border-color,box-shadow] shadow-2xs hover:scale-105"
                   >
                     {c.label}
                   </button>

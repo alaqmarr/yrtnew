@@ -9,7 +9,7 @@ interface BlogCardProps {
 
 export default function BlogCard({ blog }: BlogCardProps) {
   return (
-    <article className="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col h-full">
+    <article className="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-card hover:shadow-card-hover transition-[color,background-color,border-color,box-shadow] duration-300 flex flex-col h-full">
       <Link href={`/blogs/${blog.slug}`} className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         <Image
           src={blog.cover_image}
@@ -20,30 +20,28 @@ export default function BlogCard({ blog }: BlogCardProps) {
         />
         {blog.tags && blog.tags.length > 0 && (
           <div className="absolute top-3 left-3">
-            <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-slate-800 backdrop-blur-md shadow-sm">
+            <span className="card-frost-pill px-3 py-1 rounded-full text-[11px] font-semibold text-white">
               {blog.tags[0]}
             </span>
           </div>
         )}
-      </Link>
-
-      <div className="p-6 flex flex-col flex-grow">
-        <div className="flex items-center gap-4 text-xs text-slate-400 mb-3">
-          <span className="flex items-center gap-1">
-            <Calendar className="w-3.5 h-3.5" />
+        <div className="card-frost-dock absolute inset-x-0 bottom-0 px-4 py-2 flex items-center justify-between gap-3 text-[11px] font-medium text-white z-10">
+          <span className="flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
             {new Date(blog.published_at).toLocaleDateString("en-US", {
               month: "short",
               day: "numeric",
               year: "numeric",
             })}
           </span>
-          <span>•</span>
-          <span className="flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5" />
+          <span className="flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
             {blog.read_time}
           </span>
         </div>
+      </Link>
 
+      <div className="p-6 flex flex-col flex-grow">
         <h3 className="font-bold text-lg text-slate-900 group-hover:text-amber-600 transition-colors line-clamp-2 mb-2 leading-snug">
           <Link href={`/blogs/${blog.slug}`}>{blog.title}</Link>
         </h3>

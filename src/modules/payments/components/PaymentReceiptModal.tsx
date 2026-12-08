@@ -78,7 +78,7 @@ export default function PaymentReceiptModal({
           <Link
             href={`/receipt/${data.linkCode}`}
             target="_blank"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white transition-all border border-slate-700 cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white transition-colors border border-slate-700 cursor-pointer"
             title="Open dedicated receipt page in new tab"
           >
             <ExternalLink className="w-3.5 h-3.5" />
@@ -88,7 +88,7 @@ export default function PaymentReceiptModal({
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition-all shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition-[transform,color,background-color,border-color,box-shadow] shadow-md hover:scale-105 active:scale-95 cursor-pointer"
             title="Open browser print dialog or Save as PDF"
           >
             <Printer className="w-4 h-4 text-slate-950" />

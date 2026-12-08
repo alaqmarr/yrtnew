@@ -6,9 +6,10 @@ import { Star, ShieldCheck, CheckCircle } from "lucide-react";
 export const revalidate = 30; // 30s ISR so new reviews show promptly
 
 export const metadata = {
-  title: "Google Traveler Reviews & Testimonials | Yellow Ribbon Travels",
+  title: "Google Traveler Reviews & Testimonials",
   description:
-    "Read 480+ authentic traveler reviews for Yellow Ribbon Travels with a verified 4.9/5 star Google rating. Submit your own vacation review.",
+    "Read authentic traveler reviews for Yellow Ribbon Travels with a verified 4.9/5 star Google rating. Submit your own vacation review.",
+  alternates: { canonical: "/review" },
 };
 
 export default async function ReviewsPage() {
@@ -22,9 +23,6 @@ export default async function ReviewsPage() {
       <Breadcrumbs items={[{ label: "Traveler Reviews" }]} />
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
-          <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" /> Google Verified Reviews
-        </div>
         <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
           What Travelers Say About Us
         </h1>

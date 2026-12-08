@@ -16,7 +16,6 @@ import {
   Calendar,
   Share2,
   PhoneCall,
-  Sparkles,
   ShieldCheck,
   ChevronRight,
   ChevronLeft,
@@ -154,7 +153,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
                 <IOSSpinner size="lg" color="amber" variant="travel" />
               </div>
               <div className="text-center space-y-0.5">
-                <span className="text-xs font-bold text-slate-700 tracking-wide block">
+                <span className="text-xs font-bold text-slate-700 block">
                   Loading Tour Image...
                 </span>
                 <span className="text-[10px] text-slate-400 font-medium">
@@ -171,7 +170,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
             priority
             sizes="(max-width: 1024px) 100vw, 75vw"
             onLoad={() => setMainImageLoaded(true)}
-            className={`object-cover transition-all duration-700 ease-out group-hover:scale-[1.02] cursor-pointer ${
+            className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] cursor-pointer ${
               mainImageLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
             }`}
             onClick={() => setIsLightboxOpen(true)}
@@ -183,7 +182,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
               <button
                 type="button"
                 onClick={handlePrevImage}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-slate-950/40 hover:bg-slate-950/80 text-white backdrop-blur-md border border-white/20 shadow-lg opacity-0 group-hover:opacity-100 transition-all hover:scale-110 z-20"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-slate-950/40 hover:bg-slate-950/80 text-white backdrop-blur-md border border-white/20 shadow-lg opacity-0 group-hover:opacity-100 transition-[transform,color,background-color,border-color,box-shadow] hover:scale-110 z-20"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -192,7 +191,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
               <button
                 type="button"
                 onClick={handleNextImage}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-slate-950/40 hover:bg-slate-950/80 text-white backdrop-blur-md border border-white/20 shadow-lg opacity-0 group-hover:opacity-100 transition-all hover:scale-110 z-20"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-slate-950/40 hover:bg-slate-950/80 text-white backdrop-blur-md border border-white/20 shadow-lg opacity-0 group-hover:opacity-100 transition-[transform,color,background-color,border-color,box-shadow] hover:scale-110 z-20"
                 aria-label="Next image"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -202,7 +201,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
 
           {/* Floating Destination Badge on Top */}
           <div className="absolute top-4 left-4 z-20 pointer-events-none">
-            <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-950/60 text-white backdrop-blur-md border border-white/20 shadow-md">
+            <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-950/60 text-white backdrop-blur-md border border-white/20 shadow-md">
               {tour.destination_name || "Gallery"}
             </span>
           </div>
@@ -216,7 +215,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
             <button
               type="button"
               onClick={() => setIsLightboxOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-slate-950/70 hover:bg-slate-950/90 backdrop-blur-md border border-white/25 shadow-lg hover:scale-105 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-slate-950/70 hover:bg-slate-950/90 backdrop-blur-md border border-white/25 shadow-lg hover:scale-105 transition-[transform,color,background-color,border-color,box-shadow] cursor-pointer"
             >
               <Maximize2 className="w-3.5 h-3.5 text-amber-400" />
               <span>View Fullscreen</span>
@@ -235,7 +234,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
                 key={idx}
                 type="button"
                 onClick={() => handleSelectImage(idx)}
-                className={`relative aspect-[16/10] lg:aspect-auto lg:flex-1 rounded-2xl overflow-hidden border-2 transition-all group cursor-pointer ${
+                className={`relative aspect-[16/10] lg:aspect-auto lg:flex-1 rounded-2xl overflow-hidden border-2 transition-colors group cursor-pointer ${
                   isCurrent
                     ? "border-amber-500 ring-4 ring-amber-400/25 shadow-md scale-[1.02]"
                     : "border-slate-200/90 hover:border-amber-300/80 opacity-80 hover:opacity-100"
@@ -258,14 +257,14 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
                   onLoad={() =>
                     setThumbnailLoadedMap((prev) => ({ ...prev, [idx]: true }))
                   }
-                  className={`object-cover group-hover:scale-105 transition-all duration-500 ${
+                  className={`object-cover group-hover:scale-105 transition-transform duration-500 ${
                     isThumbLoaded ? "opacity-100" : "opacity-0"
                   }`}
                 />
 
                 {/* Active Photo Glow Indicator */}
                 {isCurrent && (
-                  <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-black text-[9px] uppercase tracking-wider shadow-xs z-10">
+                  <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-black text-[9px] shadow-xs z-10">
                     Active
                   </div>
                 )}
@@ -293,7 +292,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
           {tour.highlights && tour.highlights.length > 0 && (
             <div className="bg-amber-50/50 rounded-3xl p-6 sm:p-8 border border-amber-200/60 space-y-4">
               <h3 className="font-bold text-lg text-slate-900 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-amber-500" />
+                <CheckCircle2 className="w-5 h-5 text-amber-500" aria-hidden="true" />
                 <span>Trip Highlights</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -363,7 +362,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
         <div className="lg:col-span-4">
           <div className="sticky top-28 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl space-y-6">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-bold text-slate-400">
                 Package Price Per Person
               </span>
               <div className="flex items-baseline gap-3 my-1">
@@ -385,9 +384,9 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
               <button
                 type="button"
                 onClick={() => setIsBookingOpen(true)}
-                className="w-full py-4 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:opacity-95 shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:opacity-95 shadow-lg shadow-amber-500/20 transition-[color,background-color,border-color,box-shadow] flex items-center justify-center gap-2"
               >
-                <Sparkles className="w-4 h-4" />
+                <Calendar className="w-4 h-4" aria-hidden="true" />
                 <span>Book / Inquire Now</span>
               </button>
 
@@ -395,7 +394,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
                 href={`https://wa.me/919100228152?text=Hello%20Yellow%20Ribbon%20Travels,%20I%20am%20interested%20in%20${encodeURIComponent(tour.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 rounded-2xl font-semibold text-xs text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-sm transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-2xl font-semibold text-xs text-white bg-brand-whatsapp hover:bg-brand-whatsappDark shadow-sm transition-colors flex items-center justify-center gap-2"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-white" />
                 <span>Instant WhatsApp Query</span>
@@ -480,7 +479,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
               <button
                 type="button"
                 onClick={handlePrevImage}
-                className="absolute left-2 sm:left-6 p-3.5 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-all hover:scale-110 z-30 cursor-pointer shadow-xl"
+                className="absolute left-2 sm:left-6 p-3.5 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-[transform,color,background-color,border-color,box-shadow] hover:scale-110 z-30 cursor-pointer shadow-xl"
                 aria-label="Previous photo"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -502,7 +501,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
               <button
                 type="button"
                 onClick={handleNextImage}
-                className="absolute right-2 sm:right-6 p-3.5 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-all hover:scale-110 z-30 cursor-pointer shadow-xl"
+                className="absolute right-2 sm:right-6 p-3.5 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-[transform,color,background-color,border-color,box-shadow] hover:scale-110 z-30 cursor-pointer shadow-xl"
                 aria-label="Next photo"
               >
                 <ChevronRight className="w-6 h-6" />
@@ -520,7 +519,7 @@ export default function TourDetailClient({ tour }: TourDetailClientProps) {
                 key={idx}
                 type="button"
                 onClick={() => handleSelectImage(idx)}
-                className={`relative w-20 h-14 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${
+                className={`relative w-20 h-14 rounded-xl overflow-hidden border-2 transition-colors shrink-0 cursor-pointer ${
                   activeImageIndex === idx
                     ? "border-amber-400 ring-4 ring-amber-400/40 scale-105"
                     : "border-transparent opacity-60 hover:opacity-100 hover:scale-102"

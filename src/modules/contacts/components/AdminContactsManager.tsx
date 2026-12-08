@@ -15,7 +15,6 @@ import {
   Mail,
   MapPin,
   TrendingUp,
-  Sparkles,
   ExternalLink,
   Trash2,
   X,
@@ -219,7 +218,7 @@ export default function AdminContactsManager({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Total Travelers</span>
+            <span className="text-[11px] font-bold">Total Travelers</span>
             <Users className="w-4 h-4 text-slate-500" />
           </div>
           <div className="text-2xl font-black text-slate-900">{total}</div>
@@ -228,7 +227,7 @@ export default function AdminContactsManager({
 
         <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Repeat Clients</span>
+            <span className="text-[11px] font-bold text-emerald-700">Repeat Clients</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-500" />
           </div>
           <div className="text-2xl font-black text-emerald-700">{repeatCount}</div>
@@ -239,7 +238,7 @@ export default function AdminContactsManager({
 
         <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">VIP & High-Value</span>
+            <span className="text-[11px] font-bold text-amber-700">VIP & High-Value</span>
             <Crown className="w-4 h-4 text-amber-500" />
           </div>
           <div className="text-2xl font-black text-amber-600">{vipCount}</div>
@@ -248,7 +247,7 @@ export default function AdminContactsManager({
 
         <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-700">Pipeline Dealt Value</span>
+            <span className="text-[11px] font-bold text-cyan-700">Pipeline Dealt Value</span>
             <TrendingUp className="w-4 h-4 text-cyan-500" />
           </div>
           <div className="text-2xl font-black text-slate-900">
@@ -319,7 +318,7 @@ export default function AdminContactsManager({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
+              <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-bold text-[11px]">
                 <th className="py-3.5 px-4">Client / Traveler</th>
                 <th className="py-3.5 px-4">Tier & Status</th>
                 <th className="py-3.5 px-4">Dealt Value (LTV)</th>
@@ -381,7 +380,7 @@ export default function AdminContactsManager({
                       <td className="py-3.5 px-4">
                         <div className="flex flex-col gap-1 items-start">
                           <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black ${
                               c.tier === "VIP" || c.vip_status === 1
                                 ? "bg-amber-400 text-slate-950 border border-amber-300"
                                 : c.tier === "Platinum"
@@ -422,7 +421,7 @@ export default function AdminContactsManager({
                         <div className="space-y-1">
                           {(c.preferences?.hotel_category || c.preferences?.meal_preference) ? (
                             <div className="text-[11px] text-slate-700 font-medium">
-                              🏨 {[c.preferences.hotel_category, c.preferences.meal_preference].filter(Boolean).join(" • ")}
+                              Stay: {[c.preferences.hotel_category, c.preferences.meal_preference].filter(Boolean).join(", ")}
                             </div>
                           ) : (
                             <span className="text-[11px] text-slate-400 italic">No stay preferences set</span>
@@ -430,7 +429,7 @@ export default function AdminContactsManager({
 
                           {c.internal_notes && (
                             <div className="text-[10px] text-amber-800 bg-amber-50/80 px-2 py-0.5 rounded-md border border-amber-200/60 line-clamp-1">
-                              📝 {c.internal_notes}
+                              Note: {c.internal_notes}
                             </div>
                           )}
                         </div>
@@ -470,7 +469,7 @@ export default function AdminContactsManager({
                               className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 transition-colors"
                               title="Chat on WhatsApp"
                             >
-                              <WhatsAppIcon className="w-4 h-4 fill-[#25D366]" />
+                              <WhatsAppIcon className="w-4 h-4 fill-brand-whatsapp" />
                             </a>
                           )}
 
@@ -597,7 +596,7 @@ export default function AdminContactsManager({
 
                 {/* Preferences */}
                 <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block">
+                  <span className="text-[11px] font-bold text-slate-600 block">
                     Travel & Service Preferences
                   </span>
 

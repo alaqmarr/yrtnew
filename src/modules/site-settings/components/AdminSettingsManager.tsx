@@ -6,7 +6,6 @@ import {
   Save,
   CheckCircle,
   Phone,
-  Sparkles,
   Star,
   Cloud,
   Mail,
@@ -202,7 +201,7 @@ export default function AdminSettingsManager({ initialSettings }: AdminSettingsM
 
             <div className="flex items-center gap-2">
               <span
-                className={`text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full border ${
+                className={`text-[11px] font-black px-3 py-1 rounded-full border ${
                   settings.razorpay_mode === "live"
                     ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                     : "bg-amber-50 text-amber-800 border-amber-200"
@@ -220,7 +219,7 @@ export default function AdminSettingsManager({ initialSettings }: AdminSettingsM
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <label
-                className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
+                className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
                   settings.razorpay_mode !== "live"
                     ? "bg-white border-amber-500 ring-2 ring-amber-500/20 shadow-sm"
                     : "bg-white/60 border-slate-200 hover:bg-white"
@@ -236,7 +235,7 @@ export default function AdminSettingsManager({ initialSettings }: AdminSettingsM
                 />
                 <div>
                   <span className="block text-xs font-bold text-slate-900">
-                    🧪 Test / Sandbox Mode (Safe)
+                    Test / Sandbox Mode (Safe)
                   </span>
                   <span className="block text-[11px] text-slate-500 mt-0.5">
                     Uses Test Keys. Allows testing checkout flows without charging real bank accounts.
@@ -245,7 +244,7 @@ export default function AdminSettingsManager({ initialSettings }: AdminSettingsM
               </label>
 
               <label
-                className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
+                className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
                   settings.razorpay_mode === "live"
                     ? "bg-white border-emerald-500 ring-2 ring-emerald-500/20 shadow-sm"
                     : "bg-white/60 border-slate-200 hover:bg-white"
@@ -261,7 +260,7 @@ export default function AdminSettingsManager({ initialSettings }: AdminSettingsM
                 />
                 <div>
                   <span className="block text-xs font-bold text-slate-900">
-                    🟢 Live Production Mode
+                    Live Production Mode
                   </span>
                   <span className="block text-[11px] text-slate-500 mt-0.5">
                     Uses Live Keys. Charges real money from customers for confirmed tour bookings.
@@ -292,7 +291,7 @@ export default function AdminSettingsManager({ initialSettings }: AdminSettingsM
           {/* Test Keys (Sandbox) */}
           <div className="p-4 sm:p-5 rounded-2xl border border-amber-200 bg-amber-50/40 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-amber-900 flex items-center gap-1.5 uppercase tracking-wide">
+              <span className="text-xs font-black text-amber-900 flex items-center gap-1.5">
                 <FlaskConical className="w-3.5 h-3.5 text-amber-600" />
                 <span>Test / Sandbox Credentials (Used by /beta/pay)</span>
               </span>
@@ -333,7 +332,7 @@ export default function AdminSettingsManager({ initialSettings }: AdminSettingsM
           {/* Live Keys (Production) */}
           <div className="p-4 sm:p-5 rounded-2xl border border-emerald-200 bg-emerald-50/30 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-emerald-900 flex items-center gap-1.5 uppercase tracking-wide">
+              <span className="text-xs font-black text-emerald-900 flex items-center gap-1.5">
                 <Key className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Live Production Credentials (Real Customer Payments)</span>
               </span>
@@ -647,7 +646,7 @@ export default function AdminSettingsManager({ initialSettings }: AdminSettingsM
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-500" />
+              <Globe className="w-4 h-4 text-amber-500" aria-hidden="true" />
               <span>Hero Background Videos (Up to 5 Videos)</span>
             </h3>
             <button
@@ -717,36 +716,166 @@ export default function AdminSettingsManager({ initialSettings }: AdminSettingsM
 
         {/* Top Announcement Banner */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
-          <h3 className="font-bold text-base text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
-            <Sparkles className="w-4 h-4 text-amber-500" />
-            <span>Top Announcement Banner</span>
-          </h3>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
+              <Mail className="w-4 h-4 text-amber-500" aria-hidden="true" />
+              <span>Top Announcement Banner</span>
+            </h3>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Banner Text
+            <label htmlFor="banner_toggle" className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input
+                type="checkbox"
+                id="banner_toggle"
+                checked={settings.announcement_banner_active === "true"}
+                onChange={(e) =>
+                  handleChange("announcement_banner_active", e.target.checked ? "true" : "false")
+                }
+                className="w-4 h-4 text-amber-600 rounded"
+              />
+              <span>Show top banner on public site</span>
             </label>
-            <input
-              type="text"
-              value={settings.announcement_banner_text || ""}
-              onChange={(e) => handleChange("announcement_banner_text", e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
-            />
           </div>
 
-          <div className="flex items-center gap-2 pt-1">
-            <input
-              type="checkbox"
-              id="banner_toggle"
-              checked={settings.announcement_banner_active === "true"}
-              onChange={(e) =>
-                handleChange("announcement_banner_active", e.target.checked ? "true" : "false")
-              }
-              className="w-4 h-4 text-amber-600 rounded"
-            />
-            <label htmlFor="banner_toggle" className="text-xs font-semibold text-slate-700">
-              Show announcement banner at the very top of public site
-            </label>
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Badge Label
+              </label>
+              <input
+                type="text"
+                placeholder="Offer (blank to hide)"
+                value={
+                  settings.announcement_banner_badge !== undefined
+                    ? settings.announcement_banner_badge
+                    : "Offer"
+                }
+                onChange={(e) => handleChange("announcement_banner_badge", e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Banner Text
+              </label>
+              <input
+                type="text"
+                value={settings.announcement_banner_text || ""}
+                onChange={(e) => handleChange("announcement_banner_text", e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Click Link (Optional)
+              </label>
+              <input
+                type="text"
+                placeholder="/tours or https://..."
+                value={settings.announcement_banner_link || ""}
+                onChange={(e) => handleChange("announcement_banner_link", e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+              />
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-slate-100 space-y-2.5">
+            <div className="text-xs font-bold text-slate-600">
+              Right-Side Quick Links (Database Controlled)
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={settings.announcement_banner_show_branches !== "false"}
+                    onChange={(e) =>
+                      handleChange(
+                        "announcement_banner_show_branches",
+                        e.target.checked ? "true" : "false"
+                      )
+                    }
+                    className="w-4 h-4 text-amber-600 rounded"
+                  />
+                  <span>Show Branches Link</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="8+ Global & Domestic Branches"
+                  value={
+                    settings.announcement_banner_branches_label !== undefined
+                      ? settings.announcement_banner_branches_label
+                      : "8+ Global & Domestic Branches"
+                  }
+                  onChange={(e) =>
+                    handleChange("announcement_banner_branches_label", e.target.value)
+                  }
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs"
+                />
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={settings.announcement_banner_show_whatsapp !== "false"}
+                    onChange={(e) =>
+                      handleChange(
+                        "announcement_banner_show_whatsapp",
+                        e.target.checked ? "true" : "false"
+                      )
+                    }
+                    className="w-4 h-4 text-amber-600 rounded"
+                  />
+                  <span>Show WhatsApp Chip</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="WhatsApp Support"
+                  value={
+                    settings.announcement_banner_whatsapp_label !== undefined
+                      ? settings.announcement_banner_whatsapp_label
+                      : "WhatsApp Support"
+                  }
+                  onChange={(e) =>
+                    handleChange("announcement_banner_whatsapp_label", e.target.value)
+                  }
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs"
+                />
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={settings.announcement_banner_show_helpline !== "false"}
+                    onChange={(e) =>
+                      handleChange(
+                        "announcement_banner_show_helpline",
+                        e.target.checked ? "true" : "false"
+                      )
+                    }
+                    className="w-4 h-4 text-amber-600 rounded"
+                  />
+                  <span>Show Helpline Pill</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="24/7 Helpline"
+                  value={
+                    settings.announcement_banner_helpline_label !== undefined
+                      ? settings.announcement_banner_helpline_label
+                      : "24/7 Helpline"
+                  }
+                  onChange={(e) =>
+                    handleChange("announcement_banner_helpline_label", e.target.value)
+                  }
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs"
+                />
+              </div>
+            </div>
           </div>
         </div>
 

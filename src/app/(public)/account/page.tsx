@@ -6,9 +6,13 @@ import AccountDashboard from "@/modules/account/components/AccountDashboard";
 import Breadcrumbs from "@/shared/components/Breadcrumbs";
 
 export const metadata = {
-  title: "Client Portal & Traveler Account | Yellow Ribbon Travels",
+  title: "Client Portal & Traveler Account",
   description:
     "Manage your bookings, flight inquiries, payment links, support tickets, and saved travel wishlist.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function AccountPage() {

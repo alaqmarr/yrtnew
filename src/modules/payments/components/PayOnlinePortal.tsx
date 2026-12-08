@@ -13,7 +13,6 @@ import {
   Lock,
   Search,
   Printer,
-  Sparkles,
   ArrowRight,
   PhoneCall,
   FileCheck,
@@ -121,11 +120,8 @@ function PayOnlinePortalInner({ isTest = false }: PayOnlinePortalProps) {
         </div>
 
         <div className="space-y-2">
-          <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-            Payment Successful
-          </span>
           <h2 className="text-3xl font-black text-slate-900">
-            Thank You, {customerName || "Valued Traveler"}!
+            Payment Verified: Thank You, {customerName || "Valued Traveler"}!
           </h2>
           <p className="text-sm text-slate-600">
             Your transaction has been processed and verified via Razorpay.
@@ -184,7 +180,7 @@ function PayOnlinePortalInner({ isTest = false }: PayOnlinePortalProps) {
             href={`https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels,%20I%20have%20completed%20online%20payment%20of%20₹${paidDetails.amount}%20with%20Payment%20ID:%20${paidDetails.paymentId}.`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] transition-colors flex items-center gap-2 shadow-sm"
+            className="px-6 py-3 rounded-xl text-xs font-bold text-white bg-brand-whatsapp hover:bg-brand-whatsappDark transition-colors flex items-center gap-2 shadow-sm"
           >
             <WhatsAppIcon className="w-4 h-4 fill-white" />
             <span>Send Confirmation on WhatsApp</span>
@@ -201,13 +197,15 @@ function PayOnlinePortalInner({ isTest = false }: PayOnlinePortalProps) {
         <div className="bg-amber-500/10 border-2 border-amber-500/30 rounded-3xl p-6 sm:p-7 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <span className="p-2 rounded-2xl bg-amber-500 text-white text-lg shrink-0">🧪</span>
+              <div className="p-2 rounded-2xl bg-amber-500 text-white shrink-0">
+                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+              </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h4 className="font-black text-sm sm:text-base text-slate-900">
                     Razorpay Beta Sandbox Active (/beta/pay)
                   </h4>
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 text-white">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white">
                     Test Mode
                   </span>
                 </div>
@@ -250,7 +248,7 @@ function PayOnlinePortalInner({ isTest = false }: PayOnlinePortalProps) {
       <div className="flex items-center justify-center gap-3 bg-slate-100/80 p-1.5 rounded-2xl max-w-md mx-auto">
         <button
           onClick={() => setActiveTab("custom")}
-          className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${
+          className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-colors ${
             activeTab === "custom"
               ? "bg-white text-slate-900 shadow-sm"
               : "text-slate-600 hover:text-slate-900"
@@ -261,7 +259,7 @@ function PayOnlinePortalInner({ isTest = false }: PayOnlinePortalProps) {
 
         <button
           onClick={() => setActiveTab("code")}
-          className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${
+          className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-colors ${
             activeTab === "code"
               ? "bg-white text-slate-900 shadow-sm"
               : "text-slate-600 hover:text-slate-900"
@@ -301,7 +299,7 @@ function PayOnlinePortalInner({ isTest = false }: PayOnlinePortalProps) {
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-2xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-all flex items-center justify-center gap-2 shadow-sm"
+              className="w-full py-3.5 rounded-2xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-[color,background-color,border-color,box-shadow] flex items-center justify-center gap-2 shadow-sm"
             >
               <span>View & Pay Link</span>
               <ArrowRight className="w-4 h-4" />
@@ -356,7 +354,7 @@ function PayOnlinePortalInner({ isTest = false }: PayOnlinePortalProps) {
                       key={preset}
                       type="button"
                       onClick={() => setAmount(preset)}
-                      className={`px-3 py-1 rounded-lg text-xs font-semibold border transition-all ${
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold border transition-colors ${
                         amount === preset
                           ? "bg-amber-500 text-white border-amber-500"
                           : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"

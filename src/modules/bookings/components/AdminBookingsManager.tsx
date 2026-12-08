@@ -63,7 +63,7 @@ export default function AdminBookingsManager({ initialBookings }: AdminBookingsM
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-600">
-              <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200">
+              <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 border-b border-slate-200">
                 <tr>
                   <th className="py-4 px-6">Customer</th>
                   <th className="py-4 px-6">Tour Package</th>
@@ -111,7 +111,7 @@ export default function AdminBookingsManager({ initialBookings }: AdminBookingsM
                       <select
                         value={b.status}
                         onChange={(e) => handleStatusChange(b.id, e.target.value as any)}
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-bold uppercase border-0 cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-bold border-0 cursor-pointer ${
                           b.status === "confirmed"
                             ? "bg-emerald-100 text-emerald-800"
                             : b.status === "contacted"
@@ -134,7 +134,7 @@ export default function AdminBookingsManager({ initialBookings }: AdminBookingsM
                           href={`https://wa.me/${b.customer_phone.replace(/[^0-9]/g, "")}?text=Hi%20${encodeURIComponent(b.customer_name)},%20this%20is%20Yellow%20Ribbon%20Travels%20regarding%20your%20holiday%20inquiry.`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 rounded-lg text-white bg-[#25D366] hover:bg-[#20bd5a] transition-colors"
+                          className="p-1.5 rounded-lg text-white bg-brand-whatsapp hover:bg-brand-whatsappDark transition-colors"
                           title="Message on WhatsApp"
                         >
                           <WhatsAppIcon className="w-4 h-4 fill-white" />

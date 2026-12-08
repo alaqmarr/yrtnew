@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { Plane, Calendar, Users, ArrowRightLeft, CheckCircle2, Sparkles, ShieldCheck, UserCheck } from "lucide-react";
+import { Plane, Calendar, Users, ArrowRightLeft, CheckCircle2, ShieldCheck, UserCheck } from "lucide-react";
 import WhatsAppIcon from "@/shared/components/WhatsAppIcon";
 
 export default function FlightSearchEngine() {
@@ -114,9 +114,6 @@ export default function FlightSearchEngine() {
 
   return (
     <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 relative overflow-hidden">
-      {/* Background Accent */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-100/40 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-
       {/* Trip Type Tabs */}
       <div className="flex flex-wrap items-center gap-2 mb-6 border-b border-slate-100 pb-4">
         {(["roundtrip", "oneway", "multicity"] as const).map((type) => (
@@ -124,7 +121,7 @@ export default function FlightSearchEngine() {
             key={type}
             type="button"
             onClick={() => setTripType(type)}
-            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
               tripType === type
                 ? "bg-gradient-to-r from-brand-yellow to-amber-500 text-white shadow-sm"
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -160,7 +157,7 @@ export default function FlightSearchEngine() {
               href={`https://wa.me/919100228152?text=Hello%20Yellow%20Ribbon%20Flight%20Desk,%20I%20requested%20flights%20from%20${encodeURIComponent(fromCity)}%20to%20${encodeURIComponent(toCity)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors"
+              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4 fill-white" />
               <span>Priority WhatsApp Assistance</span>
@@ -305,7 +302,7 @@ export default function FlightSearchEngine() {
           {/* Contact Details */}
           <div className="pt-2 border-t border-slate-100">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold text-slate-400">
                 Where should we send the flight quote?
               </span>
               {session?.user && (
@@ -383,15 +380,15 @@ export default function FlightSearchEngine() {
           {/* Submit CTA */}
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-xs text-slate-500">
-              ⚡ Guaranteed lowest corporate & group negotiated airfares. No hidden booking fee.
+              Guaranteed lowest corporate & group negotiated airfares. No hidden booking fee.
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-full font-bold text-sm text-white bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:opacity-95 shadow-md shadow-amber-500/20 transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-full font-bold text-sm text-white bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:opacity-95 shadow-md shadow-amber-500/20 transition-[color,background-color,border-color,box-shadow] flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-4 h-4" />
+              <Plane className="w-4 h-4" aria-hidden="true" />
               <span>{loading ? "Searching Best Fares..." : "Find Best Flight Quotes"}</span>
             </button>
           </div>

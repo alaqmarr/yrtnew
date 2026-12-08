@@ -18,8 +18,16 @@ export async function generateMetadata({ params }: PageProps) {
   if (!tour) return { title: "Tour Not Found" };
 
   return {
-    title: `${tour.title} | Yellow Ribbon Travels`,
+    title: tour.title,
     description: tour.overview.slice(0, 160),
+    alternates: {
+      canonical: `/tours/${tour.slug || id}`,
+    },
+    openGraph: {
+      title: `${tour.title} | Yellow Ribbon Travels`,
+      description: tour.overview.slice(0, 160),
+      images: tour.images?.[0] ? [{ url: tour.images[0] }] : [],
+    },
   };
 }
 
@@ -33,5 +41,30 @@ export default async function TourDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  return <TourDetailClient tour={tour} />;
+  const tripSchema = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: tour.title,
+    description: tour.overview.slice(0, 300),
+    image: tour.images?.[0] || undefined,
+    url: `https://yellowribbontravels.com/tours/${tour.slug || tour.id}`,
+    touristType: tour.category,
+    offers: {
+      "@type": "Offer",
+      price: tour.price,
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      url: `https://yellowribbontravels.com/tours/${tour.slug || tour.id}`,
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(tripSchema) }}
+      />
+      <TourDetailClient tour={tour} />
+    </>
+  );
 }

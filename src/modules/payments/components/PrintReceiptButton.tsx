@@ -32,7 +32,7 @@ export default function PrintReceiptButton({
         onClick={() => setIsOpen(true)}
         className={
           className ||
-          "w-full py-3.5 rounded-2xl text-xs font-bold text-slate-800 bg-amber-400 hover:bg-amber-300 transition-all flex items-center justify-center gap-2 shadow-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+          "w-full py-3.5 rounded-2xl text-xs font-bold text-slate-800 bg-amber-400 hover:bg-amber-300 transition-[transform,color,background-color,border-color,box-shadow] flex items-center justify-center gap-2 shadow-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
         }
         title="Preview official A4 tax receipt and save as PDF"
       >

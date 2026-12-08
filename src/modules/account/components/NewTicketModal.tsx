@@ -110,7 +110,7 @@ export default function NewTicketModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">
                 Category
               </label>
               <select
@@ -127,7 +127,7 @@ export default function NewTicketModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">
                 Priority
               </label>
               <select
@@ -144,7 +144,7 @@ export default function NewTicketModal({
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-slate-700 mb-1">
               Subject / Request Title
             </label>
             <input
@@ -158,7 +158,7 @@ export default function NewTicketModal({
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-slate-700 mb-1">
               Detailed Description
             </label>
             <textarea
@@ -182,7 +182,7 @@ export default function NewTicketModal({
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md shadow-amber-500/25 transition-all flex items-center gap-2 disabled:opacity-70"
+              className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md shadow-amber-500/25 transition-[color,background-color,border-color,box-shadow] flex items-center gap-2 disabled:opacity-70"
             >
               {loading ? (
                 <IOSSpinner size="xs" color="white" />

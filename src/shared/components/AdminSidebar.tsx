@@ -159,7 +159,7 @@ export default function AdminSidebar({
             <span className="font-bold text-base text-white tracking-tight block truncate">
               YR Admin
             </span>
-            <span className="text-[10px] text-amber-400 font-semibold tracking-wider uppercase block">
+            <span className="text-[10px] text-amber-400 font-semibold block">
               Management Portal
             </span>
           </div>
@@ -167,7 +167,7 @@ export default function AdminSidebar({
       </div>
 
       {/* Categorised Navigation Sections */}
-      <nav className="flex-1 min-h-0 px-3.5 py-4 space-y-5 overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#334155_transparent]">
+      <nav className="flex-1 min-h-0 px-3.5 py-4 space-y-5 overflow-y-auto [scrollbar-width:thin] admin-nav-scroll">
         {NAV_SECTIONS.map((section) => {
           const hasActiveChild = section.items.some((item) =>
             isLinkActive(item.href)
@@ -180,7 +180,7 @@ export default function AdminSidebar({
               <button
                 type="button"
                 onClick={() => toggleSection(section.id)}
-                className="w-full flex items-center justify-between px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between px-2.5 py-1 text-[10px] font-extrabold text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
               >
                 <span>{section.title}</span>
                 <ChevronDown
@@ -201,7 +201,7 @@ export default function AdminSidebar({
                         key={link.href}
                         href={link.href}
                         onClick={onNavigate}
-                        className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                        className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
                           isActive
                             ? "bg-amber-500 text-slate-950 font-bold shadow-md shadow-amber-500/20"
                             : "text-slate-400 hover:text-white hover:bg-slate-800/80"
@@ -219,7 +219,7 @@ export default function AdminSidebar({
                         <div className="flex items-center gap-1.5 shrink-0">
                           {link.badge && !isActive && (
                             <span
-                              className={`px-1.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider border ${
+                              className={`px-1.5 py-0.5 rounded-md text-[9px] font-bold border ${
                                 link.badgeColor ||
                                 "bg-slate-800 text-slate-300 border-slate-700"
                               }`}

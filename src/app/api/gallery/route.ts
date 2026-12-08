@@ -7,7 +7,11 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const category = searchParams.get("category") || undefined;
     const items = await galleryService.getGallery(category);
-    return NextResponse.json(items);
+    return NextResponse.json(items, {
+      headers: {
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      },
+    });
   } catch (error) {
     console.error("GET /api/gallery error:", error);
     return NextResponse.json({ error: "Failed to fetch gallery items" }, { status: 500 });

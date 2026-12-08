@@ -1,11 +1,11 @@
 import PayOnlinePortal from "@/modules/payments/components/PayOnlinePortal";
 import Breadcrumbs from "@/shared/components/Breadcrumbs";
-import { ShieldCheck, CreditCard, Lock, Sparkles } from "lucide-react";
 
 export const metadata = {
-  title: "Pay Online with Razorpay | Yellow Ribbon Travels Official Payment Portal",
+  title: "Pay Online with Razorpay",
   description:
     "Secure online payments for holiday packages, flight tickets, hotel deposits, and custom itineraries via Razorpay. Supports UPI, Cards, NetBanking with instant GST receipts.",
+  alternates: { canonical: "/pay" },
 };
 
 export default function PayPage() {
@@ -14,12 +14,8 @@ export default function PayPage() {
       <Breadcrumbs items={[{ label: "Pay Online (Razorpay)" }]} />
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-          <span>Official 256-Bit Encrypted Payment Desk</span>
-        </div>
         <h1 className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight">
-          Pay Online Seamlessly
+          Pay Online via Razorpay
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
           Pay deposits, advance bookings, or settle your balance using UPI, Credit/Debit Cards, or NetBanking directly through our verified Razorpay gateway.

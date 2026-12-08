@@ -85,7 +85,7 @@ export default function ContactForm({ branches }: ContactFormProps) {
               href="https://wa.me/919100228152?text=Hi%20Yellow%20Ribbon%20Travels,%20I%20have%20submitted%20a%20contact%20form%20request."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors"
+              className="px-6 py-3 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4 fill-white" />
               <span>Priority WhatsApp Message</span>
@@ -228,7 +228,7 @@ export default function ContactForm({ branches }: ContactFormProps) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:opacity-95 shadow-md shadow-amber-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:opacity-95 shadow-md shadow-amber-500/20 transition-[color,background-color,border-color,box-shadow] flex items-center justify-center gap-2 disabled:opacity-50"
           >
             <Send className="w-4 h-4" />
             <span>{loading ? "Sending Message..." : "Submit Inquiry to Branch"}</span>

@@ -90,12 +90,12 @@ export default function OfficialPaymentReceiptDocument({
 
         <div className="flex items-center gap-2">
           {isPaid ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-500 text-white shadow-xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black bg-emerald-500 text-white shadow-xs">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Payment Received & Verified</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-500 text-slate-950 shadow-xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black bg-amber-500 text-slate-950 shadow-xs">
               <span>● Pro-Forma (Pending)</span>
             </span>
           )}
@@ -105,7 +105,7 @@ export default function OfficialPaymentReceiptDocument({
       {/* 3. CORPORATE TAX METADATA & HELPLINE BAR */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
         <div>
-          <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 block">
+          <span className="text-[9px] font-bold text-slate-400 block">
             Receipt / Voucher No
           </span>
           <span className="font-mono font-black text-slate-950 text-xs">
@@ -113,7 +113,7 @@ export default function OfficialPaymentReceiptDocument({
           </span>
         </div>
         <div>
-          <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 block">
+          <span className="text-[9px] font-bold text-slate-400 block">
             Date & Timestamp
           </span>
           <span className="font-bold text-slate-800 text-xs" suppressHydrationWarning>
@@ -121,7 +121,7 @@ export default function OfficialPaymentReceiptDocument({
           </span>
         </div>
         <div>
-          <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 block">
+          <span className="text-[9px] font-bold text-slate-400 block">
             GSTIN / Unique Tax ID
           </span>
           <span className="font-mono font-black text-slate-950 text-xs">
@@ -129,7 +129,7 @@ export default function OfficialPaymentReceiptDocument({
           </span>
         </div>
         <div>
-          <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 block">
+          <span className="text-[9px] font-bold text-slate-400 block">
             State / Tax Code
           </span>
           <span className="font-bold text-slate-800 text-xs">
@@ -142,7 +142,7 @@ export default function OfficialPaymentReceiptDocument({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Left: Traveler / Client Info */}
         <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200 space-y-1">
-          <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 block mb-1">
+          <span className="text-[10px] font-black text-amber-700 block mb-1">
             Billed Traveler / Client
           </span>
           <div className="font-black text-sm text-slate-950">
@@ -168,7 +168,7 @@ export default function OfficialPaymentReceiptDocument({
 
         {/* Right: Settlement & Gateway Info */}
         <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200 space-y-1 sm:text-right">
-          <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">
+          <span className="text-[10px] font-black text-slate-500 block mb-1">
             Payment Settlement Details
           </span>
           <div className="text-xs text-slate-700">
@@ -195,7 +195,7 @@ export default function OfficialPaymentReceiptDocument({
       {/* 5. ITEMIZED SERVICE CHARGES TABLE */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-black uppercase tracking-wider text-slate-700 block">
+          <span className="text-xs font-black text-slate-700 block">
             Particulars of Services Rendered
           </span>
           <span className="text-[10px] text-slate-500 font-medium">
@@ -228,7 +228,7 @@ export default function OfficialPaymentReceiptDocument({
                     </div>
                   )}
                   <div className="text-[10px] text-slate-500 font-medium mt-1">
-                    ✓ Handpicked Stays • Private Transfers • Dedicated Tour Concierge
+                    Handpicked Stays, Private Transfers, Dedicated Tour Concierge
                   </div>
                 </td>
                 <td className="py-3 px-3.5 font-mono text-slate-700 text-center font-bold">
@@ -254,7 +254,7 @@ export default function OfficialPaymentReceiptDocument({
         {/* Left Column: Words & Policies */}
         <div className="sm:col-span-7 space-y-2.5">
           <div className="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80 text-xs">
-            <span className="text-[10px] font-black uppercase tracking-wider text-amber-800 block mb-0.5">
+            <span className="text-[10px] font-black text-amber-800 block mb-0.5">
               Amount Chargeable (in words):
             </span>
             <span className="font-bold text-slate-950 italic text-xs leading-relaxed block">
@@ -291,7 +291,7 @@ export default function OfficialPaymentReceiptDocument({
           </div>
 
           <div className="pt-2 border-t-2 border-slate-900 flex justify-between items-baseline">
-            <span className="font-black text-xs uppercase tracking-wider text-slate-900">
+            <span className="font-black text-xs text-slate-900">
               Total Amount Paid:
             </span>
             <span className="font-black text-lg sm:text-xl text-slate-950">
@@ -310,7 +310,7 @@ export default function OfficialPaymentReceiptDocument({
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-[11px] font-black uppercase tracking-wider text-slate-900 block">
+            <span className="text-[11px] font-black text-slate-900 block">
               Digitally Verified & Authenticated
             </span>
             <span className="text-[9.5px] text-slate-500 block">
@@ -329,7 +329,7 @@ export default function OfficialPaymentReceiptDocument({
                 alt="Scan to verify receipt"
                 className="w-16 h-16 object-contain rounded-md border border-slate-200 p-0.5 bg-white"
               />
-              <span className="text-[8.5px] font-bold text-slate-500 mt-1 uppercase tracking-wider">
+              <span className="text-[8.5px] font-bold text-slate-500 mt-1">
                 Scan to Verify Online
               </span>
             </div>
@@ -340,11 +340,11 @@ export default function OfficialPaymentReceiptDocument({
 
         {/* Authorized Signatory */}
         <div className="sm:col-span-4 text-center sm:text-right">
-          <div className="font-serif italic text-slate-900 text-xs font-bold tracking-wider mb-1">
+          <div className="font-serif italic text-slate-900 text-xs font-bold mb-1">
             For Yellow Ribbon Travels Pvt. Ltd.
           </div>
           <div className="h-0.5 w-36 bg-slate-400 mx-auto sm:ml-auto mb-1" />
-          <span className="text-[9.5px] font-bold uppercase tracking-wider text-slate-600 block">
+          <span className="text-[9.5px] font-bold text-slate-600 block">
             Authorized Accounts Signatory
           </span>
           <span className="text-[8.5px] text-slate-400 italic block">
@@ -356,8 +356,8 @@ export default function OfficialPaymentReceiptDocument({
       {/* 8. OFFICIAL COLOURFUL WORLD SKYLINE FOOTER */}
       <div className="pt-2">
         <WorldSkylineFooter />
-        <div className="text-center text-[9px] text-slate-400 pt-1 tracking-wide">
-          Yellow Ribbon Travels Pvt. Ltd. • Registered Tour Operator • 2-2-51, Mittal Chambers, M.G. Road, Secunderabad, Telangana - 500003
+        <div className="text-center text-[9px] text-slate-400 pt-1">
+          Yellow Ribbon Travels Pvt. Ltd., Registered Tour Operator, 2-2-51, Mittal Chambers, M.G. Road, Secunderabad, Telangana 500003
         </div>
       </div>
     </div>

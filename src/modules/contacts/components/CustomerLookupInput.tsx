@@ -8,7 +8,6 @@ import {
   Crown,
   Star,
   CheckCircle2,
-  Sparkles,
   Info,
   X,
   Search,
@@ -197,7 +196,7 @@ export default function CustomerLookupInput({
         <div className="absolute top-full left-0 right-0 z-50 mt-1 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden divide-y divide-slate-100 max-h-72 overflow-y-auto animate-in fade-in zoom-in-95 duration-100">
           <div className="p-2.5 bg-slate-900 text-white text-[11px] font-bold flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-amber-400">
-              <Sparkles className="w-3.5 h-3.5" />
+              <Search className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Matching Contacts ({suggestions.length})</span>
             </span>
             <span className="text-[10px] text-slate-400">
@@ -224,7 +223,7 @@ export default function CustomerLookupInput({
 
                     {/* Tier badge */}
                     <span
-                      className={`text-[9.5px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                      className={`text-[9.5px] font-black px-2 py-0.5 rounded-full ${
                         c.tier === "VIP" || c.vip_status
                           ? "bg-amber-400 text-slate-950"
                           : c.tier === "Gold"
@@ -299,17 +298,17 @@ export default function CustomerLookupInput({
               {/* Preferences and Notes Snippet */}
               <div className="text-[11px] text-slate-600 mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                 {selectedCustomer.preferences?.hotel_category && (
-                  <span>🏨 <strong>{selectedCustomer.preferences.hotel_category}</strong></span>
+                  <span>Hotel: <strong>{selectedCustomer.preferences.hotel_category}</strong></span>
                 )}
                 {selectedCustomer.preferences?.meal_preference && (
-                  <span>🍽️ <strong>{selectedCustomer.preferences.meal_preference}</strong></span>
+                  <span>Meal: <strong>{selectedCustomer.preferences.meal_preference}</strong></span>
                 )}
                 {selectedCustomer.preferences?.vehicle_preference && (
-                  <span>🚗 <strong>{selectedCustomer.preferences.vehicle_preference}</strong></span>
+                  <span>Cab: <strong>{selectedCustomer.preferences.vehicle_preference}</strong></span>
                 )}
                 {selectedCustomer.internal_notes && (
                   <span className="text-amber-800 italic">
-                    📝 &quot;{selectedCustomer.internal_notes.slice(0, 75)}
+                    Note: &quot;{selectedCustomer.internal_notes.slice(0, 75)}
                     {selectedCustomer.internal_notes.length > 75 ? "..." : ""}&quot;
                   </span>
                 )}

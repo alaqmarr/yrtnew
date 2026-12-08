@@ -6,9 +6,10 @@ import { MapPin, PhoneCall, Building2, ShieldCheck, Globe2 } from "lucide-react"
 export const revalidate = 60;
 
 export const metadata = {
-  title: "Branch Offices Across India & Worldwide | Yellow Ribbon Travels",
+  title: "Branch Offices Across India & Worldwide",
   description:
     "Find our offices in Secunderabad (Hyderabad), Chennai, Pune, Dahod, Patna, plus our international branches in Dubai (UAE), London (UK), and Singapore.",
+  alternates: { canonical: "/branches" },
 };
 
 export default async function BranchesPage() {
@@ -19,9 +20,6 @@ export default async function BranchesPage() {
       <Breadcrumbs items={[{ label: "Global Branch Offices" }]} />
       {/* Header */}
       <div className="text-center max-w-4xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
-          <Globe2 className="w-3.5 h-3.5 text-cyan-600" /> Worldwide & Domestic Network
-        </div>
         <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black text-slate-950 tracking-tight">
           Global Offices & Branch Network
         </h1>

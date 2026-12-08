@@ -5,6 +5,7 @@ import { requireStaffOrAdmin } from "@/infrastructure/auth/guards";
 import { bookingService } from "@/modules/bookings/service/booking.service";
 import { sendEmail } from "@/infrastructure/email/mailer";
 import { siteSettingService } from "@/modules/site-settings/service/site-setting.service";
+import { validateFieldLengths } from "@/shared/utils/validate-input";
 
 export async function GET() {
   try {
@@ -23,6 +24,16 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
 
+    const lengthError = validateFieldLengths(body, {
+      customer_name: 120,
+      customer_email: 160,
+      customer_phone: 30,
+      special_requests: 2000,
+    });
+    if (lengthError) {
+      return NextResponse.json({ error: lengthError }, { status: 400 });
+    }
+
     const session = await getServerSession(authOptions);
     if (session?.user?.id && !body.user_id) {
       body.user_id = session.user.id;
@@ -36,7 +47,7 @@ export async function POST(req: NextRequest) {
         to: adminEmail,
         subject: `New Tour Booking Inquiry: ${created.customer_name} (${created.travelers_count} travelers)`,
         html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
             <h2 style="color: #f59e0b; margin-top: 0;">New Tour Booking Received</h2>
             <p><strong>Customer Name:</strong> ${created.customer_name}</p>
             <p><strong>Email:</strong> ${created.customer_email}</p>

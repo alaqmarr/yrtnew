@@ -75,7 +75,7 @@ export default function ReceiptPageClient({
           <button
             type="button"
             onClick={handleCopyLink}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white transition-all border border-slate-700 cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white transition-colors border border-slate-700 cursor-pointer"
             title="Copy Receipt URL to clipboard"
           >
             {copied ? (
@@ -96,10 +96,10 @@ export default function ReceiptPageClient({
             href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/80 transition-all border border-emerald-800/80 cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/80 transition-colors border border-emerald-800/80 cursor-pointer"
             title="Share receipt on WhatsApp"
           >
-            <WhatsAppIcon className="w-3.5 h-3.5 fill-[#25D366]" />
+            <WhatsAppIcon className="w-3.5 h-3.5 fill-brand-whatsapp" />
             <span>WhatsApp</span>
           </a>
 
@@ -107,7 +107,7 @@ export default function ReceiptPageClient({
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition-all shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition-[transform,color,background-color,border-color,box-shadow] shadow-md hover:scale-105 active:scale-95 cursor-pointer"
             title="Print or Save as PDF"
           >
             <Printer className="w-4 h-4 text-slate-950" />

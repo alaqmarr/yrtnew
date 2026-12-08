@@ -126,18 +126,18 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
           {/* Section: Package Overview */}
           <div className="mt-8 space-y-0">
             {/* Pink Header Bar */}
-            <div className="w-full bg-[#FCE4EC] border border-[#F8BBD0] py-3.5 px-6 text-center">
-              <h2 className="text-[#9D174D] font-extrabold text-base sm:text-lg tracking-wide uppercase">
+            <div className="w-full bg-brand-blushBg border border-brand-blushBorder py-3.5 px-6 text-center">
+              <h2 className="text-brand-blushInk font-extrabold text-base sm:text-lg tracking-wide uppercase">
                 Package Overview
               </h2>
             </div>
 
             {/* 2-Column Overview Table */}
-            <table className="w-full border-collapse border border-[#CBD5E1] text-xs sm:text-sm font-sans">
+            <table className="w-full border-collapse border border-brand-line text-xs sm:text-sm font-sans">
               <tbody>
                 {/* Destination */}
-                <tr className="border-b border-[#CBD5E1] bg-white">
-                  <td className="w-2/5 p-4 sm:p-5 font-bold text-slate-800 text-center border-r border-[#CBD5E1]">
+                <tr className="border-b border-brand-line bg-white">
+                  <td className="w-2/5 p-4 sm:p-5 font-bold text-slate-800 text-center border-r border-brand-line">
                     Destination
                   </td>
                   <td className="w-3/5 p-4 sm:p-5 text-center font-black text-slate-950">
@@ -148,8 +148,8 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
                 </tr>
 
                 {/* Start Date */}
-                <tr className="border-b border-[#CBD5E1] bg-[#DCE4EC]">
-                  <td className="w-2/5 p-4 sm:p-5 font-bold text-slate-800 text-center border-r border-[#CBD5E1]">
+                <tr className="border-b border-brand-line bg-brand-lineBg">
+                  <td className="w-2/5 p-4 sm:p-5 font-bold text-slate-800 text-center border-r border-brand-line">
                     Start Date
                   </td>
                   <td className="w-3/5 p-4 sm:p-5 text-center font-extrabold text-slate-900 tracking-wide uppercase">
@@ -160,8 +160,8 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
                 </tr>
 
                 {/* Trip Duration */}
-                <tr className="border-b border-[#CBD5E1] bg-white">
-                  <td className="w-2/5 p-4 sm:p-5 font-bold text-slate-800 text-center border-r border-[#CBD5E1]">
+                <tr className="border-b border-brand-line bg-white">
+                  <td className="w-2/5 p-4 sm:p-5 font-bold text-slate-800 text-center border-r border-brand-line">
                     Trip Duration
                   </td>
                   <td className="w-3/5 p-4 sm:p-5 text-center font-extrabold text-slate-900">
@@ -170,8 +170,8 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
                 </tr>
 
                 {/* Vehicle */}
-                <tr className="border-b border-[#CBD5E1] bg-[#DCE4EC]">
-                  <td className="w-2/5 p-4 sm:p-5 font-bold text-slate-800 text-center border-r border-[#CBD5E1]">
+                <tr className="border-b border-brand-line bg-brand-lineBg">
+                  <td className="w-2/5 p-4 sm:p-5 font-bold text-slate-800 text-center border-r border-brand-line">
                     Vehicle
                   </td>
                   <td className="w-3/5 p-4 sm:p-5 text-center font-extrabold text-slate-900">
@@ -181,7 +181,7 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
 
                 {/* Pax */}
                 <tr className="bg-white">
-                  <td className="w-2/5 p-4 sm:p-5 font-bold text-slate-800 text-center border-r border-[#CBD5E1]">
+                  <td className="w-2/5 p-4 sm:p-5 font-bold text-slate-800 text-center border-r border-brand-line">
                     Pax
                   </td>
                   <td className="w-3/5 p-4 sm:p-5 text-center font-extrabold text-slate-900">
@@ -208,26 +208,26 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
           {/* Section: Accommodation */}
           <div className="mt-8 space-y-0">
             {/* Mint Green Header Bar */}
-            <div className="w-full bg-[#D1F2D9] border border-[#A7F3D0] py-3.5 px-6 text-center">
-              <h2 className="text-[#166534] font-extrabold text-base sm:text-lg tracking-wide uppercase">
+            <div className="w-full bg-brand-mintBg border border-brand-mintBorder py-3.5 px-6 text-center">
+              <h2 className="text-brand-mintInk font-extrabold text-base sm:text-lg tracking-wide uppercase">
                 Accommodation
               </h2>
             </div>
 
             {/* Accommodation Table */}
-            <table className="w-full border-collapse border border-[#CBD5E1] text-[11px] sm:text-xs font-sans">
+            <table className="w-full border-collapse border border-brand-line text-[11px] sm:text-xs font-sans">
               <thead>
-                <tr className="border-b border-[#CBD5E1] bg-white text-slate-900">
-                  <th className="p-3 font-bold border-r border-[#CBD5E1] text-center w-[18%]">
+                <tr className="border-b border-brand-line bg-white text-slate-900">
+                  <th className="p-3 font-bold border-r border-brand-line text-center w-[18%]">
                     Nights
                   </th>
-                  <th className="p-3 font-bold border-r border-[#CBD5E1] text-center w-[16%]">
+                  <th className="p-3 font-bold border-r border-brand-line text-center w-[16%]">
                     City
                   </th>
-                  <th className="p-3 font-bold border-r border-[#CBD5E1] text-center w-[28%]">
+                  <th className="p-3 font-bold border-r border-brand-line text-center w-[28%]">
                     Hotel Name
                   </th>
-                  <th className="p-3 font-bold border-r border-[#CBD5E1] text-center w-[18%]">
+                  <th className="p-3 font-bold border-r border-brand-line text-center w-[18%]">
                     Meal Plan
                   </th>
                   <th className="p-3 font-bold text-center w-[20%]">
@@ -241,20 +241,20 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
                   return (
                     <tr
                       key={idx}
-                      className={`border-b border-[#CBD5E1] ${
-                        isEven ? "bg-[#DCE4EC]" : "bg-white"
+                      className={`border-b border-brand-line ${
+                        isEven ? "bg-brand-lineBg" : "bg-white"
                       }`}
                     >
-                      <td className="p-3 border-r border-[#CBD5E1] text-center font-medium text-slate-800 leading-snug">
+                      <td className="p-3 border-r border-brand-line text-center font-medium text-slate-800 leading-snug">
                         {acc.nights}
                       </td>
-                      <td className="p-3 border-r border-[#CBD5E1] text-center font-bold text-slate-950">
+                      <td className="p-3 border-r border-brand-line text-center font-bold text-slate-950">
                         {acc.city}
                       </td>
-                      <td className="p-3 border-r border-[#CBD5E1] text-center font-bold text-slate-900 leading-snug">
+                      <td className="p-3 border-r border-brand-line text-center font-bold text-slate-900 leading-snug">
                         {acc.hotel_name}
                       </td>
-                      <td className="p-3 border-r border-[#CBD5E1] text-center text-slate-700 leading-snug">
+                      <td className="p-3 border-r border-brand-line text-center text-slate-700 leading-snug">
                         {acc.meal_plan || "Breakfast (CP)"}
                       </td>
                       <td className="p-3 text-center leading-snug">
@@ -288,19 +288,19 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
             </div>
 
             {/* Detailed Commercial Proposal & Cost Breakdown Table */}
-            <div className="mt-4 border border-[#CBD5E1] rounded-none overflow-hidden bg-white shadow-xs">
-              <div className="bg-[#D1F2D9] border-b border-[#A7F3D0] px-4 py-2.5 flex items-center justify-between">
-                <span className="text-[#166534] font-black text-xs sm:text-sm tracking-wide uppercase">
+            <div className="mt-4 border border-brand-line rounded-none overflow-hidden bg-white shadow-xs">
+              <div className="bg-brand-mintBg border-b border-brand-mintBorder px-4 py-2.5 flex items-center justify-between">
+                <span className="text-brand-mintInk font-black text-xs sm:text-sm">
                   Commercial Proposal & Cost Breakdown
                 </span>
-                <span className="text-[11px] font-bold text-[#166534]">
+                <span className="text-[11px] font-bold text-brand-mintInk">
                   Currency: {itinerary.currency || "INR"}
                 </span>
               </div>
 
               <table className="w-full text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-100/90 border-b border-slate-200 text-slate-700 font-bold uppercase text-[10px] tracking-wider">
+                  <tr className="bg-slate-100/90 border-b border-slate-200 text-slate-700 font-bold text-[10px]">
                     <th className="p-2.5 text-left pl-3.5">Component / Service</th>
                     <th className="p-2.5 text-left">Coverage & Specifications</th>
                     <th className="p-2.5 text-right pr-3.5">Status / Amount</th>
@@ -309,7 +309,7 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
                 <tbody className="divide-y divide-slate-200 text-slate-800">
                   {customBreakdownItems.length > 0 ? (
                     customBreakdownItems.map((cb, idx) => (
-                      <tr key={idx} className={idx % 2 === 0 ? "bg-white" : "bg-[#F8FAFC]"}>
+                      <tr key={idx} className={idx % 2 === 0 ? "bg-white" : "bg-brand-surfaceMuted"}>
                         <td className="p-2.5 pl-3.5 font-bold text-slate-950">
                           {cb.item}
                         </td>
@@ -336,7 +336,7 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
                           Included
                         </td>
                       </tr>
-                      <tr className="bg-[#F8FAFC]">
+                      <tr className="bg-brand-surfaceMuted">
                         <td className="p-2.5 pl-3.5 font-bold text-slate-950">
                           Dedicated Private Vehicle & Sightseeing
                         </td>
@@ -358,7 +358,7 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
                           Included
                         </td>
                       </tr>
-                      <tr className="bg-[#F8FAFC]">
+                      <tr className="bg-brand-surfaceMuted">
                         <td className="p-2.5 pl-3.5 font-bold text-slate-950">
                           Applicable Government Taxes & 5% GST
                         </td>
@@ -374,7 +374,7 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
                           24/7 Dedicated Concierge Support
                         </td>
                         <td className="p-2.5 text-slate-600">
-                          Personal travel architect on standby for seamless logistics & assistance
+                          Personal travel architect on standby for coordinated logistics & assistance
                         </td>
                         <td className="p-2.5 pr-3.5 text-right font-bold text-emerald-700">
                           Complimentary
@@ -386,7 +386,7 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
               </table>
 
               {/* Total Summary Footer Strip */}
-              <div className="bg-[#F8FAFC] border-t border-slate-300 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="bg-brand-surfaceMuted border-t border-slate-300 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div className="space-y-0.5">
                   <div className="text-slate-600 font-semibold">
                     Calculation Base: <span className="font-bold text-slate-900">{itinerary.pax_label || `${itinerary.travelers_count || 2} Adults`}</span> ({itinerary.duration_nights} Nights / {itinerary.duration_days} Days)
@@ -399,7 +399,7 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
                 </div>
 
                 <div className="text-left sm:text-right border-t sm:border-t-0 sm:border-l border-slate-300 pt-2 sm:pt-0 sm:pl-5">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                  <span className="text-[10px] font-black text-slate-500 block">
                     Grand Total Package Cost
                   </span>
                   <span className="font-black text-xl sm:text-2xl text-slate-950 tracking-tight text-emerald-800 block">
@@ -432,8 +432,8 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
 
             {/* Itinerary Green Header (Shown on the first day batch) */}
             {batchIdx === 0 && (
-              <div className="mt-8 mb-6 w-full bg-[#D1F2D9] border border-[#A7F3D0] py-3.5 px-6 text-center">
-                <h2 className="text-[#166534] font-extrabold text-base sm:text-lg tracking-wide uppercase">
+              <div className="mt-8 mb-6 w-full bg-brand-mintBg border border-brand-mintBorder py-3.5 px-6 text-center">
+                <h2 className="text-brand-mintInk font-extrabold text-base sm:text-lg tracking-wide uppercase">
                   Itinerary
                 </h2>
               </div>
@@ -444,7 +444,7 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
               {batch.map((dayItem, dIdx) => (
                 <div key={dIdx} className="space-y-2 text-xs sm:text-[13px] leading-relaxed">
                   {/* Day Heading */}
-                  <h3 className="font-black text-slate-950 uppercase tracking-wide text-xs sm:text-sm">
+                  <h3 className="font-black text-slate-950 text-xs sm:text-sm">
                     {dayItem.title || `DAY ${String(dayItem.day).padStart(2, "0")}`}
                   </h3>
 
@@ -502,7 +502,7 @@ export default function OfficialQuoteDocument({ itinerary }: OfficialQuoteDocume
 
           <div className="mt-8 space-y-6">
             {/* Package Highlights Heading */}
-            <h2 className="text-base sm:text-lg font-black text-slate-950 uppercase tracking-wider">
+            <h2 className="text-base sm:text-lg font-black text-slate-950">
               Package Highlights
             </h2>
 

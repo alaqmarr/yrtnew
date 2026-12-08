@@ -9,7 +9,11 @@ export async function GET(req: NextRequest) {
     const tag = searchParams.get("tag") || undefined;
 
     const blogs = await blogService.getAllBlogs({ featuredOnly, tag });
-    return NextResponse.json(blogs);
+    return NextResponse.json(blogs, {
+      headers: {
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      },
+    });
   } catch (error) {
     console.error("GET /api/blogs error:", error);
     return NextResponse.json({ error: "Failed to fetch blogs" }, { status: 500 });

@@ -120,7 +120,7 @@ export default function AdminTeamManager({ initialTeam }: AdminTeamManagerProps)
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-sm"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-[color,background-color,border-color,box-shadow] shadow-sm"
         >
           <Plus className="w-4 h-4" />
           <span>Add Team Member</span>
@@ -145,7 +145,7 @@ export default function AdminTeamManager({ initialTeam }: AdminTeamManagerProps)
                 />
               </div>
               <div className="p-4 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600">
+                <span className="text-[10px] font-bold text-amber-600">
                   {member.department}
                 </span>
                 <h4 className="font-bold text-sm text-slate-900">{member.name}</h4>

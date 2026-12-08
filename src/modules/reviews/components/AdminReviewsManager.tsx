@@ -99,7 +99,7 @@ export default function AdminReviewsManager({ initialReviews }: AdminReviewsMana
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-600">
-            <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200">
+            <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 border-b border-slate-200">
               <tr>
                 <th className="py-4 px-6">Traveler</th>
                 <th className="py-4 px-6">Rating</th>

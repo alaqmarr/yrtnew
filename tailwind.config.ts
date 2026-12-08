@@ -1,6 +1,9 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -29,6 +32,19 @@ const config: Config = {
           muted: "#64748B",
           card: "#FFFFFF",
           border: "#E2E8F0",
+          whatsapp: "#25D366",
+          whatsappDark: "#20bd5a",
+          surface: "#FCFDFE",
+          surfaceMuted: "#F8FAFC",
+          line: "#CBD5E1",
+          mintBg: "#D1F2D9",
+          mintInk: "#166534",
+          blushBg: "#FCE4EC",
+          blushInk: "#9D174D",
+          blushBorder: "#F8BBD0",
+          mintBorder: "#A7F3D0",
+          lineBg: "#DCE4EC",
+          midnight: "#060a14",
         },
       },
       backgroundImage: {
@@ -40,6 +56,18 @@ const config: Config = {
         glass: "0 8px 32px 0 rgba(31, 38, 135, 0.07)",
         card: "0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03)",
         "card-hover": "0 20px 35px -5px rgba(15, 23, 42, 0.1), 0 10px 15px -5px rgba(245, 158, 11, 0.15)",
+        "sticky-top": "0 -4px 16px rgba(0, 0, 0, 0.04)",
+        "tour-card": "0 4px 20px rgba(0, 0, 0, 0.05)",
+        "tour-card-hover": "0 20px 45px rgba(245, 158, 11, 0.14)",
+        "gallery-tile": "0 4px 16px rgba(0, 0, 0, 0.04)",
+        "gallery-modal": "0 25px 60px rgba(0, 0, 0, 0.9)",
+      },
+      dropShadow: {
+        "hero-title": "0 12px 32px rgba(0, 0, 0, 0.9)",
+        "hero-sub": "0 4px 16px rgba(0, 0, 0, 0.85)",
+        "nav-text": "0 2px 6px rgba(0, 0, 0, 0.6)",
+        "nav-logo": "0 2px 8px rgba(0, 0, 0, 0.65)",
+        "nav-sub": "0 1px 4px rgba(0, 0, 0, 0.65)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],

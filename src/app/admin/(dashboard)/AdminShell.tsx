@@ -13,7 +13,7 @@ export default function AdminShell({ userName, children }: AdminShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gradient-to-br from-amber-50/45 via-slate-50 to-cyan-50/45 text-slate-900">
+    <div className="flex h-dvh overflow-hidden bg-gradient-to-br from-amber-50/45 via-slate-50 to-cyan-50/45 text-slate-900">
       {/* Desktop Sidebar */}
       <div className="hidden lg:flex lg:shrink-0">
         <AdminSidebar />
@@ -53,7 +53,7 @@ export default function AdminShell({ userName, children }: AdminShellProps) {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider truncate">
+            <span className="text-xs font-semibold text-slate-500 truncate">
               YR Admin
             </span>
             <span className="text-slate-300 hidden sm:inline">/</span>

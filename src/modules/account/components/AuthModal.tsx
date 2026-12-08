@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
-import { X, Mail, Lock, User, Phone, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { X, Mail, Lock, User, Phone, ArrowRight, ShieldCheck } from "lucide-react";
 import IOSSpinner from "@/shared/components/IOSSpinner";
 
 interface AuthModalProps {
@@ -119,7 +119,7 @@ export default function AuthModal({
         {/* Brand Icon & Heading */}
         <div className="text-center space-y-2 mb-6">
           <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto border border-amber-300/40">
-            <Sparkles className="w-6 h-6 text-amber-500" />
+            <ShieldCheck className="w-6 h-6 text-amber-500" aria-hidden="true" />
           </div>
           <h3 className="text-2xl font-black text-slate-950 tracking-tight">
             {title || (mode === "login" ? "Welcome Back" : "Create Traveler Account")}
@@ -140,7 +140,7 @@ export default function AuthModal({
               setMode("login");
               setError(null);
             }}
-            className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all ${
+            className={`flex-1 py-2 text-xs font-bold rounded-xl transition-colors ${
               mode === "login"
                 ? "bg-white text-slate-900 shadow-sm"
                 : "text-slate-500 hover:text-slate-900"
@@ -154,7 +154,7 @@ export default function AuthModal({
               setMode("register");
               setError(null);
             }}
-            className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all ${
+            className={`flex-1 py-2 text-xs font-bold rounded-xl transition-colors ${
               mode === "register"
                 ? "bg-white text-slate-900 shadow-sm"
                 : "text-slate-500 hover:text-slate-900"
@@ -180,7 +180,7 @@ export default function AuthModal({
           {mode === "register" && (
             <>
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
                   Full Name
                 </label>
                 <div className="relative">
@@ -197,7 +197,7 @@ export default function AuthModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
                   Phone Number
                 </label>
                 <div className="relative">
@@ -216,7 +216,7 @@ export default function AuthModal({
           )}
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-slate-700 mb-1">
               Email Address
             </label>
             <div className="relative">
@@ -233,7 +233,7 @@ export default function AuthModal({
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-slate-700 mb-1">
               Password
             </label>
             <div className="relative">
@@ -252,7 +252,7 @@ export default function AuthModal({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-2xl bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-md shadow-amber-500/25 transition-all flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 mt-2"
+            className="w-full py-3 rounded-2xl bg-gradient-to-r from-brand-yellow via-amber-500 to-brand-coral hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-md shadow-amber-500/25 transition-[transform,color,background-color,border-color,box-shadow] flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 mt-2"
           >
             {loading ? (
               <IOSSpinner size="sm" color="current" />

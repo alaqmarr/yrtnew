@@ -5,7 +5,11 @@ import { branchService } from "@/modules/branches/service/branch.service";
 export async function GET() {
   try {
     const branches = await branchService.getActiveBranches();
-    return NextResponse.json(branches);
+    return NextResponse.json(branches, {
+      headers: {
+        "Cache-Control": "public, s-maxage=120, stale-while-revalidate=600",
+      },
+    });
   } catch (error) {
     console.error("GET /api/branches error:", error);
     return NextResponse.json({ error: "Failed to fetch branches" }, { status: 500 });

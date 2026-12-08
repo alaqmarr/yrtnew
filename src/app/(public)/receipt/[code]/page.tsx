@@ -11,12 +11,18 @@ type RouteProps = {
 export async function generateMetadata({ params }: RouteProps) {
   const { code } = await params;
   const link = await paymentService.getPaymentLinkByCode(code);
-  if (!link) return { title: "Receipt Not Found | Yellow Ribbon Travels" };
+  if (!link) {
+    return {
+      title: "Receipt Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
   return {
-    title: `Official Tax Receipt YRT-REC-${link.link_code} | Yellow Ribbon Travels`,
+    title: `Official Tax Receipt YRT-REC-${link.link_code}`,
     description: `Official Tax Invoice & Payment Receipt for ${link.customer_name}. Amount: ₹${link.amount.toLocaleString(
       "en-IN"
     )}.`,
+    robots: { index: false, follow: false },
   };
 }
 

@@ -13,7 +13,10 @@ type RouteProps = {
 export async function generateMetadata({ params, searchParams }: RouteProps) {
   const { id } = await params;
   if (id === "custom") {
-    return { title: "Custom Quotation Studio | Yellow Ribbon Travels" };
+    return {
+      title: "Custom Quotation Studio",
+      robots: { index: false, follow: false },
+    };
   }
 
   let itn: Itinerary | Partial<Itinerary> | null = await itineraryService.getItineraryById(id);
@@ -24,10 +27,16 @@ export async function generateMetadata({ params, searchParams }: RouteProps) {
     itn = decodeItineraryData(rawData);
   }
 
-  if (!itn) return { title: "Quotation Not Found | Yellow Ribbon Travels" };
+  if (!itn) {
+    return {
+      title: "Quotation Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
   return {
-    title: `${itn.title || "Custom Itinerary"} - ${itn.client_name || "Client"} | Official Quote - Yellow Ribbon Travels`,
+    title: `${itn.title || "Custom Itinerary"} - ${itn.client_name || "Client"}`,
     description: `Official travel quotation for ${itn.client_name || "Client"}. Destination: ${itn.destination || "Holiday Destination"}, Duration: ${itn.duration_nights || 1} Nights / ${itn.duration_days || 1} Days.`,
+    robots: { index: false, follow: false },
   };
 }
 

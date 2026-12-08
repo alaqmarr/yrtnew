@@ -138,7 +138,7 @@ export default function AdminBlogsManager({ initialBlogs }: AdminBlogsManagerPro
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-sm"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-[color,background-color,border-color,box-shadow] shadow-sm"
         >
           <Plus className="w-4 h-4" />
           <span>Write New Article</span>
@@ -148,7 +148,7 @@ export default function AdminBlogsManager({ initialBlogs }: AdminBlogsManagerPro
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-600">
-            <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200">
+            <thead className="bg-slate-50 text-[11px] font-bold text-slate-400 border-b border-slate-200">
               <tr>
                 <th className="py-4 px-6">Article</th>
                 <th className="py-4 px-6">Author</th>
@@ -367,7 +367,7 @@ export default function AdminBlogsManager({ initialBlogs }: AdminBlogsManagerPro
               </div>
             </div>
 
-            <div className="p-4 px-6 border-t border-slate-100 bg-white/95 backdrop-blur-xs flex items-center justify-end gap-3 shrink-0 rounded-b-3xl shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
+            <div className="p-4 px-6 border-t border-slate-100 bg-white/95 backdrop-blur-xs flex items-center justify-end gap-3 shrink-0 rounded-b-3xl shadow-sticky-top">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}

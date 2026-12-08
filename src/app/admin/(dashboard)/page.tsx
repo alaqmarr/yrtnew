@@ -19,7 +19,6 @@ import {
   ArrowRight,
   PlusCircle,
   Clock,
-  Sparkles,
   Phone,
   CheckCircle2,
   CreditCard,
@@ -153,13 +152,13 @@ export default async function AdminDashboardPage() {
             <Link
               key={idx}
               href={kpi.href}
-              className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-card-hover transition-all flex flex-col justify-between group"
+              className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-card-hover transition-[color,background-color,border-color,box-shadow] flex flex-col justify-between group"
             >
               <div className="flex items-center justify-between mb-3">
                 <div className={`w-10 h-10 rounded-xl ${kpi.bg} ${kpi.color} flex items-center justify-center`}>
                   <Icon className="w-5 h-5" />
                 </div>
-                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-slate-700 group-hover:translate-x-0.5 transition-all" />
+                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-slate-700 group-hover:translate-x-0.5 transition-[transform,color,background-color,border-color,box-shadow]" />
               </div>
               <div>
                 <div className="text-2xl font-black text-slate-900">{kpi.count}</div>
@@ -205,7 +204,7 @@ export default async function AdminDashboardPage() {
                   </div>
                   <div className="text-right">
                     <span
-                      className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                      className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                         b.status === "confirmed"
                           ? "bg-emerald-100 text-emerald-800"
                           : b.status === "contacted"

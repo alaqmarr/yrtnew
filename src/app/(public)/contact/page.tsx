@@ -9,9 +9,10 @@ import WhatsAppIcon from "@/shared/components/WhatsAppIcon";
 export const revalidate = 60;
 
 export const metadata = {
-  title: "Contact Us & Branch Locations | Yellow Ribbon Travels",
+  title: "Contact Us & Branch Locations",
   description:
     "Get in touch with Yellow Ribbon Travels. Visit our Head Office in Secunderabad or branches in Chennai, Pune, Dahod, and Patna.",
+  alternates: { canonical: "/contact" },
 };
 
 export default async function ContactPage() {
@@ -22,8 +23,8 @@ export default async function ContactPage() {
       <Breadcrumbs items={[{ label: "Contact Us" }]} />
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
-          <WhatsAppIcon className="w-3.5 h-3.5 fill-[#25D366]" /> <span>24/7 Travel Desk & Direct Branch Access</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+          <WhatsAppIcon className="w-3.5 h-3.5 fill-brand-whatsapp" /> <span>24/7 Travel Desk & Direct Branch Access</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
           Get in Touch With Our Travel Architects

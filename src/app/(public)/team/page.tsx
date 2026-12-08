@@ -1,14 +1,15 @@
 import { teamService } from "@/modules/team/service/team.service";
 import TeamCard from "@/modules/team/components/TeamCard";
 import Breadcrumbs from "@/shared/components/Breadcrumbs";
-import { Users, Sparkles, Mail } from "lucide-react";
+import { Users, Mail } from "lucide-react";
 
 export const revalidate = 60;
 
 export const metadata = {
-  title: "Meet Our Team & Travel Specialists | Yellow Ribbon Travels",
+  title: "Meet Our Team & Travel Specialists",
   description:
     "Meet the experienced travel curators, flight specialists, and customer champions behind Yellow Ribbon Travels.",
+  alternates: { canonical: "/team" },
 };
 
 export default async function TeamPage() {
@@ -19,9 +20,6 @@ export default async function TeamPage() {
       <Breadcrumbs items={[{ label: "Our Team" }]} />
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
-          <Users className="w-3.5 h-3.5" /> Destination Experts
-        </div>
         <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
           Meet The Faces Behind Your Journeys
         </h1>
